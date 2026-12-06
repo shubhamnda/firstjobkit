@@ -1,0 +1,65 @@
+/* Mock interview timer: layout the system classes do not cover. Tokens only. */
+
+.setup { display: grid; gap: var(--s-5); }
+.fields { display: grid; gap: var(--s-4); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 768px) { .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.checks { display: grid; gap: var(--s-3); }
+.check { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: var(--s-3); align-items: start; cursor: pointer; line-height: 1.5; }
+.check input { width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--action); cursor: pointer; }
+.check input:disabled + span { color: var(--muted); }
+.checkNote { display: block; font-size: var(--t-small); color: var(--muted); }
+.error { color: var(--bad); font-size: var(--t-small); }
+.keys { font-size: var(--t-small); color: var(--muted); }
+.kbd { font-family: var(--font-mono); font-size: var(--t-label); padding: 1px 6px; border: 1px solid var(--line-strong); border-radius: 4px; background: var(--bg); color: var(--ink); }
+
+.run { display: grid; gap: var(--s-5); }
+.runHead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3); }
+.runMeta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); }
+.question { font-size: var(--t-h3); line-height: 1.25; max-width: 40ch; }
+.question:focus { outline: none; }
+.question:focus-visible { outline: 2px solid var(--action); outline-offset: 4px; }
+
+.timer { display: grid; gap: var(--s-2); }
+.clock { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(48px, 6vw, 72px); line-height: 1; letter-spacing: var(--display-tracking); font-variant-numeric: tabular-nums; }
+.clockLabel { font-size: var(--t-small); color: var(--muted); }
+.bar { height: 8px; border-radius: 999px; background: var(--surface); overflow: hidden; }
+.barFill { height: 100%; background: var(--ink); border-radius: 999px; }
+@media (prefers-reduced-motion: no-preference) { .barFill { transition: width 1s linear; } }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 999px; background: currentColor; }
+
+.rating { display: grid; gap: var(--s-4); }
+.criteria { display: grid; gap: var(--s-4); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 768px) { .criteria { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: var(--s-2); min-width: 0; }
+.legend { padding: 0; font-weight: 500; }
+.legendLine { font-size: var(--t-small); color: var(--muted); }
+.opts { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.opt { position: relative; }
+.opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.opt span {
+  display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer;
+  font: 500 var(--t-small)/1 var(--font-text);
+  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.opt span:hover { border-color: color-mix(in oklab, var(--ink) 40%, transparent); }
+.opt input:checked + span { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.opt input:focus-visible + span { outline: 2px solid var(--action); outline-offset: 2px; }
+
+.audio { width: 100%; max-width: 480px; }
+
+.summary { display: grid; gap: var(--s-5); }
+.stats { display: flex; flex-wrap: wrap; gap: var(--s-4) var(--s-7); }
+.stat { display: grid; gap: 2px; }
+.statValue { font-size: var(--t-h3); font-weight: 500; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.results { border-top: 1px solid var(--line); }
+.result { display: grid; gap: var(--s-3); padding: var(--s-5) 0; border-bottom: 1px solid var(--line); }
+.resultHead { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); align-items: baseline; justify-content: space-between; }
+.resultQ { font-weight: 500; font-size: var(--t-body); line-height: 1.45; max-width: 60ch; }
+.tags { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.toggleLink {
+  appearance: none; background: none; border: 0; padding: 0; cursor: pointer; color: var(--ink); justify-self: start;
+  font: 500 var(--t-small)/1.4 var(--font-text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong);
+  min-height: 24px;
+}
+.toggleLink:hover { text-decoration-color: currentColor; }

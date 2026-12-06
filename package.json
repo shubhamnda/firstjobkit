@@ -1,15 +1,27 @@
 {
-  "name": "firstrung",
+  "name": "firstjobkit",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "crawl": "tsx pipeline/crawl.ts",
+    "crawl:sample": "tsx pipeline/crawl.ts --sample 150",
+    "merge": "tsx pipeline/merge.ts",
+    "index:synth": "tsx pipeline/dev/synth.ts",
+    "index:bench": "tsx pipeline/dev/bench.ts",
+    "test:pipeline": "tsx --test pipeline/classify.test.ts pipeline/levels.test.ts pipeline/index.test.ts pipeline/output.test.ts pipeline/ats/ats.test.ts pipeline/feeds/feeds.test.ts",
+    "seed:build": "tsx pipeline/scripts/build-seed.ts",
+    "test:tools": "node --test --experimental-strip-types --no-warnings \"src/**/*.test.ts\"",
+    "test": "pnpm test:tools && pnpm test:pipeline"
   },
   "dependencies": {
+    "@react-pdf/renderer": "^4.9.2",
+    "lucide-react": "^1.87.0",
     "next": "16.5.0",
+    "pdfjs-dist": "^6.5.438",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
@@ -21,6 +33,7 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
     "typescript": "^5"
   },
   "packageManager": "pnpm@11.24.0"

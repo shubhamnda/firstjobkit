@@ -1,0 +1,112 @@
+{
+ "comments": "21/08/2026: Cursor pagination is now available and is the preferred way to page through the feed. Pass the nextCursor value from each response back as ?cursor=. It is faster than offset and will never return the same job twice. The offset parameter is deprecated and will be removed in a future release. 13/03/2026: The API has been updated to include the companySlug field in the response.",
+ "updatedAt": 1796490394,
+ "offset": 0,
+ "limit": 20,
+ "totalCount": 122401,
+ "nextCursor": "MjAyNi0xMi0wNVQxNzowMzoxNS4yNzA5MDBafDI2MjEzOTI",
+ "jobs": [
+  {
+   "title": "AI Product Manager - H/F",
+   "excerpt": "En mission aupr\u00e8s d'un de nos clients grands comptes, vous pilotez un portefeuille de produits data et IA.",
+   "companyName": "Devoteam",
+   "companySlug": "devoteam",
+   "companyLogo": "https://cdn-images.himalayas.app/55gnfpngu1k3jrupizogissatsrg",
+   "employmentType": "Full Time",
+   "minSalary": null,
+   "maxSalary": null,
+   "salaryPeriod": "annual",
+   "seniority": [
+    "Mid-level"
+   ],
+   "currency": null,
+   "locationRestrictions": [
+    "France"
+   ],
+   "timezoneRestrictions": [
+    1
+   ],
+   "categories": [
+    "AI-Product-Manager",
+    "Product-Manager",
+    "Data-Product-Manager"
+   ],
+   "parentCategories": [
+    "Product"
+   ],
+   "description": "<p>En mission aupr\u00e8s d'un de nos clients grands comptes, vous pilotez un portefeuille de produits data et IA. Vous identifiez les opportunit\u00e9s d'IA g\u00e9n\u00e9rative et agentique, d\u00e9finissez la vision produit et la roadmap, et faites le lien entre les directions m\u00e9tier et les \u00e9quipes techniques jusqu'au d\u00e9ploiement.</p><h3>Vos missions</h3><ul>\n<li><p>Identifier et prioriser les cas d'usage IA \u00e0 forte valeur avec les directions m\u00e9tier</p></li>\n<li><p>D\u00e9finir la vision produit, la roadmap et les indicateurs de valeur (OKR, KPIs d'adoption et de ROI)</p></li>\n<li><p>Piloter le cycle de vie des produits",
+   "pubDate": 1796490394,
+   "expiryDate": 1801674393,
+   "applicationLink": "https://himalayas.app/companies/devoteam/jobs/ai-product-manager-h-f?utm_source=api",
+   "guid": "https://himalayas.app/companies/devoteam/jobs/ai-product-manager-h-f"
+  },
+  {
+   "title": "Chief Innovation Officer (CInO)",
+   "excerpt": "Job Title: Chief Innovation Officer (CInO) Role Summary The Chief Innovation Officer is responsible for driving enterprise-wide innovation, identifying new growth opportunities, and fostering a culture of experimentation.",
+   "companyName": "TheHiveCareers",
+   "companySlug": "thehivecareers",
+   "companyLogo": "https://cdn-images.himalayas.app/cj85pdd0870xaq5xdxhby508bzul",
+   "employmentType": "Full Time",
+   "minSalary": null,
+   "maxSalary": null,
+   "salaryPeriod": "annual",
+   "seniority": [
+    "Executive"
+   ],
+   "currency": null,
+   "locationRestrictions": [
+    "Virgin Islands, British"
+   ],
+   "timezoneRestrictions": [
+    -4
+   ],
+   "categories": [
+    "Chief-Innovation-Officer",
+    "VP-Of-Innovation",
+    "Head-Of-Innovation",
+    "Innovation-Director",
+    "Venture-Capital-Executive"
+   ],
+   "parentCategories": [],
+   "description": "<p>Job Title: Chief Innovation Officer (CInO)</p><h3>Role Summary</h3><p>The Chief Innovation Officer is responsible for driving enterprise-wide innovation, identifying new growth opportunities, and fostering a culture of experimentation. This role leads the development of new products, services, business models, and partnerships to ensure long-term competitiveness and market differentiation.</p><h3>Key Responsibilities</h3><h3>1. Innovation Strategy &amp; Vision</h3><p>Define and execute the organization's innovation strategy aligned with business goals</p><p>Identify emerging trends, technol",
+   "pubDate": 1796490379,
+   "expiryDate": 1801674378,
+   "applicationLink": "https://himalayas.app/companies/thehivecareers/jobs/chief-innovation-officer-cino-6345786080?utm_source=api",
+   "guid": "https://himalayas.app/companies/thehivecareers/jobs/chief-innovation-officer-cino-6345786080"
+  },
+  {
+   "title": "Executive Assistant to a Real Estate Investor - Business Support",
+   "excerpt": "About FreedUp FreedUp places talented Executive Assistants with founders and executives at growing US companies.",
+   "companyName": "FreedUp",
+   "companySlug": "freedup",
+   "companyLogo": "https://cdn-images.himalayas.app/wfil1kkljl5045bomddnmoe78uj2",
+   "employmentType": "Full Time",
+   "minSalary": 1000,
+   "maxSalary": 1700,
+   "salaryPeriod": "monthly",
+   "seniority": [
+    "Mid-level"
+   ],
+   "currency": "USD",
+   "locationRestrictions": [
+    "Philippines"
+   ],
+   "timezoneRestrictions": [
+    8
+   ],
+   "categories": [
+    "Executive-Assistant",
+    "Personal-Assistant",
+    "Administrative-Assistant"
+   ],
+   "parentCategories": [
+    "Human Resources"
+   ],
+   "description": "<h3>About <a href=\"https://himalayas.app/companies/freedup\">FreedUp</a>\n</h3><p><a href=\"https://himalayas.app/companies/freedup\">FreedUp</a> places talented Executive Assistants with founders and executives at growing US companies. We free leaders up by saving them time and effort so they can focus on the work only they can do. For our EAs, we aim to be one of the best US companies for LATAM and Filipino talent, with a supportive environment and real room to grow.</p><h3>About the role</h3><p>We're looking for a full-time Executive Assistant to support a Los Angeles-based real estate investor",
+   "pubDate": 1796490379,
+   "expiryDate": 1801674378,
+   "applicationLink": "https://himalayas.app/companies/freedup/jobs/executive-assistant-to-a-real-estate-investor-business-support?utm_source=api",
+   "guid": "https://himalayas.app/companies/freedup/jobs/executive-assistant-to-a-real-estate-investor-business-support"
+  }
+ ]
+}

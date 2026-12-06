@@ -1,0 +1,36 @@
+/* Offer letter check: layout the system classes do not cover. Tokens only. */
+
+.form { display: grid; gap: var(--s-4); }
+.exampleRow { display: grid; gap: var(--s-3); grid-template-columns: minmax(0, 1fr); align-items: end; }
+@media (min-width: 768px) { .exampleRow { grid-template-columns: minmax(0, 1fr) auto; } }
+:global(.textarea).letter { min-height: 280px; }
+.hint { font-size: var(--t-small); color: var(--muted); line-height: 1.45; }
+
+.summary { display: grid; gap: var(--s-5); }
+.counts { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.terms { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; }
+@media (min-width: 640px) { .terms { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-6); } }
+.term { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: var(--s-3); padding: var(--s-3) 0; border-bottom: 1px solid var(--line); }
+.term dt { color: var(--muted); font-size: var(--t-small); line-height: 1.5; }
+.term dd { margin: 0; font-weight: 500; line-height: 1.5; font-variant-numeric: tabular-nums; }
+
+.group { display: grid; gap: var(--s-3); }
+.groupHead { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-3); }
+.findings { border-top: 1px solid var(--line); }
+.finding { display: grid; gap: var(--s-3); padding: var(--s-5) 0; border-bottom: 1px solid var(--line); }
+.findingHead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-2) var(--s-3); }
+.findingTitle { font-weight: 500; font-size: var(--t-lead); line-height: 1.35; }
+.value { font-weight: 500; }
+.label { font-size: var(--t-label); font-weight: 500; color: var(--muted); margin-bottom: var(--s-1); }
+.quote { margin: 0; padding: var(--s-2) var(--s-3); border-left: 2px solid var(--line-strong); background: var(--surface); border-radius: 0 var(--r-sm) var(--r-sm) 0; font-size: var(--t-small); line-height: 1.55; overflow-wrap: anywhere; }
+.quotes { display: grid; gap: var(--s-2); }
+.asks { display: grid; gap: var(--s-1); }
+.asks li { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: var(--s-2); line-height: 1.5; }
+.asks li::before { content: ""; width: 6px; height: 6px; margin-top: 0.6em; border-radius: 999px; background: var(--ink); }
+
+.missing { display: grid; gap: var(--s-2); }
+.missing li { line-height: 1.5; }
+
+.questions { display: grid; gap: var(--s-3); counter-reset: q; }
+.questions li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--s-2); line-height: 1.55; }
+.questions li::before { counter-increment: q; content: counter(q) "."; color: var(--muted); font-variant-numeric: tabular-nums; }

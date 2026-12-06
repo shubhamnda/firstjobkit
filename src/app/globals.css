@@ -1,26 +1,110 @@
-@import "tailwindcss";
+/* FirstJobKit design system.
+   One system: the taste-skill system (tokens, grid, buttons, nav, cards, motion) plus Tailwind
+   utilities mapped onto the same tokens for app layouts. Tailwind's preflight is left out on purpose:
+   system.css owns the base. Never add a second button, card, radius or colour scale. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
 
+@import "../styles/taste/system.css";
+@import "../styles/taste/cards.css";
+@import "../styles/taste/ui-base.css";
+@import "../styles/taste/motion.css";
+@import "../styles/taste/backgrounds.css";
+@import "../styles/taste/layout.css";
+@import "../styles/taste/icon.css";
+@import "../styles/app.css";
+
+/* Palette, themes, fonts and the app shell live in app.css (imported last, so it wins). */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --font-text: var(--font-instrument), "Instrument Sans", system-ui, sans-serif;
+  --font-mono: var(--font-dm-mono), "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-tracking-xl: -0.036em;
+  --display-stretch: 100%;
+  --line: color-mix(in oklab, var(--ink) 13%, transparent);
 }
 
+/* Tailwind theme mapped to the system tokens, so utilities speak the same language:
+   bg-bg, bg-surface, text-ink, text-muted, border-line, rounded-lg (= --r-lg) ... */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-action: var(--action);
+  --color-action-ink: var(--action-ink);
+  --color-line: var(--line);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --radius-sm: var(--r-sm);
+  --radius-md: var(--r-md);
+  --radius-lg: var(--r-lg);
+  --font-sans: var(--font-text);
+  --font-mono: var(--font-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ---------------------------------------------------------------- app pages
+   Pages other than the home page are app screens (tools, job search). They use the same nav,
+   wrap, type, buttons and cards, but flow naturally instead of one-section-per-screen. */
+.app-head { display: grid; gap: var(--s-3); margin-bottom: var(--s-7); max-width: 62ch; }
+.app-head p { margin: 0; color: var(--muted); font-size: var(--t-lead); line-height: 1.5; }
+.crumbs { display: flex; gap: var(--s-2); font-size: var(--t-small); color: var(--muted); margin-bottom: var(--s-4); }
+.crumbs a { color: inherit; }
+
+/* panels used inside tools: one recipe */
+.tool-panel { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--s-5); min-width: 0; overflow-wrap: anywhere; }
+.tool-panel--surface { background: var(--surface) !important; border-color: transparent; }
+
+/* form controls: 48px fields, 13px labels, 16px text (system.md) */
+.field { display: grid; gap: 6px; }
+.field > label, .field > .field__label { font-size: var(--t-label); font-weight: 500; color: var(--ink); }
+.input, .select, .textarea {
+  font: inherit; font-size: 16px; color: var(--ink);
+  border: 1px solid color-mix(in oklab, var(--ink) 22%, transparent); border-radius: var(--r-sm);
+  padding: 0 14px; min-height: 48px; width: 100%;
+}
+.textarea { padding: 12px 14px; line-height: 1.55; resize: vertical; min-height: 160px; }
+.select { appearance: none; padding-right: 36px; background-repeat: no-repeat; background-position: right 12px center; background-size: 12px; }
+.input:focus-visible, .select:focus-visible, .textarea:focus-visible { outline: 2px solid var(--action); outline-offset: 1px; border-color: var(--action); }
+
+/* chips: filters and tags */
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px;
+  border-radius: 999px; border: 1px solid var(--line); color: var(--ink);
+  font: 500 var(--t-label)/1 var(--font-text); cursor: pointer; transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.chip:hover { border-color: color-mix(in oklab, var(--ink) 40%, transparent); }
+.chip[aria-pressed="true"], .chip.is-on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.tag { display: inline-flex; align-items: center; gap: 4px; min-height: 24px; padding: 0 8px; border-radius: 6px; background: var(--surface); color: var(--ink); font: 500 var(--t-label)/1 var(--font-text); }
+.tag--ok { background: color-mix(in oklab, var(--ok) 12%, var(--bg)); color: var(--ok); }
+.tag--warn { background: color-mix(in oklab, var(--warn) 12%, var(--bg)); color: var(--warn); }
+.tag--bad { background: color-mix(in oklab, var(--bad) 10%, var(--bg)); color: var(--bad); }
+
+.mono { font-family: var(--font-mono); }
+.num { font-variant-numeric: tabular-nums; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media print {
+  header.nav, footer.closing, .no-print { display: none !important; }
+  .app-page { padding: 0; }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+/* tool shell */
+.tool-body { display: grid; gap: var(--s-5); grid-template-columns: minmax(0, 1fr); }
+.tool-body > * { min-width: 0; }
+.related { margin-top: var(--s-9); }
+.related__h { font-size: var(--t-h3); margin: 0 0 var(--s-5); }
+.related__card { display: grid; gap: var(--s-2); text-decoration: none; color: var(--ink); }
+.app-footer { border-top: 1px solid var(--line); padding: var(--s-8) 0 var(--s-7); }
+.app-footer .closing__links { display: grid; gap: var(--s-7); }
+
+/* reading pages */
+.prose { max-width: 68ch; display: grid; gap: var(--s-4); font-size: var(--t-body); line-height: 1.7; }
+.prose h2 { font-size: var(--t-h3); line-height: 1.25; margin: var(--s-6) 0 0; }
+.prose p, .prose ul, .prose ol { margin: 0; }
+.prose ul, .prose ol { padding-left: 1.2em; display: grid; gap: var(--s-2); }
+.prose a:not(.btn) { color: var(--action); }
+.prose table { border-collapse: collapse; width: 100%; font-size: var(--t-small); }
+.prose th, .prose td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.prose th { font-weight: 500; font-size: var(--t-label); }

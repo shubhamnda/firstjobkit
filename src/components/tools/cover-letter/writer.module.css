@@ -1,0 +1,57 @@
+/* Layout for the writing tools (cover letter, outreach, follow-up, answer bank, LinkedIn).
+   Form on the left, live result on the right from 1024px; one column below. Tokens only. */
+.layout { display: grid; gap: var(--s-5); grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 1024px) {
+  .layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .layoutNarrowLeft { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  /* a live preview that stays in view; scrolls inside itself when taller than the screen */
+  .sticky { position: sticky; top: calc(var(--nav) + var(--s-4)); max-height: calc(100dvh - var(--nav) - var(--s-6)); overflow-y: auto; overscroll-behavior: contain; padding-right: var(--s-1); }
+}
+
+.stack { display: grid; gap: var(--s-4); }
+.stackLg { display: grid; gap: var(--s-5); }
+.stackSm { display: grid; gap: var(--s-2); }
+.row2 { display: grid; gap: var(--s-4); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) { .row2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+
+.head { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); align-items: center; justify-content: space-between; }
+.hint { font-size: var(--t-label); color: var(--muted); line-height: 1.45; margin: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: var(--s-2); }
+.fieldset > legend { font-size: var(--t-label); font-weight: 500; padding: 0; margin-bottom: var(--s-2); }
+
+.output {
+  white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--t-body); line-height: 1.6; color: var(--ink);
+  background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s-5); margin: 0;
+  font-family: var(--font-text);
+}
+.subject { font-size: var(--t-body); line-height: 1.5; background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s-3) var(--s-4); overflow-wrap: anywhere; }
+.placeholder { color: var(--muted); }
+
+.counter { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; font-size: var(--t-small); }
+
+.issues { display: grid; gap: var(--s-3); margin: 0; }
+.issues > li { display: grid; gap: 2px; padding-left: var(--s-4); border-left: 2px solid var(--line); }
+.issueWarn { border-left-color: var(--warn) !important; }
+.issueOk { border-left-color: var(--ok) !important; }
+.issues strong { font-weight: 500; }
+
+.notes { display: grid; gap: var(--s-2); margin: 0; padding-left: 1.1em; list-style: disc; }
+.notes > li { padding-left: 2px; }
+.steps { display: grid; gap: var(--s-2); margin: 0; padding-left: 1.4em; list-style: decimal; }
+
+.check { display: flex; gap: var(--s-3); align-items: flex-start; cursor: pointer; font-size: var(--t-body); line-height: 1.45; }
+.checkInline { align-self: end; min-height: 48px; align-items: center; }
+.check input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: var(--action); cursor: pointer; }
+
+.textareaSm { min-height: 96px; }
+.textareaMd { min-height: 120px; }
+
+/* small inline text button */
+.textBtn {
+  all: unset; cursor: pointer; color: var(--ink); font-weight: 500; font-size: var(--t-small);
+  text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); border-radius: 2px;
+  transition: text-decoration-color var(--dur) var(--ease);
+}
+.textBtn:hover { text-decoration-color: currentColor; }
+.textBtn:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }

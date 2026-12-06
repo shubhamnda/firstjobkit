@@ -1,0 +1,45 @@
+# FirstJobKit
+
+> Free job search website for every job seeker, worldwide. A daily search of jobs at every level, from internships to senior roles, collected from company career pages, plus 21 free tools that run entirely in the browser (nothing is uploaded, no sign-up, no fees ever).
+
+## Jobs
+- [Search jobs](https://firstjobkit.site/jobs/): filter by level, remote, visa sponsorship, region, country, field, salary shown, graduation year and experience asked.
+- [Internships](https://firstjobkit.site/jobs/internships/)
+- [New grad jobs](https://firstjobkit.site/jobs/new-grad-jobs/)
+- [Remote jobs](https://firstjobkit.site/jobs/remote-jobs/)
+- [Jobs with visa sponsorship](https://firstjobkit.site/jobs/visa-sponsorship-jobs/)
+- [Fresher jobs in India](https://firstjobkit.site/jobs/jobs-in-india/)
+- [Job alerts by RSS](https://firstjobkit.site/alerts/)
+
+## Resume tools
+- [Resume builder](https://firstjobkit.site/tools/resume-builder/): ATS-friendly one-page resume, PDF download.
+- [Resume and job match](https://firstjobkit.site/tools/ats-checker/): match score and missing keywords against a job description.
+- [PDF readability test](https://firstjobkit.site/tools/pdf-ats-test/): what an applicant tracking system reads from a resume PDF.
+- [Bullet point checker](https://firstjobkit.site/tools/bullet-checker/)
+- [Job post decoder](https://firstjobkit.site/tools/job-decoder/): must-haves, years asked, red flags.
+
+## Applying
+- [Cover letter writer](https://firstjobkit.site/tools/cover-letter/)
+- [Referral and cold messages](https://firstjobkit.site/tools/outreach-messages/)
+- [Follow-up planner](https://firstjobkit.site/tools/follow-up/)
+- [Application answer bank](https://firstjobkit.site/tools/answer-bank/)
+- [LinkedIn headline and summary](https://firstjobkit.site/tools/linkedin-headline/)
+- [Application tracker](https://firstjobkit.site/tools/tracker/)
+
+## Interviews
+- [Interview question bank](https://firstjobkit.site/tools/interview-questions/): 167 questions with what a good answer covers.
+- [STAR story builder](https://firstjobkit.site/tools/star-stories/)
+- [Mock interview timer](https://firstjobkit.site/tools/mock-interview/)
+- [Questions to ask the interviewer](https://firstjobkit.site/tools/questions-to-ask/)
+
+## Offers, pay and safety
+- [Take-home pay calculator](https://firstjobkit.site/tools/take-home-pay/): US, UK, India, Germany, Canada, Australia, Singapore, Ireland.
+- [Offer comparison](https://firstjobkit.site/tools/offer-compare/)
+- [Salary converter](https://firstjobkit.site/tools/salary-converter/)
+- [Negotiation script](https://firstjobkit.site/tools/negotiation-script/)
+- [Job scam checker](https://firstjobkit.site/tools/scam-checker/)
+- [Offer letter check](https://firstjobkit.site/tools/offer-letter-check/)
+
+## About
+- [How it works](https://firstjobkit.site/about/)
+- [Sponsor FirstJobKit](https://firstjobkit.site/sponsor/)

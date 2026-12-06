@@ -1,0 +1,9 @@
+.options { display: grid; gap: var(--s-3); margin: 0; padding: 0; list-style: none; }
+.option { display: grid; gap: var(--s-3); padding: var(--s-4); }
+.headline { margin: 0; font-size: var(--t-lead); line-height: 1.45; font-weight: 500; overflow-wrap: anywhere; }
+.optionFoot { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; justify-content: space-between; }
+.optionFoot > p { flex: 1 1 220px; }
+
+.checklist { display: grid; gap: var(--s-3); margin: 0; padding: 0; list-style: none; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1024px) { .checklist { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--s-6); } }
+.checkTitle { font-weight: 500; }

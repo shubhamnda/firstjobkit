@@ -1,0 +1,37 @@
+/* Job scam checker: layout the system classes do not cover. Tokens only. */
+
+.form { display: grid; gap: var(--s-4); }
+.pair { display: grid; gap: var(--s-4); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 768px) { .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.hint { font-size: var(--t-small); color: var(--muted); line-height: 1.45; }
+:global(.textarea).message { min-height: 220px; }
+
+.result { display: grid; gap: var(--s-5); }
+.levelRow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); }
+.level { font-size: var(--t-h3); line-height: 1.2; }
+.levelBar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; max-width: 360px; }
+.levelSeg { height: 8px; border-radius: 999px; background: var(--surface); }
+.segLow { background: var(--ok); }
+.segMedium { background: var(--warn); }
+.segHigh { background: var(--bad); }
+.levelScale { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; max-width: 360px; font-size: var(--t-label); color: var(--muted); }
+
+.signals { border-top: 1px solid var(--line); }
+.signal { display: grid; gap: var(--s-2); padding: var(--s-4) 0; border-bottom: 1px solid var(--line); }
+.signalHead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-2) var(--s-3); }
+.signalTitle { font-weight: 500; font-size: var(--t-body); }
+.evidence { display: grid; gap: var(--s-2); }
+.quote { margin: 0; padding: var(--s-2) var(--s-3); border-left: 2px solid var(--line-strong); background: var(--surface); border-radius: 0 var(--r-sm) var(--r-sm) 0; font-size: var(--t-small); line-height: 1.5; overflow-wrap: anywhere; }
+
+.steps { display: grid; gap: var(--s-3); counter-reset: step; }
+.steps li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--s-2); line-height: 1.55; }
+.steps li::before { counter-increment: step; content: counter(step); display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 999px; border: 1px solid var(--line-strong); font-size: var(--t-label); font-variant-numeric: tabular-nums; }
+
+.report { display: grid; gap: var(--s-4); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 768px) { .report { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.region { display: grid; gap: var(--s-1); align-content: start; }
+.regionName { font-weight: 500; }
+.region li { line-height: 1.5; }
+.ext { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); overflow-wrap: anywhere; }
+.ext:hover { text-decoration-color: currentColor; }
+.stale { font-size: var(--t-small); color: var(--warn); }

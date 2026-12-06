@@ -1,0 +1,14 @@
+{
+  // Cloudflare Worker that serves the static site in out/ (created in the dashboard as "black-wind-9365").
+  // Deploy: pnpm build && npx wrangler deploy   (run `npx wrangler login` once first)
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "black-wind-9365",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    // unknown paths show out/404.html with a 404 status
+    "not_found_handling": "404-page",
+    // /jobs and /jobs/ both serve jobs/index.html
+    "html_handling": "auto-trailing-slash"
+  }
+}

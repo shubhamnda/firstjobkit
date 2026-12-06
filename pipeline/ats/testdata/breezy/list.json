@@ -1,0 +1,205 @@
+[
+ {
+  "id": "4f7a7608a8d3",
+  "friendly_id": "4f7a7608a8d3-senior-software-quality-engineer-remote",
+  "name": "Senior Software Quality Engineer (Remote)",
+  "url": "https://continued.breezy.hr/p/4f7a7608a8d3-senior-software-quality-engineer-remote",
+  "published_date": "2026-11-20T21:21:43.598Z",
+  "type": {
+   "id": "fullTime",
+   "name": "Full-Time"
+  },
+  "location": {
+   "id": "bc02ff959176",
+   "country": {
+    "id": "US",
+    "name": "United States"
+   },
+   "state": {
+    "id": "TX",
+    "name": "Texas"
+   },
+   "city": "Austin",
+   "primary": true,
+   "is_remote": true,
+   "remote_details": {
+    "value": "remote",
+    "label": "Fully remote, no location restrictions"
+   },
+   "streetAddress": {
+    "location": "2028 E Ben White Blvd 240 8855, Austin, TX 78741, USA",
+    "components": [
+     {
+      "long_name": "240 8855",
+      "short_name": "240 8855",
+      "types": [
+       "subpremise"
+      ]
+     },
+     {
+      "long_name": "2028",
+      "short_name": "2028",
+      "types": [
+       "street_number"
+      ]
+     },
+     {
+      "long_name": "E Ben White Blvd",
+      "short_name": "E Ben White Blvd",
+      "types": [
+       "route"
+      ]
+     },
+     {
+      "long_name": "Austin",
+      "short_name": "Austin",
+      "types": [
+       "locality",
+       "political"
+      ]
+     },
+     {
+      "long_name": "Hays County",
+      "short_name": "Hays County",
+      "types": [
+       "administrative_area_level_2",
+       "political"
+      ]
+     },
+     {
+      "long_name": "Texas",
+      "short_name": "TX",
+      "types": [
+       "administrative_area_level_1",
+       "political"
+      ]
+     },
+     {
+      "long_name": "United States",
+      "short_name": "US",
+      "types": [
+       "country",
+       "political"
+      ]
+     },
+     {
+      "long_name": "78741",
+      "short_name": "78741",
+      "types": [
+       "postal_code"
+      ]
+     },
+     {
+      "long_name": "6966",
+      "short_name": "6966",
+      "types": [
+       "postal_code_suffix"
+      ]
+     }
+    ]
+   },
+   "name": "Austin, TX"
+  },
+  "department": "Technology",
+  "salary": "",
+  "company": {
+   "name": "Continued",
+   "logo_url": "https://gallery-cdn.breezy.hr/3677ee92-59e3-4d2f-a52c-abf84a92f061/continued-Logo_clear.png",
+   "friendly_id": "continued",
+   "isMultipleLocationsEnabled": true
+  },
+  "locations": [
+   {
+    "id": "bc02ff959176",
+    "country": {
+     "id": "US",
+     "name": "United States"
+    },
+    "state": {
+     "id": "TX",
+     "name": "Texas"
+    },
+    "city": "Austin",
+    "primary": true,
+    "is_remote": true,
+    "remote_details": {
+     "value": "remote",
+     "label": "Fully remote, no location restrictions"
+    },
+    "streetAddress": {
+     "location": "2028 E Ben White Blvd 240 8855, Austin, TX 78741, USA",
+     "components": [
+      {
+       "long_name": "240 8855",
+       "short_name": "240 8855",
+       "types": [
+        "subpremise"
+       ]
+      },
+      {
+       "long_name": "2028",
+       "short_name": "2028",
+       "types": [
+        "street_number"
+       ]
+      },
+      {
+       "long_name": "E Ben White Blvd",
+       "short_name": "E Ben White Blvd",
+       "types": [
+        "route"
+       ]
+      },
+      {
+       "long_name": "Austin",
+       "short_name": "Austin",
+       "types": [
+        "locality",
+        "political"
+       ]
+      },
+      {
+       "long_name": "Hays County",
+       "short_name": "Hays County",
+       "types": [
+        "administrative_area_level_2",
+        "political"
+       ]
+      },
+      {
+       "long_name": "Texas",
+       "short_name": "TX",
+       "types": [
+        "administrative_area_level_1",
+        "political"
+       ]
+      },
+      {
+       "long_name": "United States",
+       "short_name": "US",
+       "types": [
+        "country",
+        "political"
+       ]
+      },
+      {
+       "long_name": "78741",
+       "short_name": "78741",
+       "types": [
+        "postal_code"
+       ]
+      },
+      {
+       "long_name": "6966",
+       "short_name": "6966",
+       "types": [
+        "postal_code_suffix"
+       ]
+      }
+     ]
+    },
+    "name": "Austin, TX"
+   }
+  ]
+ }
+]

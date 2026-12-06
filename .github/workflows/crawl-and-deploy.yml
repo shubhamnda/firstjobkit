@@ -1,0 +1,171 @@
+name: Crawl jobs and deploy
+
+# Daily: crawl every company board in parallel parts, merge them into the static search index,
+# build the site and deploy out/ to the Cloudflare Worker "black-wind-9365" (static assets, free plan).
+#
+# Secrets:   CLOUDFLARE_API_TOKEN (Workers Scripts: Edit), CLOUDFLARE_ACCOUNT_ID, TELEGRAM_BOT_TOKEN (optional)
+# Variables: SITE_URL (default https://firstjobkit.site), GOOGLE_SITE_VERIFICATION, TELEGRAM_CHAT_ID (optional)
+
+on:
+  schedule:
+    - cron: "17 4 * * *" # daily, 04:17 UTC
+  workflow_dispatch:
+    inputs:
+      recheck_dead:
+        description: "Also retry boards that returned 404 on earlier runs"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: crawl-and-deploy
+  cancel-in-progress: false
+
+env:
+  # keep in step with the matrix below
+  CRAWL_PARTS: 8
+  SITE_URL: ${{ vars.SITE_URL || 'https://firstjobkit.site' }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Pipeline tests (classifier, index, fetchers, feeds)
+        run: pnpm test:pipeline
+
+  crawl:
+    needs: test
+    runs-on: ubuntu-latest
+    # GitHub's limit is 6 h per job; parts stop starting new boards after CRAWL_DEADLINE_MIN
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6, 7, 8]
+    env:
+      CRAWL_DEADLINE_MIN: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      # board health (dead boards are skipped) and first-seen dates, saved by the deploy job
+      - name: Restore crawler cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            pipeline/.cache/health.json
+            pipeline/.cache/first-seen.json
+          key: crawl-cache-${{ github.run_id }}
+          restore-keys: crawl-cache-
+
+      - name: Crawl part ${{ matrix.part }}
+        run: pnpm crawl --part ${{ matrix.part }}/${{ env.CRAWL_PARTS }} ${{ inputs.recheck_dead && '--recheck-dead' || '' }}
+
+      - name: Upload part
+        uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.part }}
+          path: pipeline/.cache/parts/
+          retention-days: 3
+
+  deploy:
+    needs: crawl
+    # a failed part leaves its boards out of today's list; the merge refuses to publish a near-empty one
+    if: ${{ !cancelled() && needs.crawl.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ vars.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Restore crawler cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            pipeline/.cache/health.json
+            pipeline/.cache/first-seen.json
+          key: crawl-cache-${{ github.run_id }}
+          restore-keys: crawl-cache-
+
+      - name: Download parts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: part-*
+          merge-multiple: true
+          path: pipeline/.cache/parts
+
+      - name: Merge parts and build the search index
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
+        run: pnpm merge --min-jobs 1000
+
+      - name: Save crawler cache
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            pipeline/.cache/health.json
+            pipeline/.cache/first-seen.json
+          key: crawl-cache-${{ github.run_id }}
+
+      - name: Build static site
+        env:
+          # canonical URLs, sitemap and share cards
+          NEXT_PUBLIC_SITE_URL: ${{ env.SITE_URL }}
+          NEXT_PUBLIC_REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+          # optional: the HTML-tag code from Google Search Console
+          NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+        run: pnpm build
+
+      # Workers static assets (free plan): at most 20,000 files and 25 MiB per file
+      - name: Check deploy limits
+        run: |
+          files=$(find out -type f | wc -l)
+          big=$(find out -type f -size +25M | head -5)
+          echo "out/: $files files, $(du -sh out | cut -f1)"
+          if [ "$files" -gt 19500 ]; then echo "::error::$files files is over the 20,000-file limit"; exit 1; fi
+          if [ -n "$big" ]; then echo "::error::files over 25 MiB: $big"; exit 1; fi
+
+      - name: Deploy to Cloudflare
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          # wrangler.jsonc: Worker "black-wind-9365" serving ./out as static assets
+          command: deploy
+
+      - name: Upload crawl report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: crawl-report
+          path: pipeline/.cache/last-run.json
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Telegram digest (optional)
+        if: env.TELEGRAM_BOT_TOKEN != '' && env.TELEGRAM_CHAT_ID != ''
+        continue-on-error: true
+        run: pnpm tsx pipeline/telegram-digest.ts

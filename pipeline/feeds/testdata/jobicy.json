@@ -1,0 +1,110 @@
+{
+ "apiVersion": "2.4.1",
+ "documentationUrl": "https://jobi.cy/apidocs",
+ "unifiedEndpoint": "https://jobicy.com/api/jobs",
+ "friendlyNotice": "Thanks for using Jobicy API! Please ensure Jobicy is clearly credited with a direct link to the source, and all application buttons redirect to the original job URL provided in this feed. That\u2019s all! You might be building something amazing, we wish you the best of luck!",
+ "jobCount": 5,
+ "lastUpdate": "2026-12-05T12:47:09+00:00",
+ "nextCursor": null,
+ "hasMore": false,
+ "appliedFilters": {
+  "count": 5
+ },
+ "jobs": [
+  {
+   "id": 167569,
+   "url": "https://jobicy.com/jobs/167569-director-of-it",
+   "jobSlug": "167569-director-of-it",
+   "jobTitle": "Director of IT",
+   "companySlug": "nex",
+   "companyName": "Nex",
+   "companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2026/12/d849355a2e3e-221.webp",
+   "jobIndustry": [
+    "DevOps & Infrastructure"
+   ],
+   "jobType": [
+    "Full-Time"
+   ],
+   "jobTypeSlugs": [
+    "full-time"
+   ],
+   "jobLevelSlugs": [
+    "director"
+   ],
+   "jobGeo": "USA",
+   "jobLevel": "Director",
+   "jobExcerpt": "Nex is on a mission to help families rediscover the joy of movement. Created by parents for parents, Nex combines technology and play to deliver fun, social, and interactive experiences powered by natural body motion, encouraging kids and adults to move more, play more, and have fun together. Nex Playground, the company\u2019s award-winning active play&hellip;",
+   "jobDescription": "<p><a href=\"https://jobicy.com/company/nex\" target=\"_blank\" rel=\"noopener\">Nex</a> is on a mission to help families rediscover the joy of movement. Created by parents for parents, Nex combines technology and play to deliver fun, social, and interactive experiences powered by natural body motion, encouraging kids and adults to move more, play more, and have fun together. Nex Playground, the company\u2019s award-winning active play system, is purpose-built to get families moving year-round, with safety and privacy as core considerations in its intentional design. It is certified kidSAFE+ COPPA compli",
+   "pubDate": "2026-12-05T12:47:09+00:00",
+   "expiryDate": "2027-01-04T23:59:59+00:00",
+   "salaryMin": 175000,
+   "salaryMax": 250000,
+   "salaryCurrency": "USD",
+   "salaryPeriod": "yearly"
+  },
+  {
+   "id": 167568,
+   "url": "https://jobicy.com/jobs/167568-b2b-account-executive",
+   "jobSlug": "167568-b2b-account-executive",
+   "jobTitle": "B2B Account Executive!",
+   "companySlug": "distro",
+   "companyName": "Distro",
+   "companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2026/12/ca1bd1aabb80-221.webp",
+   "jobIndustry": [
+    "Sales"
+   ],
+   "jobType": [
+    "Full-Time"
+   ],
+   "jobTypeSlugs": [
+    "full-time"
+   ],
+   "jobLevelSlugs": [
+    "director"
+   ],
+   "jobGeo": "USA",
+   "jobLevel": "Director",
+   "jobExcerpt": "Ready to take your sales career to the next level? Join a recognized leader in Human Capital Management (HCM) solutions, helping businesses streamline HR, payroll, employee benefits, and workforce management. Named one of FORTUNE\u00ae Magazine's Most Innovative Companies for two consecutive years, this organization supports over 740,000 business clients across the U.S. and Europe. Why&hellip;",
+   "jobDescription": "<p>Ready to take your sales career to the next level?\ud83c\udf1f</p>\n<p>Join a recognized leader in Human Capital Management (HCM) solutions, helping businesses streamline HR, payroll, employee benefits, and workforce management. Named one of FORTUNE\u00ae Magazine's Most Innovative Companies for two consecutive years, this organization supports over 740,000 business clients across the U.S. and Europe.</p>\n<p>Why You'll Love This Opportunity:</p>\n<p>Negotiable Base Salary (95K - 100K/per year) + Uncapped Commissions 9-Month Guaranteed Ramp-Up Top Performers Earnings Annually Comprehensive Medical, Dental &am",
+   "pubDate": "2026-12-05T12:47:06+00:00",
+   "expiryDate": "2027-01-04T23:59:59+00:00",
+   "salaryMin": 95000,
+   "salaryMax": 100000,
+   "salaryCurrency": "USD",
+   "salaryPeriod": "yearly"
+  },
+  {
+   "id": 167567,
+   "url": "https://jobicy.com/jobs/167567-director-advanced-analytics",
+   "jobSlug": "167567-director-advanced-analytics",
+   "jobTitle": "Director, Advanced Analytics",
+   "companySlug": "cookunity",
+   "companyName": "CookUnity",
+   "companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2026/11/160bb29dae89-221.webp",
+   "jobIndustry": [
+    "Data Science & Analytics"
+   ],
+   "jobType": [
+    "Full-Time"
+   ],
+   "jobTypeSlugs": [
+    "full-time"
+   ],
+   "jobLevelSlugs": [
+    "director"
+   ],
+   "jobGeo": "USA",
+   "jobLevel": "Director",
+   "jobExcerpt": "About CookUnity: Food has lost its soul to modern convenience. And with it, it has lost the power to nourish, inspire, and connect us. So in 2018, CookUnity was founded as the first-of-its-kind platform that connects the world with the source of truly great food: chefs. Today, CookUnity delivers 50 million meals a year from&hellip;",
+   "jobDescription": "<h3>About <a href=\"https://jobicy.com/company/cookunity\" target=\"_blank\" rel=\"noopener\">CookUnity</a>:</h3>\n<p>Food has lost its soul to modern convenience. And with it, it has lost the power to nourish, inspire, and connect us. So in 2018, CookUnity was founded as the first-of-its-kind platform that connects the world with the source of truly great food: chefs. Today, CookUnity delivers 50 million meals a year from the industry\u2019s best chefs to homes all over the country. Fresh. Ready-to-eat. And crafted with the passion that nourishes body and soul.</p>\n<p>Unwilling to stop there, CookUnity i",
+   "pubDate": "2026-12-05T12:47:04+00:00",
+   "expiryDate": "2027-01-04T23:59:59+00:00",
+   "salaryMin": 240000,
+   "salaryMax": 270000,
+   "salaryCurrency": "USD",
+   "salaryPeriod": "yearly"
+  }
+ ],
+ "statusCode": 200,
+ "success": true
+}

@@ -1,0 +1,28 @@
+.head { display: grid; gap: 12px; max-width: 72ch; margin-bottom: 24px; }
+.head h1 { font-size: clamp(32px, 2.2vw + 20px, 48px); line-height: 1.05; letter-spacing: -0.035em; }
+.head p { color: var(--muted); font-size: var(--t-lead); line-height: 1.5; margin: 0; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; }
+.fact { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 999px; background: var(--card-bg); border: 1px solid var(--line); font: 600 14px/1 var(--font-text); }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+.list { display: grid; gap: 10px; }
+.row {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center;
+  padding: 14px 16px; border-radius: 16px; background: var(--card-bg); border: 1px solid var(--line);
+}
+.avatar { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 11px; color: #fff; font: 700 14px/1 var(--font-text); }
+.main { display: grid; gap: 4px; min-width: 0; }
+.title { font: 700 16.5px/1.3 var(--font-text); letter-spacing: -0.01em; }
+.title a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 14px; color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.apply { white-space: nowrap; }
+.more { margin-top: 20px; }
+.browse { margin-top: 56px; display: grid; gap: 28px; }
+.browseGroup h3 { font: 700 15px/1 var(--font-text); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; }
+.links a[aria-current="page"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.empty { padding: 24px; border-radius: 16px; background: var(--card-bg); border: 1px solid var(--line); }
+@media (max-width: 639px) {
+  .row { grid-template-columns: auto minmax(0, 1fr); }
+  .apply { grid-column: 1 / -1; justify-self: stretch; }
+}

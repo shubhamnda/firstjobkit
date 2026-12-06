@@ -39,3 +39,13 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# generated job data (the crawler writes it; CI builds it fresh every day)
+/public/data/
+/pipeline/.cache/
+
+# wrangler
+.wrangler/
+
+# design tool history
+.taste-skill/

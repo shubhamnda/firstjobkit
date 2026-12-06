@@ -1,0 +1,256 @@
+{
+  "generatedAt": "2026-12-06T09:51:22.585Z",
+  "totalUnique": 72058,
+  "boardsPerAts": {
+    "workday": 7404,
+    "greenhouse": 8087,
+    "lever": 2442,
+    "ashby": 4351,
+    "smartrecruiters": 13660,
+    "personio": 7825,
+    "teamtailor": 4756,
+    "bamboohr": 10999,
+    "breezy": 2388,
+    "oracle": 1746,
+    "workable": 4862,
+    "recruitee": 3538
+  },
+  "mentionsPerSource": {
+    "kalil0321/ats-scrapers": {
+      "greenhouse": 7348,
+      "lever": 2368,
+      "ashby": 4085,
+      "smartrecruiters": 11871,
+      "workable": 4754,
+      "recruitee": 3432
+    },
+    "amikai/openings-mcp": {
+      "greenhouse": 2599,
+      "lever": 2115,
+      "ashby": 1419,
+      "smartrecruiters": 11258,
+      "workable": 3918,
+      "recruitee": 1083
+    },
+    "colophon-group/jobseek": {
+      "ashby": 936,
+      "greenhouse": 2576,
+      "recruitee": 108,
+      "lever": 203,
+      "workable": 85,
+      "smartrecruiters": 163
+    },
+    "Riley-Dorrington/job-board-aggregator": {
+      "greenhouse": 8332,
+      "lever": 4368,
+      "ashby": 3161
+    },
+    "outscal/OpenJobs": {
+      "lever": 610,
+      "workable": 401,
+      "greenhouse": 1196,
+      "smartrecruiters": 427,
+      "ashby": 313,
+      "recruitee": 104
+    },
+    "career-ops-hq/career-ops": {
+      "greenhouse": 75,
+      "ashby": 57,
+      "lever": 15,
+      "workable": 3,
+      "recruitee": 1,
+      "smartrecruiters": 1
+    },
+    "ever-co/ever-jobs": {
+      "greenhouse": 27,
+      "lever": 1,
+      "ashby": 1
+    },
+    "namaserajesh/ai-job-search-india": {
+      "smartrecruiters": 2,
+      "greenhouse": 30,
+      "lever": 6,
+      "ashby": 1
+    }
+  },
+  "discovery": {
+    "licences": {
+      "kalil0321/ats-scrapers": "MIT (code), CC0-1.0 (dataset)",
+      "amikai/openings-mcp": "MIT",
+      "Riley-Dorrington/job-board-aggregator": "MIT",
+      "veresk06/open-ats-feed": "MIT",
+      "colophon-group/jobseek": "MIT",
+      "outscal/OpenJobs": "MIT",
+      "career-ops-hq/career-ops": "MIT",
+      "ever-co/ever-jobs": "MIT",
+      "namaserajesh/ai-job-search-india": "MIT",
+      "EmanuelNader/Engineering-Internship-Job-Board-Bot": "MIT",
+      "vanshb03/Summer2027-Internships": "MIT",
+      "dportik/Biotech-Job-Search-Engine": "MIT",
+      "Shreyas1432/job-search-pipeline": "MIT",
+      "EA-1-AU/PerTern": "MIT",
+      "eeshsaxena/outreach-emails": "MIT",
+      "Common Crawl": "Common Crawl Terms of Use (public web data, URL index only)"
+    },
+    "boardsPerSource": {
+      "veresk06/open-ats-feed": {
+        "greenhouse": 6477,
+        "lever": 2271,
+        "ashby": 3563,
+        "personio": 1,
+        "teamtailor": 2695,
+        "breezy": 2218,
+        "workable": 2995,
+        "recruitee": 2401
+      },
+      "Common Crawl": {
+        "greenhouse": 5099,
+        "workday": 4578,
+        "lever": 313,
+        "ashby": 2903,
+        "smartrecruiters": 1438,
+        "personio": 3520,
+        "teamtailor": 1389,
+        "bamboohr": 5081,
+        "oracle": 1223,
+        "workable": 2920,
+        "recruitee": 1031
+      },
+      "kalil0321/ats-scrapers": {
+        "greenhouse": 7250,
+        "workday": 5239,
+        "lever": 2243,
+        "ashby": 4098,
+        "smartrecruiters": 11867,
+        "personio": 5866,
+        "teamtailor": 4106,
+        "bamboohr": 10363,
+        "breezy": 2372,
+        "oracle": 899,
+        "workable": 4751,
+        "recruitee": 3419
+      },
+      "Riley-Dorrington/job-board-aggregator": {
+        "greenhouse": 4969,
+        "workday": 5603,
+        "lever": 1899,
+        "ashby": 2332,
+        "bamboohr": 7399
+      },
+      "colophon-group/jobseek": {
+        "greenhouse": 2304,
+        "workday": 586,
+        "lever": 176,
+        "ashby": 868,
+        "smartrecruiters": 155,
+        "personio": 54,
+        "teamtailor": 61,
+        "bamboohr": 30,
+        "breezy": 25,
+        "oracle": 132,
+        "workable": 82,
+        "recruitee": 100
+      },
+      "amikai/openings-mcp": {
+        "greenhouse": 2453,
+        "workday": 3131,
+        "lever": 1929,
+        "ashby": 1,
+        "smartrecruiters": 2,
+        "teamtailor": 1227,
+        "bamboohr": 956,
+        "oracle": 1039,
+        "recruitee": 1083
+      },
+      "outscal/OpenJobs": {
+        "greenhouse": 453,
+        "workday": 126,
+        "lever": 171,
+        "ashby": 212,
+        "smartrecruiters": 283,
+        "personio": 25,
+        "teamtailor": 20,
+        "bamboohr": 137,
+        "breezy": 40,
+        "oracle": 5,
+        "workable": 171,
+        "recruitee": 55
+      },
+      "vanshb03/Summer2027-Internships": {
+        "greenhouse": 187,
+        "workday": 354,
+        "lever": 57,
+        "ashby": 60,
+        "smartrecruiters": 20,
+        "bamboohr": 3,
+        "breezy": 5,
+        "oracle": 35,
+        "workable": 12,
+        "recruitee": 1
+      },
+      "ever-co/ever-jobs": {
+        "greenhouse": 704,
+        "workday": 56,
+        "lever": 173,
+        "ashby": 215,
+        "smartrecruiters": 217,
+        "recruitee": 78
+      },
+      "EmanuelNader/Engineering-Internship-Job-Board-Bot": {
+        "greenhouse": 109,
+        "workday": 250,
+        "lever": 27,
+        "ashby": 72,
+        "smartrecruiters": 20,
+        "bamboohr": 2,
+        "breezy": 1,
+        "oracle": 23,
+        "workable": 7
+      },
+      "career-ops-hq/career-ops": {
+        "greenhouse": 42,
+        "lever": 11,
+        "ashby": 55,
+        "smartrecruiters": 1,
+        "teamtailor": 1,
+        "workable": 3,
+        "recruitee": 1
+      },
+      "dportik/Biotech-Job-Search-Engine": {
+        "greenhouse": 31,
+        "workday": 21,
+        "lever": 4,
+        "ashby": 9,
+        "smartrecruiters": 1,
+        "oracle": 2,
+        "recruitee": 1
+      },
+      "Shreyas1432/job-search-pipeline": {
+        "greenhouse": 20,
+        "workday": 8,
+        "ashby": 7,
+        "smartrecruiters": 1,
+        "personio": 1,
+        "teamtailor": 2
+      },
+      "namaserajesh/ai-job-search-india": {
+        "greenhouse": 15,
+        "workday": 16,
+        "lever": 6,
+        "ashby": 1,
+        "smartrecruiters": 1,
+        "oracle": 3
+      },
+      "EA-1-AU/PerTern": {
+        "workday": 67,
+        "oracle": 1
+      },
+      "eeshsaxena/outreach-emails": {
+        "workday": 4,
+        "ashby": 8,
+        "smartrecruiters": 2
+      }
+    },
+    "unverifiedBoards": {}
+  }
+}

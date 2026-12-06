@@ -1,0 +1,14 @@
+# Cloudflare static-asset headers (copied to out/_headers by the build).
+# Search index builds never change once written: cache them for a year. The files that point at the
+# current build are revalidated on every visit, so a new daily crawl shows up at once.
+/data/v2/b/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/data/v2/index.json
+  Cache-Control: public, max-age=0, must-revalidate
+
+/data/meta.json
+  Cache-Control: public, max-age=0, must-revalidate
+
+/data/feeds/*
+  Cache-Control: public, max-age=3600

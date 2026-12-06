@@ -1,0 +1,19 @@
+.form { display: grid; gap: var(--s-5); align-content: start; }
+.col { display: grid; gap: var(--s-5); align-content: start; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); }
+.triple { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); }
+@media (max-width: 479px) { .triple { grid-template-columns: 1fr; } }
+.fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.fieldset > legend { padding: 0; margin-bottom: var(--s-3); font-size: var(--t-label); font-weight: 500; color: var(--muted); }
+.empty { display: grid; gap: var(--s-3); }
+
+.table { width: 100%; border-collapse: collapse; font-size: var(--t-body); }
+.table caption { text-align: left; font: 500 var(--t-card)/1.3 var(--font-text); padding-bottom: var(--s-4); }
+.caption { display: block; margin-top: var(--s-1); font-size: var(--t-small); font-weight: 400; color: var(--muted); }
+.table th, .table td { padding: 12px 0; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.table th { text-align: left; font-weight: 400; padding-right: var(--s-4); }
+.table td { text-align: right; font-size: var(--t-lead); white-space: nowrap; }
+.table tr:last-child th, .table tr:last-child td { border-bottom: 0; }
+.from th, .from td { font-weight: 600; }
+
+.notes { display: grid; gap: var(--s-3); font-size: var(--t-small); line-height: 1.5; }

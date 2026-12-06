@@ -1,0 +1,28 @@
+/* Small form pieces shared by the pay tools (take-home pay, offer comparison, salary converter,
+   negotiation script). Tokens only. */
+.hint { font-size: var(--t-small); line-height: 1.45; color: var(--muted); margin: 0; }
+.affix { position: relative; display: block; }
+.affix :global(.input) { width: 100%; }
+.prefix, .suffix {
+  position: absolute; top: 0; bottom: 0; display: flex; align-items: center;
+  color: var(--muted); font-size: var(--t-small); pointer-events: none;
+}
+.prefix { left: 14px; }
+.suffix { right: 14px; }
+.withPrefix { padding-left: 34px !important; }
+.withSuffix { padding-right: 64px !important; }
+
+.check { display: flex; gap: var(--s-3); align-items: flex-start; cursor: pointer; font-size: var(--t-body); line-height: 1.45; }
+.check input {
+  flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--action); cursor: pointer;
+}
+.check input:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+.check:hover input { filter: brightness(0.94); }
+.checkText { display: grid; gap: 2px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.chips :global(.chip) { min-height: 40px; padding: 0 14px; font-size: var(--t-small); }
+.chips :global(.chip):focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+
+.range { width: 100%; accent-color: var(--action); min-height: 32px; cursor: pointer; }
+.range:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }

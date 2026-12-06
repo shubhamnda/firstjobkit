@@ -1,0 +1,102 @@
+{
+ "items": [
+  {
+   "Id": "350870",
+   "Title": "Lead Principal Application Software Engineer",
+   "Category": "Product and Research",
+   "RequisitionType": "Professional",
+   "JobGrade": null,
+   "RequisitionId": 302971640720370,
+   "ExternalPostedStartDate": "2026-12-05T00:32:33+00:00",
+   "JobLevel": null,
+   "JobSchedule": "Full time",
+   "JobShift": null,
+   "StudyLevel": null,
+   "InternationalTravelRequired": null,
+   "ExternalContactName": null,
+   "ExternalContactEmail": null,
+   "ContractType": null,
+   "ExternalPostedEndDate": null,
+   "JobFamilyId": 302958497961752,
+   "GeographyId": 300000000149325,
+   "GeographyNodeId": 100930937790276,
+   "ExternalDescriptionStr": "<p>Oracle Health is seeking a hands-on Lead Principal Software Development Application Engineer to help design and build Oracle Clinical One, a cloud-based platform that supports clinical trial workflows for pharmaceutical companies, biotechnology organizations, and research institutions worldwide.</p>\n<p>Clinical One runs on Oracle Cloud Infrastructure (OCI), using Java, microservices, and REST APIs to support a global, multitenant application. You will join the engineering team responsible for core capabilities across study design, authentication, site and depot management, and codelist services.</p>\n<p>In this IC5 individual contributor role, you will shape application architecture, solve",
+   "CorporateDescriptionStr": "<p style=\"margin-bottom:12pt\">Only Oracle brings together the data, infrastructure, applications, and expertise to power everything from industry innovations to life-saving care. And with AI embedded across our products and services, we help customers turn that promise into a better future for all. Discover your potential at a company leading the way in AI and cloud solutions that impact billions of lives.</p>\n<p style=\"margin-bottom:12pt\">True innovation starts when everyone is empowered to contribute. That\u2019s why we\u2019re committed to growing a workforce that promotes opportunities for all with competitive benefits that support our people with flexible medical, life insurance, and retirement o",
+   "OrganizationDescriptionStr": "",
+   "ShortDescriptionStr": "Oracle Health is seeking a hands-on Lead Principal Software Development Application Engineer to help design and build Oracle Clinical One, a cloud-based platform that supports clinical trial workflows for pharmaceutical companies, biotechnology organizations, and research institutions worldwide.\n",
+   "ContentLocale": "en",
+   "PrimaryLocation": "United States",
+   "PrimaryLocationCountry": "US",
+   "ObjectVerNumberProfile": "1",
+   "ApplyWhenNotPostedFlag": false,
+   "ExternalQualificationsStr": "Disclaimer:<br><br><b>Certain U.S. based or U.S. customer or client-facing roles may be required to comply with applicable requirements, such as immunization/occupational health mandates, and/or drug testing requirements.</b><br><br><b>Range and benefit information provided in this posting are specific to the stated locations only</b><br><br>US: Hiring Range in USD from: $104,600 to $264,100 per annum. May be eligible for bonus, equity, and compensation deferral.<br><br><br>Oracle maintains broad salary ranges for its roles in order to account for variations in knowledge, skills, experience, market conditions and locations, as well as reflect Oracle's differing products, industries and lines",
+   "InternalQualificationsStr": "Disclaimer:<br><br><b>Certain U.S. based or U.S. customer or client-facing roles may be required to comply with applicable requirements, such as immunization/occupational health mandates, and/or drug testing requirements.</b><br><br><b>Range and benefit information provided in this posting are specific to the stated locations only</b><br><br>US: Hiring Range in USD from: $104,600 to $264,100 per annum. May be eligible for bonus, equity, and compensation deferral.<br><br><br>Oracle maintains broad salary ranges for its roles in order to account for variations in knowledge, skills, experience, market conditions and locations, as well as reflect Oracle's differing products, industries and lines",
+   "InternalResponsibilitiesStr": "<ul><li>Lead the architecture, design, development, and operation of full-stack application features and services for Clinical One.</li><li>Translate complex product requirements into maintainable technical designs, balancing customer needs, performance, scalability, security, and reliability.</li><li>Design and implement Java-based microservices, REST APIs, backend integrations, and responsive user interfaces.</li><li>Guide architectural decisions across interconnected services, including authentication, study design, site and depot management, and codelist management.</li><li>Build and evolve cloud-native applications on OCI, addressing the needs of a global, multitenant environment.</li><",
+   "ExternalResponsibilitiesStr": "<ul><li>Lead the architecture, design, development, and operation of full-stack application features and services for Clinical One.</li><li>Translate complex product requirements into maintainable technical designs, balancing customer needs, performance, scalability, security, and reliability.</li><li>Design and implement Java-based microservices, REST APIs, backend integrations, and responsive user interfaces.</li><li>Guide architectural decisions across interconnected services, including authentication, study design, site and depot management, and codelist management.</li><li>Build and evolve cloud-native applications on OCI, addressing the needs of a global, multitenant environment.</li><",
+   "JobFunctionCode": "SWE",
+   "HotJobFlag": false,
+   "TrendingFlag": false,
+   "BeFirstToApplyFlag": false,
+   "WorkplaceTypeCode": null,
+   "WorkplaceType": "",
+   "OtherRequisitionTitle": null,
+   "NumberOfOpenings": null,
+   "HiringManager": null,
+   "Organization": null,
+   "BusinessUnitId": 300001096431127,
+   "LegalEmployerId": 300000000814110,
+   "OrganizationId": 300001902541887,
+   "WorkerType": null,
+   "JobType": null,
+   "WorkMonths": null,
+   "WorkYears": null,
+   "WorkHours": null,
+   "WorkDays": null,
+   "LegalEmployer": null,
+   "BusinessUnit": null,
+   "Department": null,
+   "DomesticTravelRequired": null,
+   "JobFunction": "Software Engineering",
+   "secondaryLocations": [],
+   "media": [],
+   "workLocation": [],
+   "otherWorkLocations": [],
+   "requisitionFlexFields": [
+    {
+     "Prompt": "Role",
+     "Value": "Individual Contributor",
+     "ControlType": "SingleChoiceList",
+     "SequenceNumber": 4
+    },
+    {
+     "Prompt": "Job Type",
+     "Value": "Regular Employee",
+     "ControlType": "SingleChoiceList",
+     "SequenceNumber": 5
+    }
+   ],
+   "primaryLocationCoordinates": [
+    {
+     "GeographyNodeId": 100930937790276,
+     "GeographyId": 300000000149325,
+     "Latitude": "39.82844",
+     "Longitude": "-98.57939",
+     "CountryCode": "US"
+    }
+   ],
+   "skills": []
+  }
+ ],
+ "count": 1,
+ "hasMore": false,
+ "limit": 499,
+ "offset": 0,
+ "links": [
+  {
+   "rel": "self",
+   "href": "https://eeho.fa.us2.oraclecloud.com:443/hcmRestApi/resources/11.13.18.05/recruitingCEJobRequisitionDetails",
+   "name": "recruitingCEJobRequisitionDetails",
+   "kind": "collection"
+  }
+ ]
+}
