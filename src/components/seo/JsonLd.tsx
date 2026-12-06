@@ -35,7 +35,7 @@ export function siteJsonLd() {
       url: absUrl("/"),
       logo: absUrl("/og/icon-512.png"),
       email: SITE.contact.email,
-      sameAs: [SITE.contact.x, ...(SITE.repo ? [SITE.repo] : [])],
+      sameAs: [SITE.contact.x],
     },
   ];
 }

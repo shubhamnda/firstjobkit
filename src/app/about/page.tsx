@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { TextPage } from "@/components/site/TextPage";
-import { SITE } from "@/lib/site";
 import { TOOLS } from "@/lib/tools";
 import { pageMeta } from "@/lib/seo";
 
@@ -11,7 +10,7 @@ export const metadata: Metadata = pageMeta("/about/", {
 
 export default function AboutPage() {
   return (
-    <TextPage title="How FirstJobKit works" lead="A free, open-source job search site for every job seeker in every country, from a first internship to a senior role.">
+    <TextPage title="How FirstJobKit works" lead="A free job search site for every job seeker in every country, from a first internship to a senior role.">
       <h2>Where the jobs come from</h2>
       <p>
         Each day a crawler reads the public job boards that companies publish through their hiring systems, such as
@@ -33,11 +32,8 @@ export default function AboutPage() {
         type or upload is sent to a server, and there is no account. Your work is saved in this browser’s local storage,
         and you can export it at any time.
       </p>
-      <h2>Free and open source</h2>
-      <p>
-        FirstJobKit is free to use, and the code is open source.
-        {SITE.repo && (<> You can read or improve it on <a href={SITE.repo}>GitHub</a>.</>)}
-      </p>
+      <h2>Free to use</h2>
+      <p>FirstJobKit is free to use.</p>
     </TextPage>
   );
 }

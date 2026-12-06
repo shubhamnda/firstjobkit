@@ -6,8 +6,6 @@ export const SITE = {
   /** the public address; override with NEXT_PUBLIC_SITE_URL for a preview deploy */
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://firstjobkit.site",
   mainAction: { label: "Find jobs", href: "/jobs/" },
-  /** set NEXT_PUBLIC_REPO_URL at build time once the code is on GitHub; links are hidden until then */
-  repo: process.env.NEXT_PUBLIC_REPO_URL || "",
   /** the owner's contact, shown on the sponsor section and page */
   contact: {
     email: "shubhamnanda2004@gmail.com",

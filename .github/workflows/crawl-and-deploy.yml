@@ -134,7 +134,6 @@ jobs:
         env:
           # canonical URLs, sitemap and share cards
           NEXT_PUBLIC_SITE_URL: ${{ env.SITE_URL }}
-          NEXT_PUBLIC_REPO_URL: ${{ github.server_url }}/${{ github.repository }}
           # optional: the HTML-tag code from Google Search Console
           NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
         run: pnpm build

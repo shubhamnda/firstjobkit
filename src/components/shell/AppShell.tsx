@@ -242,7 +242,6 @@ export function AppShell({ children, jobsTotal }: { children: React.ReactNode; j
               <Link href="/sponsor/">Sponsor</Link>
               <Link href="/privacy/">Privacy</Link>
               <Link href="/terms/">Terms</Link>
-              {SITE.repo && <a href={SITE.repo}>Source code</a>}
             </nav>
           </div>
         </footer>
