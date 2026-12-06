@@ -8,17 +8,6 @@ export const metadata: Metadata = pageMeta("/credits/", {
   description: "The open-source projects, data sources, fonts and icons FirstJobKit is built with.",
 });
 
-const DATA: [string, string, string][] = [
-  ["kalil0321/ats-scrapers", "MIT (code), CC0 (dataset)", "Company job board list"],
-  ["amikai/openings-mcp", "MIT", "Company job board list"],
-  ["colophon-group/jobseek", "MIT", "Company job board list"],
-  ["Riley-Dorrington/job-board-aggregator", "MIT", "Company job board list"],
-  ["outscal/OpenJobs", "MIT", "Company job board list"],
-  ["career-ops-hq/career-ops", "MIT", "Company job board list"],
-  ["ever-co/ever-jobs", "MIT", "Company job board list"],
-  ["namaserajesh/ai-job-search-india", "MIT", "Company job board list for India"],
-];
-
 const CODE: [string, string, string, string][] = [
   ["Next.js", "https://github.com/vercel/next.js", "MIT", "The website framework"],
   ["React", "https://github.com/facebook/react", "MIT", "Interface library"],
@@ -35,27 +24,6 @@ const CODE: [string, string, string, string][] = [
 export default function CreditsPage() {
   return (
     <TextPage title="Open source credits" lead="FirstJobKit is built on open-source software and open data. Thank you to everyone who made these.">
-      <h2>Where the company list comes from</h2>
-      <p>
-        The crawler starts from lists of companies and their public job boards, combined from these projects. The jobs
-        themselves are read each day from the companies’ own boards on hiring systems such as Greenhouse, Lever, Ashby,
-        SmartRecruiters, Workable, Recruitee, Workday, Personio, Teamtailor, BambooHR, Breezy, JazzHR, Jobvite, Pinpoint,
-        Rippling, Oracle and Comeet.
-      </p>
-      <table>
-        <thead>
-          <tr><th scope="col">Project</th><th scope="col">Licence</th><th scope="col">Used for</th></tr>
-        </thead>
-        <tbody>
-          {DATA.map(([repo, lic, use]) => (
-            <tr key={repo}>
-              <td><a href={`https://github.com/${repo}`}>{repo}</a></td>
-              <td>{lic}</td>
-              <td>{use}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
       <h2>Public job feeds</h2>
       <p>
         Some jobs come from public job feeds that list many companies at once. Those jobs show their source next to the
