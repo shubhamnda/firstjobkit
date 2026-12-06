@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { TextPage } from "@/components/site/TextPage";
 import { SITE } from "@/lib/site";
 import { TOOLS } from "@/lib/tools";
@@ -36,8 +35,7 @@ export default function AboutPage() {
       </p>
       <h2>Free and open source</h2>
       <p>
-        FirstJobKit is free to use. The code is open source, and it builds on other open-source projects listed on the{" "}
-        <Link href="/credits/">credits page</Link>.
+        FirstJobKit is free to use, and the code is open source.
         {SITE.repo && (<> You can read or improve it on <a href={SITE.repo}>GitHub</a>.</>)}
       </p>
     </TextPage>

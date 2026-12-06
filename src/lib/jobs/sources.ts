@@ -3,7 +3,7 @@ import type { Source } from "./schema";
 /**
  * Public job feeds the crawler reads (pipeline/feeds), as the site shows them: each feed job carries a
  * "via <feed>" credit linking to the provider, worded as the provider asks, and the feeds are credited
- * on /credits. Kept in step with pipeline/feeds/index.ts by a pipeline test.
+ * in job rows. Kept in step with pipeline/feeds/index.ts by a pipeline test.
  *
  * - Links to the providers are plain links (no rel="nofollow"): Remote OK asks for a followed link.
  *   Never show a provider's logo (Remote OK forbids using its logo).

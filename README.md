@@ -154,7 +154,7 @@ docs/SEARCH-INDEX.md     the static search index format and its measured costs
 ## Open source
 
 Built with Next.js, React, PDF.js, React-pdf, Lucide icons and Tailwind CSS, and company lists
-from MIT/CC0 projects. Everything used, and every public job feed, is listed on `/credits` and in
+from MIT/CC0 projects. Everything used, and every public job feed, is listed in
 [CREDITS.md](CREDITS.md). Jobs from a feed show the feed's credit and link to the feed's own posting.
 Job postings belong to the employers; the site stores only titles, locations, dates, links and
 derived tags, and always links to the employer's own posting.
