@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-06T09:51:22.585Z",
-  "totalUnique": 72058,
+  "generatedAt": "2026-12-06T10:01:26.364Z",
+  "totalUnique": 75703,
   "boardsPerAts": {
     "workday": 7404,
     "greenhouse": 8087,
@@ -11,7 +11,10 @@
     "teamtailor": 4756,
     "bamboohr": 10999,
     "breezy": 2388,
+    "jobvite": 644,
+    "rippling": 2589,
     "oracle": 1746,
+    "comeet": 412,
     "workable": 4862,
     "recruitee": 3538
   },
@@ -93,6 +96,56 @@
       "Common Crawl": "Common Crawl Terms of Use (public web data, URL index only)"
     },
     "boardsPerSource": {
+      "colophon-group/jobseek": {
+        "comeet": 34,
+        "greenhouse": 2304,
+        "workday": 586,
+        "lever": 176,
+        "ashby": 868,
+        "smartrecruiters": 155,
+        "personio": 54,
+        "teamtailor": 61,
+        "bamboohr": 30,
+        "breezy": 25,
+        "jobvite": 14,
+        "rippling": 9,
+        "oracle": 132,
+        "workable": 82,
+        "recruitee": 100
+      },
+      "Common Crawl": {
+        "comeet": 392,
+        "greenhouse": 5099,
+        "workday": 4578,
+        "lever": 313,
+        "ashby": 2903,
+        "smartrecruiters": 1438,
+        "personio": 3520,
+        "teamtailor": 1389,
+        "bamboohr": 5081,
+        "jobvite": 479,
+        "rippling": 1513,
+        "oracle": 1223,
+        "workable": 2920,
+        "recruitee": 1031
+      },
+      "outscal/OpenJobs": {
+        "comeet": 17,
+        "greenhouse": 453,
+        "workday": 126,
+        "lever": 171,
+        "ashby": 212,
+        "smartrecruiters": 283,
+        "personio": 25,
+        "teamtailor": 20,
+        "bamboohr": 137,
+        "breezy": 40,
+        "jobvite": 46,
+        "rippling": 6,
+        "oracle": 5,
+        "workable": 171,
+        "recruitee": 55
+      },
       "veresk06/open-ats-feed": {
         "greenhouse": 6477,
         "lever": 2271,
@@ -102,19 +155,6 @@
         "breezy": 2218,
         "workable": 2995,
         "recruitee": 2401
-      },
-      "Common Crawl": {
-        "greenhouse": 5099,
-        "workday": 4578,
-        "lever": 313,
-        "ashby": 2903,
-        "smartrecruiters": 1438,
-        "personio": 3520,
-        "teamtailor": 1389,
-        "bamboohr": 5081,
-        "oracle": 1223,
-        "workable": 2920,
-        "recruitee": 1031
       },
       "kalil0321/ats-scrapers": {
         "greenhouse": 7250,
@@ -126,6 +166,8 @@
         "teamtailor": 4106,
         "bamboohr": 10363,
         "breezy": 2372,
+        "jobvite": 536,
+        "rippling": 2390,
         "oracle": 899,
         "workable": 4751,
         "recruitee": 3419
@@ -137,20 +179,6 @@
         "ashby": 2332,
         "bamboohr": 7399
       },
-      "colophon-group/jobseek": {
-        "greenhouse": 2304,
-        "workday": 586,
-        "lever": 176,
-        "ashby": 868,
-        "smartrecruiters": 155,
-        "personio": 54,
-        "teamtailor": 61,
-        "bamboohr": 30,
-        "breezy": 25,
-        "oracle": 132,
-        "workable": 82,
-        "recruitee": 100
-      },
       "amikai/openings-mcp": {
         "greenhouse": 2453,
         "workday": 3131,
@@ -159,22 +187,9 @@
         "smartrecruiters": 2,
         "teamtailor": 1227,
         "bamboohr": 956,
+        "rippling": 1030,
         "oracle": 1039,
         "recruitee": 1083
-      },
-      "outscal/OpenJobs": {
-        "greenhouse": 453,
-        "workday": 126,
-        "lever": 171,
-        "ashby": 212,
-        "smartrecruiters": 283,
-        "personio": 25,
-        "teamtailor": 20,
-        "bamboohr": 137,
-        "breezy": 40,
-        "oracle": 5,
-        "workable": 171,
-        "recruitee": 55
       },
       "vanshb03/Summer2027-Internships": {
         "greenhouse": 187,
@@ -184,6 +199,8 @@
         "smartrecruiters": 20,
         "bamboohr": 3,
         "breezy": 5,
+        "jobvite": 11,
+        "rippling": 9,
         "oracle": 35,
         "workable": 12,
         "recruitee": 1
@@ -204,6 +221,8 @@
         "smartrecruiters": 20,
         "bamboohr": 2,
         "breezy": 1,
+        "jobvite": 4,
+        "rippling": 9,
         "oracle": 23,
         "workable": 7
       },
