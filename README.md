@@ -61,7 +61,7 @@ under ~8,000 files even at 3 million jobs). The Worker is **black-wind-9365**, c
 
 ### Daily crawl and deploy (GitHub Actions, free runners)
 
-`.github/workflows/crawl-and-deploy.yml` runs every day at 04:17 UTC and on demand
+`.github/workflows/crawl-and-deploy.yml` runs every day at 22:30 UTC (04:00 IST) and on demand
 (Actions → **Crawl jobs and deploy** → Run workflow):
 
 1. runs the pipeline tests;
