@@ -133,12 +133,12 @@ export function cleanName(raw: string | null | undefined): string {
   // applied twice because some titles repeat it ("Jobs bei Jobs bei Acme")
   for (let i = 0; i < 2; i++) {
     s = s
-      .replace(/^(?:jobs|karriere|stellenangebote|offene stellen|aktuelle stellenangebote|vacatures|werken|lediga jobb|jobb|ledige stillinger|työpaikat|offres d'emploi|carrières|emplois|empleos|ofertas de empleo|lavora con noi|postes|nos offres)\s*(?:\s(?:bei|beim|bij|hos|chez|en|at|in|i|à|a)\s|@|[-–—:|]\s)\s*(?:(?:den|der|dem|die|het|de)\s+)?/i, "")
-      .replace(/^(?:jobs|karriere|stellenangebote|vacatures|lediga jobb|offres d'emploi)(?:\s+(?:bei|bij|hos|chez|at|en))?\s*$/i, "")
+      .replace(/^(?:jobs|karriere|stellenangebote|offene stellen|aktuelle stellenangebote|vacatures|werken|lediga jobb|jobb|ledige stillinger|työpaikat|offres d'emploi|carrières|emplois|empleos|ofertas de empleo|lavora con noi|postes|nos offres|trabajos|empleo|banen|vacatures|stellen|jobbmöjligheter|avoimet työpaikat)\s*(?:\s(?:bei|beim|bij|hos|chez|en|at|in|i|à|a)\s|@|[-–—:|]\s)\s*(?:(?:den|der|dem|die|het|de)\s+)?/i, "")
+      .replace(/^(?:jobs|karriere|stellenangebote|vacatures|lediga jobb|offres d'emploi|trabajos|banen|empleo)(?:\s+(?:bei|bij|hos|chez|at|en))?\s*$/i, "")
       .trim();
   }
   if (s.length < 2 || s.length > 90) return "";
-  if (/^(?:careers?|jobs?|home|search|job search|welcome|error|not found|404|page not found|just a moment\.*|attention required.*|access denied|log ?in|sign ?in|untitled|workday|icims|oracle|candidate experience.*|job listings?)$/i.test(s)) return "";
+  if (/^(?:careers?|jobs?|home|search|job search|welcome|error|not found|404|page not found|just a moment\.*|attention required.*|access denied|log ?in|sign ?in|untitled|workday|icims|oracle|bamboohr|breezy hr|default portal|join our team|jazzhr|pinpoint|rippling|teamtailor|personio|candidate experience.*|job listings?)$/i.test(s)) return "";
   return s;
 }
 

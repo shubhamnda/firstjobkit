@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-06T10:01:26.364Z",
-  "totalUnique": 75703,
+  "generatedAt": "2026-12-06T11:11:21.271Z",
+  "totalUnique": 91103,
   "boardsPerAts": {
     "workday": 7404,
     "greenhouse": 8087,
@@ -9,14 +9,16 @@
     "smartrecruiters": 13660,
     "personio": 7825,
     "teamtailor": 4756,
-    "bamboohr": 10999,
-    "breezy": 2388,
+    "bamboohr": 15287,
+    "breezy": 4324,
+    "jazzhr": 7481,
     "jobvite": 644,
+    "pinpoint": 1458,
     "rippling": 2589,
     "oracle": 1746,
     "comeet": 412,
     "workable": 4862,
-    "recruitee": 3538
+    "recruitee": 3775
   },
   "mentionsPerSource": {
     "kalil0321/ats-scrapers": {
@@ -107,11 +109,13 @@
         "teamtailor": 61,
         "bamboohr": 30,
         "breezy": 25,
+        "jazzhr": 30,
         "jobvite": 14,
+        "pinpoint": 96,
         "rippling": 9,
         "oracle": 132,
         "workable": 82,
-        "recruitee": 100
+        "recruitee": 78
       },
       "Common Crawl": {
         "comeet": 392,
@@ -122,12 +126,13 @@
         "smartrecruiters": 1438,
         "personio": 3520,
         "teamtailor": 1389,
-        "bamboohr": 5081,
+        "bamboohr": 5287,
+        "jazzhr": 53,
         "jobvite": 479,
         "rippling": 1513,
         "oracle": 1223,
         "workable": 2920,
-        "recruitee": 1031
+        "recruitee": 1127
       },
       "outscal/OpenJobs": {
         "comeet": 17,
@@ -138,13 +143,15 @@
         "smartrecruiters": 283,
         "personio": 25,
         "teamtailor": 20,
-        "bamboohr": 137,
-        "breezy": 40,
+        "bamboohr": 153,
+        "breezy": 44,
+        "jazzhr": 20,
         "jobvite": 46,
+        "pinpoint": 5,
         "rippling": 6,
         "oracle": 5,
         "workable": 171,
-        "recruitee": 55
+        "recruitee": 33
       },
       "veresk06/open-ats-feed": {
         "greenhouse": 6477,
@@ -152,9 +159,9 @@
         "ashby": 3563,
         "personio": 1,
         "teamtailor": 2695,
-        "breezy": 2218,
+        "breezy": 3286,
         "workable": 2995,
-        "recruitee": 2401
+        "recruitee": 2638
       },
       "kalil0321/ats-scrapers": {
         "greenhouse": 7250,
@@ -164,20 +171,22 @@
         "smartrecruiters": 11867,
         "personio": 5866,
         "teamtailor": 4106,
-        "bamboohr": 10363,
-        "breezy": 2372,
+        "bamboohr": 13434,
+        "breezy": 3236,
+        "jazzhr": 7472,
         "jobvite": 536,
+        "pinpoint": 1427,
         "rippling": 2390,
         "oracle": 899,
         "workable": 4751,
-        "recruitee": 3419
+        "recruitee": 3413
       },
       "Riley-Dorrington/job-board-aggregator": {
         "greenhouse": 4969,
         "workday": 5603,
         "lever": 1899,
         "ashby": 2332,
-        "bamboohr": 7399
+        "bamboohr": 8394
       },
       "amikai/openings-mcp": {
         "greenhouse": 2453,
@@ -189,7 +198,7 @@
         "bamboohr": 956,
         "rippling": 1030,
         "oracle": 1039,
-        "recruitee": 1083
+        "recruitee": 1043
       },
       "vanshb03/Summer2027-Internships": {
         "greenhouse": 187,
@@ -199,7 +208,9 @@
         "smartrecruiters": 20,
         "bamboohr": 3,
         "breezy": 5,
+        "jazzhr": 8,
         "jobvite": 11,
+        "pinpoint": 4,
         "rippling": 9,
         "oracle": 35,
         "workable": 12,
@@ -211,7 +222,7 @@
         "lever": 173,
         "ashby": 215,
         "smartrecruiters": 217,
-        "recruitee": 78
+        "recruitee": 77
       },
       "EmanuelNader/Engineering-Internship-Job-Board-Bot": {
         "greenhouse": 109,
@@ -221,7 +232,9 @@
         "smartrecruiters": 20,
         "bamboohr": 2,
         "breezy": 1,
+        "jazzhr": 10,
         "jobvite": 4,
+        "pinpoint": 2,
         "rippling": 9,
         "oracle": 23,
         "workable": 7
@@ -232,6 +245,7 @@
         "ashby": 55,
         "smartrecruiters": 1,
         "teamtailor": 1,
+        "jazzhr": 1,
         "workable": 3,
         "recruitee": 1
       },
@@ -241,6 +255,7 @@
         "lever": 4,
         "ashby": 9,
         "smartrecruiters": 1,
+        "jazzhr": 1,
         "oracle": 2,
         "recruitee": 1
       },

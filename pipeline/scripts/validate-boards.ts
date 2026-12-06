@@ -2,7 +2,7 @@
  * Validate candidate ATS boards and (re)write pipeline/companies/<ats>.json.
  *
  *   pnpm tsx pipeline/scripts/validate-boards.ts [--ats greenhouse,lever] [--max-age-days 7]
- *        [--recheck-existing] [--refresh-names] [--rate 10] [--write-only] [--dry-run]
+ *        [--recheck-existing] [--refresh-names] [--rate 10] [--limit N] [--write-only] [--dry-run]
  *
  * Candidates = current seed file ∪ discover-repos output ∪ discover-cc output
  * (pipeline/.cache/discovery/{repos,cc}/<ats>.json). Each candidate gets ONE cheap
@@ -63,6 +63,8 @@ const DRY = flag("dry-run");
 /** Rewrite seed files from cached probe results only (no network). */
 const WRITE_ONLY = flag("write-only");
 const RATE = Number(arg("rate") ?? 10); // requests per second, overall
+/** Probe at most N candidates per ATS this run (highest-evidence first); the rest wait for the next run. */
+const LIMIT = Number(arg("limit") ?? Infinity);
 
 // ── HTTP ──────────────────────────────────────────────────────────────────────
 export const stats = { requests: 0, retries: 0, rateLimited: 0, timeouts: 0, bytes: 0, blocked: 0 };
@@ -361,7 +363,8 @@ const PROBES: Record<DAts, (c: Cand) => Promise<Result>> = {
   async jazzhr(c) {
     const r = await req(`https://${c.slug}.applytojob.com/apply`, { follow: false, accept: "text/html" });
     if (r.status >= 300 && r.status < 400) return { status: hostOf(new URL(r.location, `https://${c.slug}.applytojob.com/`).href).endsWith(".applytojob.com") ? "unknown" : "dead", code: `redirect:${r.location.slice(0, 60)}` };
-    const st = classify(r, () => false);
+    // deactivated accounts still answer 200 with the title "JazzHR - Inactive"
+    const st = classify(r, (x) => /^\s*jazzhr\s*-\s*inactive/i.test(title(x.text)));
     return { status: st, code: code(r), name: st === "live" ? cleanName(title(r.text)) : undefined };
   },
   async jobvite(c) {
@@ -486,6 +489,10 @@ async function runAts(ats: DAts) {
   const save = () => writeJson(cacheFile, cache, false);
   // existing boards first (so dead ones are pruned even if we stop early), then by evidence
   todo.sort((a, b) => Number(!!b[1].existing) - Number(!!a[1].existing) || (b[1].ccOk ?? 0) + b[1].sources.length - ((a[1].ccOk ?? 0) + a[1].sources.length));
+  if (todo.length > LIMIT) {
+    log(`  ${ats}: probing the ${LIMIT} highest-evidence candidates of ${todo.length} (--limit)`);
+    todo.length = LIMIT;
+  }
   let next = 0;
   const workers = Array.from({ length: 24 }, async () => {
     while (next < todo.length && !aborted) {
