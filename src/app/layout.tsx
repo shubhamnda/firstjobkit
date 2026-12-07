@@ -5,6 +5,7 @@ import { Bricolage_Grotesque, Caveat, DM_Mono, Instrument_Sans } from "next/font
 import { AppShell } from "@/components/shell/AppShell";
 import { JsonLd, siteJsonLd } from "@/components/seo/JsonLd";
 import { BOOT_SCRIPT } from "@/lib/prefs";
+import { analyticsScript } from "@/lib/analytics";
 import { SITE, withBase } from "@/lib/site";
 import type { JobsMeta } from "@/lib/jobs/schema";
 import "./globals.css";
@@ -56,6 +57,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       <head>
         <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
         <JsonLd data={siteJsonLd()} />
+        {SITE.analyticsId && <script dangerouslySetInnerHTML={{ __html: analyticsScript(SITE.analyticsId) }} />}
       </head>
       <body>
         <AppShell jobsTotal={total}>{children}</AppShell>

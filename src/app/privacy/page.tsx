@@ -2,13 +2,23 @@ import type { Metadata } from "next";
 import { TextPage } from "@/components/site/TextPage";
 import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = pageMeta("/privacy/", { title: "Privacy", description: "FirstJobKit collects no personal data. Tools run in your browser." });
+export const metadata: Metadata = pageMeta("/privacy/", { title: "Privacy", description: "No accounts, and your files never leave your device. Anonymous usage statistics only, and you can turn them off." });
 
 export default function PrivacyPage() {
   return (
-    <TextPage title="Privacy" lead="FirstJobKit has no accounts, no tracking and no server that receives your data.">
+    <TextPage title="Privacy" lead="FirstJobKit has no accounts, and nothing you type or upload into a tool ever leaves your device.">
       <h2>What we collect</h2>
-      <p>Nothing about you. The site is a set of static files. There are no accounts, cookies, analytics or advertising trackers.</p>
+      <p>
+        No personal details. There are no accounts and no advertising trackers. We count visits with Google Analytics to
+        learn which pages and tools are useful: pages viewed, clicks, the kind of device and browser, and an approximate
+        country. Google may set cookies for this.
+      </p>
+      <ul>
+        <li>Advertising features, Google signals and ad personalisation are switched off.</li>
+        <li>In the European Economic Area, the UK and Switzerland, analytics cookies stay off by default.</li>
+        <li>If your browser sends Global Privacy Control or Do Not Track, analytics does not load at all.</li>
+        <li>You can turn it off any time in <a href="/settings/">Settings</a>.</li>
+      </ul>
       <h2>Your files and text</h2>
       <p>
         Resumes, job posts, offer letters and anything else you use in a tool are processed by your own browser. They are

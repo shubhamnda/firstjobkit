@@ -3,6 +3,7 @@
 import { useRef, useState, useSyncExternalStore } from "react";
 import { Download, Monitor, Moon, Sun, Trash2, Upload } from "lucide-react";
 import { useTheme, type Theme } from "@/lib/prefs";
+import { useLocalStorage } from "@/lib/useLocalStorage";
 import { downloadFile } from "@/lib/useLocalStorage";
 
 const PREFIX = "firstjobkit:";
@@ -30,6 +31,8 @@ const noop = () => () => {};
 
 export function SettingsView() {
   const [theme, setTheme] = useTheme();
+  // stored as firstjobkit:analytics; the analytics loader in <head> reads it on the next page load
+  const [analytics, setAnalytics] = useLocalStorage<boolean>("analytics", true);
   const [msg, setMsg] = useState("");
   const [confirm, setConfirm] = useState(false);
   const [tick, setTick] = useState(0);
@@ -91,6 +94,21 @@ export function SettingsView() {
             </button>
           ))}
         </div>
+      </section>
+
+      <section className="tool-panel" aria-labelledby="stats-h" style={{ display: "grid", gap: 14 }}>
+        <h2 id="stats-h" className="t-card">Anonymous usage statistics</h2>
+        <p className="muted">
+          We count page views and clicks with Google Analytics to see which tools help people. It never sees what you type
+          or upload into a tool. Turn it off here and it stops loading on this browser.
+        </p>
+        <label style={{ display: "flex", gap: 10, alignItems: "center", fontWeight: 600 }}>
+          <input type="checkbox" checked={analytics} onChange={(e) => {
+            setAnalytics(e.target.checked);
+            setMsg(e.target.checked ? "Usage statistics are on from the next page you open." : "Usage statistics are off for this browser.");
+          }} style={{ width: 20, height: 20 }} />
+          Share anonymous usage statistics
+        </label>
       </section>
 
       <section className="tool-panel" aria-labelledby="data-h" style={{ display: "grid", gap: 14 }}>

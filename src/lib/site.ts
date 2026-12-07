@@ -12,6 +12,8 @@ export const SITE = {
     x: "https://x.com/_Shubham_2004",
     xHandle: "@_Shubham_2004",
   },
+  /** Google Analytics 4 measurement ID (public). Set NEXT_PUBLIC_GA_ID="" at build time to turn analytics off. */
+  analyticsId: process.env.NEXT_PUBLIC_GA_ID ?? "G-WK9K2BVZ28",
   /** tips from people the site helped */
   coffee: "https://buymeacoffee.com/shubhamnanda",
 } as const;
