@@ -15,9 +15,15 @@ on:
         description: "Also retry boards that returned 404 on earlier runs"
         type: boolean
         default: false
+      reuse_last_crawl:
+        description: "Skip crawling: rebuild and deploy with the jobs from the last crawl (code changes only)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
+  # to download the crawl parts of an earlier run (reuse_last_crawl)
+  actions: read
 
 concurrency:
   group: crawl-and-deploy
@@ -45,6 +51,7 @@ jobs:
 
   crawl:
     needs: test
+    if: ${{ !inputs.reuse_last_crawl }}
     runs-on: ubuntu-latest
     # GitHub's limit is 6 h per job; parts stop starting new boards after CRAWL_DEADLINE_MIN
     timeout-minutes: 340
@@ -86,7 +93,7 @@ jobs:
   deploy:
     needs: crawl
     # a failed part leaves its boards out of today's list; the merge refuses to publish a near-empty one
-    if: ${{ !cancelled() && needs.crawl.result != 'skipped' }}
+    if: ${{ !cancelled() && (needs.crawl.result != 'skipped' || inputs.reuse_last_crawl) }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
@@ -110,12 +117,29 @@ jobs:
           key: crawl-cache-${{ github.run_id }}
           restore-keys: crawl-cache-
 
+      # reuse_last_crawl: the newest earlier run that still has crawl parts (kept 3 days)
+      - name: Find the last crawl
+        id: last
+        if: ${{ inputs.reuse_last_crawl }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for id in $(gh run list --repo "$GITHUB_REPOSITORY" --workflow crawl-and-deploy.yml --limit 20 --json databaseId --jq '.[].databaseId'); do
+            [ "$id" = "${{ github.run_id }}" ] && continue
+            n=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '[.artifacts[] | select(.name | startswith("part-")) | select(.expired | not)] | length')
+            if [ "${n:-0}" -gt 0 ]; then echo "run_id=$id" >> "$GITHUB_OUTPUT"; echo "Reusing the crawl parts of run $id ($n parts)"; exit 0; fi
+          done
+          echo "::error::No earlier run with crawl parts in the last 3 days. Run the workflow without reuse_last_crawl."
+          exit 1
+
       - name: Download parts
         uses: actions/download-artifact@v4
         with:
           pattern: part-*
           merge-multiple: true
           path: pipeline/.cache/parts
+          run-id: ${{ steps.last.outputs.run_id || github.run_id }}
+          github-token: ${{ github.token }}
 
       - name: Merge parts and build the search index
         env:
