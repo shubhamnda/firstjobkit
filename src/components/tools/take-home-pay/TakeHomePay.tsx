@@ -21,7 +21,7 @@ import { ChoiceChips, NumberField, SelectField, useCopy } from "./fields";
 import st from "./take-home-pay.module.css";
 
 /** Saved state from an older visit may miss keys; fill them from the defaults. */
-function withDefaults(saved: Partial<PayState> | null | undefined): PayState {
+function fillDefaults(saved: Partial<PayState> | null | undefined): PayState {
   const s = saved ?? {};
   return {
     ...DEFAULT_STATE,
@@ -47,9 +47,18 @@ const KIND_LABEL: Record<LineKind | "net", string> = {
 };
 const KIND_ORDER: (LineKind | "net")[] = ["net", "tax", "social", "saving", "loan"];
 
-export function TakeHomePay() {
+/**
+ * `lockCountry` pins the calculator to one country and hides the country picker, for a page about
+ * one country's pay (the India in-hand salary page). Other countries' saved amounts are kept.
+ */
+export function TakeHomePay({ lockCountry }: { lockCountry?: CountryId } = {}) {
   const [saved, setSaved, loaded] = useLocalStorage<PayState>("take-home-pay:v1", DEFAULT_STATE);
-  const s = useMemo(() => withDefaults(saved), [saved]);
+  const withDefaults = (x: Partial<PayState> | null | undefined): PayState => {
+    const d = fillDefaults(x);
+    return lockCountry ? { ...d, country: lockCountry } : d;
+  };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const s = useMemo(() => withDefaults(saved), [saved, lockCountry]);
   const meta = countryById(s.country);
   const amount = s.amounts[s.country] ?? 0;
   const annual = s.period === "month" ? amount * 12 : amount;
@@ -83,12 +92,14 @@ export function TakeHomePay() {
           <div className={st.formHead}>
             <h2 id="thp-form-h" className="t-card">Your pay</h2>
           </div>
-          <SelectField
-            label="Country"
-            value={s.country}
-            options={COUNTRIES.map((c) => ({ value: c.id, label: c.name }))}
-            onChange={(country) => set({ country })}
-          />
+          {!lockCountry && (
+            <SelectField
+              label="Country"
+              value={s.country}
+              options={COUNTRIES.map((c) => ({ value: c.id, label: c.name }))}
+              onChange={(country) => set({ country })}
+            />
+          )}
           <ChoiceChips
             label="I'm entering pay"
             value={s.period}

@@ -7,6 +7,7 @@ import { asksExperience } from "@/lib/jobs/index-format";
 import { LEVEL_LABEL, MODE_LABEL, formatSalary } from "@/lib/jobs/labels";
 import { SEGMENTS, segmentBySlug, segmentFilters } from "@/lib/jobs/segments";
 import { readSegment } from "@/lib/jobs/showcase";
+import { EARLY_LEVELS } from "@/lib/jobs/schema";
 import { pageMeta } from "@/lib/seo";
 import { JsonLd, breadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { SegmentLinks } from "@/components/jobs/SegmentLinks";
@@ -66,6 +67,8 @@ export default async function SegmentPage({ params }: { params: Promise<{ segmen
   const d = await load(segment);
   if (!d) notFound();
   const { seg, jobs, total, companies, updated } = d;
+  const earlySeg = !!seg.filters.lv?.length && seg.filters.lv.every((l) => EARLY_LEVELS.includes(l));
+  const indiaSeg = !!seg.filters.r?.includes("india");
   const searchHref = `/jobs/?${filtersToParams(segmentFilters(seg)).toString()}`;
 
   return (
@@ -147,6 +150,21 @@ export default async function SegmentPage({ params }: { params: Promise<{ segmen
             )}
           </>
         )}
+
+        <nav aria-label="Free tools for this search" className="prose" style={{ marginTop: "var(--s-8)" }}>
+          <h2>Free tools for {seg.short}</h2>
+          <ul>
+            <li><Link href="/tools/resume-builder/">Resume builder</Link>: a one-page, ATS-friendly PDF</li>
+            <li><Link href="/tools/ats-checker/">ATS score checker</Link>: match your resume to a job post</li>
+            {earlySeg ? (
+              <li><Link href="/tools/interview-questions/freshers/">Interview questions for freshers</Link>, with what to say</li>
+            ) : (
+              <li><Link href="/tools/interview-questions/">Interview questions</Link> by role, with what a good answer covers</li>
+            )}
+            {indiaSeg && <li><Link href="/tools/in-hand-salary-calculator/">In-hand salary calculator</Link>: CTC to monthly take-home</li>}
+            <li><Link href="/tools/scam-checker/">Job scam checker</Link>: spot fake offers and fee requests</li>
+          </ul>
+        </nav>
 
         <SegmentLinks current={seg.slug} title="More job searches" />
       </div>

@@ -11,6 +11,7 @@ import {
   Heart,
   House,
   Info,
+  LayoutGrid,
   Menu,
   Moon,
   PanelLeft,
@@ -29,10 +30,22 @@ import { GROUP_COLOUR, GROUP_ICON, IconTile } from "./icons";
 import { CommandPalette } from "./CommandPalette";
 import { Logo } from "./Logo";
 
+/** a crawlable link to the most searched tools on every page, since the sidebar only links tool groups */
+const FOOTER_TOOLS: [string, string][] = [
+  ["/tools/in-hand-salary-calculator/", "In-hand salary calculator"],
+  ["/tools/ats-checker/", "ATS score checker"],
+  ["/tools/interview-questions/", "Interview questions"],
+  ["/tools/interview-questions/freshers/", "Interview questions for freshers"],
+  ["/tools/scam-checker/", "Job scam checker"],
+  ["/tools/resume-builder/", "Resume builder"],
+];
+
 function titleFor(pathname: string): string {
   const p = pathname.replace(/\/$/, "") || "/";
   if (p === "/") return "Dashboard";
   if (p === "/tools") return "All tools";
+  if (p === "/tools/in-hand-salary-calculator") return "Offers and pay / In-hand salary calculator";
+  if (p === "/tools/interview-questions/freshers") return "Interviews / Interview questions for freshers";
   const m = p.match(/^\/tools\/([^/]+)/);
   if (m) {
     const t = toolBySlug(m[1]);
@@ -97,6 +110,7 @@ export function AppShell({ children, jobsTotal }: { children: React.ReactNode; j
   const mainLinks = [
     { href: "/", label: "Home", icon: House },
     { href: "/jobs/", label: "Jobs", icon: Briefcase, count: jobsTotal },
+    { href: "/tools/", label: "Tools", icon: LayoutGrid },
     { href: "/recent/", label: "Recent", icon: Clock3 },
     { href: "/favorites/", label: "Favorites", icon: Star },
   ];
@@ -232,6 +246,15 @@ export function AppShell({ children, jobsTotal }: { children: React.ReactNode; j
         </header>
         <div className="main">{children}</div>
         <footer className="foot">
+          <nav aria-label="Popular tools" className="wrap foot__row foot__tools">
+            <span className="foot__label">Popular tools</span>
+            <span className="foot__links">
+              {FOOTER_TOOLS.map(([href, label]) => (
+                <Link key={href} href={href}>{label}</Link>
+              ))}
+              <Link href="/tools/">All tools</Link>
+            </span>
+          </nav>
           <div className="wrap foot__row">
             <span>
               © 2026 {SITE.name} · Free, and we will never ask you for money

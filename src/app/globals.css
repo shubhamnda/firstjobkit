@@ -94,6 +94,10 @@
 .tool-body { display: grid; gap: var(--s-5); grid-template-columns: minmax(0, 1fr); }
 .tool-body > * { min-width: 0; }
 .related { margin-top: var(--s-9); }
+/* reading content under a tool: how it works, worked examples, questions */
+.tool-guide { margin-top: var(--s-9); }
+.tool-guide__h { font-size: var(--t-h3); line-height: 1.25; margin: 0 0 var(--s-5); }
+.tool-guide.prose > h2:first-child { margin-top: 0; }
 .related__h { font-size: var(--t-h3); margin: 0 0 var(--s-5); }
 .related__card { display: grid; gap: var(--s-2); text-decoration: none; color: var(--ink); }
 .app-footer { border-top: 1px solid var(--line); padding: var(--s-8) 0 var(--s-7); }

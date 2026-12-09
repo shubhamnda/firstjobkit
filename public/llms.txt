@@ -13,7 +13,7 @@
 
 ## Resume tools
 - [Resume builder](https://firstjobkit.site/tools/resume-builder/): ATS-friendly one-page resume, PDF download.
-- [Resume and job match](https://firstjobkit.site/tools/ats-checker/): match score and missing keywords against a job description.
+- [ATS score checker](https://firstjobkit.site/tools/ats-checker/): score out of 100 and missing keywords against a job description.
 - [PDF readability test](https://firstjobkit.site/tools/pdf-ats-test/): what an applicant tracking system reads from a resume PDF.
 - [Bullet point checker](https://firstjobkit.site/tools/bullet-checker/)
 - [Job post decoder](https://firstjobkit.site/tools/job-decoder/): must-haves, years asked, red flags.
@@ -36,6 +36,7 @@
 
 ## Interviews
 - [Interview question bank](https://firstjobkit.site/tools/interview-questions/): 167 questions with what a good answer covers.
+- [Interview questions for freshers](https://firstjobkit.site/tools/interview-questions/freshers/): 42 HR, first-job and behavioural questions on one page.
 - [STAR story builder](https://firstjobkit.site/tools/star-stories/)
 - [Mock interview timer](https://firstjobkit.site/tools/mock-interview/)
 - [Tell me about yourself](https://firstjobkit.site/tools/tell-me-about-yourself/): a 60-second answer builder.
@@ -44,6 +45,7 @@
 
 ## Offers, pay and safety
 - [Take-home pay calculator](https://firstjobkit.site/tools/take-home-pay/): US, UK, India, Germany, Canada, Australia, Singapore, Ireland.
+- [In-hand salary calculator (India)](https://firstjobkit.site/tools/in-hand-salary-calculator/): CTC or LPA to monthly in-hand pay, FY 2026-27 slabs, with a 3-20 LPA table.
 - [Offer comparison](https://firstjobkit.site/tools/offer-compare/)
 - [Salary converter](https://firstjobkit.site/tools/salary-converter/)
 - [Negotiation script](https://firstjobkit.site/tools/negotiation-script/)

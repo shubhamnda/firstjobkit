@@ -52,7 +52,7 @@ export function pageMeta(
  */
 export const TOOL_SEO_TITLE: Record<string, string> = {
   "resume-builder": "Free resume builder: ATS-friendly PDF, no sign-up",
-  "ats-checker": "Free ATS resume checker: match your resume to a job description",
+  "ats-checker": "Free ATS score checker: score your resume against a job description",
   "pdf-ats-test": "ATS resume PDF test: see what applicant tracking systems read",
   "bullet-checker": "Resume bullet point checker with action verbs and fixes",
   "job-decoder": "Job description analyzer: must-haves, years asked and red flags",
@@ -66,7 +66,7 @@ export const TOOL_SEO_TITLE: Record<string, string> = {
   "star-stories": "STAR method answer builder for behavioural interviews",
   "mock-interview": "Free mock interview practice with a timer, private",
   "questions-to-ask": "Questions to ask at the end of an interview",
-  "take-home-pay": "Take-home salary calculator: in-hand pay after tax in 8 countries",
+  "take-home-pay": "Take-home salary calculator: pay after tax in 8 countries",
   "offer-compare": "Job offer comparison calculator: CTC, bonus and benefits",
   "salary-converter": "Salary converter: hourly to yearly, LPA to monthly",
   "negotiation-script": "Salary negotiation email and phone script",

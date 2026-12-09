@@ -27,7 +27,7 @@ export const GROUPS: { id: ToolGroup; name: string; line: string }[] = [
 export const TOOLS: Tool[] = [
   // resume
   { slug: "resume-builder", name: "Resume builder", summary: "Build a one-page, ATS-safe resume and download it as a PDF.", group: "resume", keywords: ["cv", "pdf", "template", "ats"] },
-  { slug: "ats-checker", name: "Resume and job match", summary: "Compare your resume with a job post and see missing keywords.", group: "resume", keywords: ["ats", "keywords", "score", "job description", "match"] },
+  { slug: "ats-checker", name: "ATS score checker", summary: "Score your resume against a job post and see the missing keywords.", group: "resume", keywords: ["ats", "ats score", "resume score", "keywords", "job description", "match"] },
   { slug: "pdf-ats-test", name: "PDF readability test", summary: "See exactly what an applicant tracking system reads from your PDF.", group: "resume", keywords: ["ats", "parse", "pdf", "columns"] },
   { slug: "bullet-checker", name: "Bullet point checker", summary: "Score each resume bullet for action, numbers and length.", group: "resume", keywords: ["achievements", "action verbs", "metrics"] },
   { slug: "job-decoder", name: "Job post decoder", summary: "Split a job post into must-haves, nice-to-haves and red flags.", group: "resume", keywords: ["job description", "requirements", "years of experience"] },

@@ -4,13 +4,15 @@
  * 4% health and education cess, employee EPF and professional tax. Includes a CTC breakdown, since
  * most campus and fresher offers quote cost to company (CTC) rather than gross salary.
  *
- * Rates: financial year 2025-26 (AY 2026-27), from the Finance Act 2025, the latest slabs we are sure
- * of. Source: Income Tax Department, Government of India; EPFO for provident fund rates.
+ * Rates: tax year 2026-27 (FY 2026-27). The slabs, the ₹75,000 standard deduction and the ₹12 lakh
+ * rebate limit come from the Finance Act 2025; Budget 2026 (Finance Bill 2026) left them unchanged
+ * for 2026-27, when the Income-tax Act 2025 took effect. Source: Income Tax Department, Government of
+ * India; EPFO for provident fund rates.
  */
 import type { Bands, Calc, Line } from "./types";
 
-export const INDIA_TAX_YEAR = "FY 2025-26 (AY 2026-27) slabs";
-export const INDIA_SOURCES = "Income Tax Department (Finance Act 2025), EPFO";
+export const INDIA_TAX_YEAR = "FY 2026-27 slabs (unchanged by Budget 2026)";
+export const INDIA_SOURCES = "Income Tax Department (Finance Act 2025, Finance Bill 2026), EPFO";
 
 function bandTax(income: number, bands: Bands): number {
   let tax = 0;

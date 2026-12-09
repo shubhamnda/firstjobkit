@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { GROUPS, TOOLS, toolsInGroup } from "@/lib/tools";
 import { GROUP_COLOUR, GROUP_ICON, IconTile } from "@/components/shell/icons";
 import { ToolCard } from "@/components/shell/ToolCard";
@@ -17,6 +18,11 @@ export default function ToolsPage() {
         <div className="app-head">
           <h1>{TOOLS.length} free tools for your job search</h1>
           <p>Every tool runs in your browser. No account, and nothing you type or upload leaves your device.</p>
+          <p className="muted">
+            Most used: <Link href="/tools/in-hand-salary-calculator/">in-hand salary calculator</Link>,{" "}
+            <Link href="/tools/ats-checker/">ATS score checker</Link>,{" "}
+            <Link href="/tools/interview-questions/freshers/">interview questions for freshers</Link>.
+          </p>
         </div>
         <nav className={s.jump} aria-label="Tool groups">
           {GROUPS.map((g) => (

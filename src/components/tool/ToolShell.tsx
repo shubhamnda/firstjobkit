@@ -1,6 +1,6 @@
 import { ShieldCheck } from "lucide-react";
 import { GROUPS, TOOLS, toolBySlug } from "@/lib/tools";
-import { JsonLd, breadcrumbJsonLd, webAppJsonLd } from "@/components/seo/JsonLd";
+import { JsonLd, breadcrumbJsonLd, faqJsonLd, webAppJsonLd } from "@/components/seo/JsonLd";
 import { GROUP_COLOUR, IconTile, TOOL_ICON } from "@/components/shell/icons";
 import { ToolCard } from "@/components/shell/ToolCard";
 import { FavButton, TrackRecent } from "./ToolExtras";
@@ -15,6 +15,10 @@ export function ToolShell({
   lead,
   children,
   wide = false,
+  heading,
+  path,
+  guide,
+  faq,
 }: {
   slug: string;
   /** one or two sentences under the h1; defaults to the registry summary */
@@ -22,6 +26,14 @@ export function ToolShell({
   children: React.ReactNode;
   /** kept for the pages that pass it; every tool now uses the full content width */
   wide?: boolean;
+  /** the h1, when it is not the registry name (a landing page for one use of the tool) */
+  heading?: string;
+  /** the page's own path, for a landing page that is not /tools/<slug>/ */
+  path?: string;
+  /** reading content under the tool: how it works, worked examples. Rendered as .prose. */
+  guide?: React.ReactNode;
+  /** questions and answers under the guide, also given to search engines as an FAQ */
+  faq?: [string, string][];
 }) {
   const tool = toolBySlug(slug);
   if (!tool) throw new Error(`Unknown tool slug: ${slug}`);
@@ -31,18 +43,23 @@ export function ToolShell({
 
   const group = GROUPS.find((g) => g.id === tool.group)!;
   const category = tool.group === "offer" ? "FinanceApplication" : tool.group === "track" ? "ProductivityApplication" : "BusinessApplication";
+  const toolPath = `/tools/${slug}/`;
+  const pagePath = path ?? toolPath;
+  const title = heading ?? tool.name;
 
   return (
     <main id="main" className="app-page">
       <JsonLd
         data={[
-          webAppJsonLd({ name: tool.name, description: lead ?? tool.summary, path: `/tools/${slug}/`, category }),
+          webAppJsonLd({ name: title, description: lead ?? tool.summary, path: pagePath, category }),
           breadcrumbJsonLd([
             { name: "Home", path: "/" },
             { name: "Tools", path: "/tools/" },
             { name: group.name, path: `/tools/#${group.id}` },
-            { name: tool.name, path: `/tools/${slug}/` },
+            { name: tool.name, path: toolPath },
+            ...(pagePath !== toolPath ? [{ name: title, path: pagePath }] : []),
           ]),
+          ...(faq?.length ? [faqJsonLd(faq)] : []),
         ]}
       />
       <TrackRecent slug={slug} />
@@ -50,7 +67,7 @@ export function ToolShell({
         <div className="tool-head">
           <IconTile icon={TOOL_ICON[slug]} colour={GROUP_COLOUR[tool.group]} size={56} />
           <div className="tool-head__text">
-            <h1>{tool.name}</h1>
+            <h1>{title}</h1>
             <p>{lead ?? tool.summary}</p>
             <p className="tool-privacy">
               <ShieldCheck size={16} aria-hidden="true" />
@@ -60,6 +77,21 @@ export function ToolShell({
           <FavButton slug={slug} />
         </div>
         <div className={wide ? "tool-body tool-body--wide" : "tool-body"}>{children}</div>
+
+        {guide && <section className="tool-guide prose">{guide}</section>}
+        {faq?.length ? (
+          <section className="tool-guide" aria-labelledby="faq-h">
+            <h2 id="faq-h" className="tool-guide__h">Questions</h2>
+            <div className="faq">
+              {faq.map(([q, a]) => (
+                <div key={q} className="faq__item">
+                  <h3>{q}</h3>
+                  <p>{a}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        ) : null}
 
         <section className="related" aria-labelledby="related-h">
           <div className="section-title">
