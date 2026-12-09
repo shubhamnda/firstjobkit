@@ -29,12 +29,25 @@ import {
   ArrowLeftRight,
   Send,
   FileSignature,
+  ChartColumn,
+  TrendingUp,
+  Building2,
+  Ghost,
+  Tags,
+  MailSearch,
+  CodeXml,
+  Speech,
+  Brain,
+  MailCheck,
+  LogOut,
+  FolderCheck,
 } from "lucide-react";
 import type { ToolGroup } from "@/lib/tools";
 
 /** One colour per tool group: the tile behind its icon, in the sidebar, cards and tool headers. */
 export const GROUP_COLOUR: Record<ToolGroup, string> = {
   resume: "#ff6a4d",
+  market: "#0e9bd8",
   apply: "#3d7bff",
   track: "#20b26b",
   interview: "#f2a516",
@@ -44,6 +57,7 @@ export const GROUP_COLOUR: Record<ToolGroup, string> = {
 
 export const GROUP_ICON: Record<ToolGroup, LucideIcon> = {
   resume: FileText,
+  market: ChartColumn,
   apply: Send,
   track: KanbanSquare,
   interview: Mic,
@@ -73,6 +87,17 @@ export const TOOL_ICON: Record<string, LucideIcon> = {
   "negotiation-script": Handshake,
   "scam-checker": ShieldAlert,
   "offer-letter-check": FileSignature,
+  "jd-keywords": Tags,
+  "skills-in-demand": TrendingUp,
+  "company-hiring": Building2,
+  "email-pattern": MailSearch,
+  "github-readme": CodeXml,
+  "tell-me-about-yourself": Speech,
+  "aptitude-practice": Brain,
+  "offer-reply": MailCheck,
+  "resignation-letter": LogOut,
+  "joining-documents": FolderCheck,
+  "ghost-job-checker": Ghost,
 };
 
 export { Briefcase, BookOpenCheck, BadgeCheck, Mail };

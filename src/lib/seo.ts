@@ -72,6 +72,17 @@ export const TOOL_SEO_TITLE: Record<string, string> = {
   "negotiation-script": "Salary negotiation email and phone script",
   "scam-checker": "Fake job offer checker: spot job scams before you pay",
   "offer-letter-check": "Offer letter checker: bonds, notice period and risky clauses",
+  "jd-keywords": "Compare job descriptions: keywords shared across job posts",
+  "skills-in-demand": "Skills in demand: what today's job posts ask for, by role",
+  "company-hiring": "Is this company hiring? Open roles by level, location and date",
+  "email-pattern": "Work email format finder: likely recruiter email addresses",
+  "github-readme": "GitHub profile README generator: clean and professional",
+  "tell-me-about-yourself": "Tell me about yourself: answer builder for freshers and switchers",
+  "aptitude-practice": "Free aptitude test practice: quant, reasoning and verbal with answers",
+  "offer-reply": "Job offer acceptance, decline and extension email templates",
+  "resignation-letter": "Resignation letter and notice period calculator: last working day",
+  "joining-documents": "Joining documents checklist for a new job, by country",
+  "ghost-job-checker": "Ghost job checker: how long has this job been posted?",
 };
 
 /** Metadata for a tool page: search title, the page's own description, canonical, share card. */

@@ -1,0 +1,31 @@
+/* GitHub profile README: layout and the preview's type. Tokens only. */
+
+.project { display: grid; gap: var(--s-3); padding-top: var(--s-4); border-top: 1px solid var(--line); }
+.project:first-of-type { padding-top: 0; border-top: 0; }
+.projectHead { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); }
+.err { font-size: var(--t-small); color: var(--bad); margin: 0; }
+.block { display: block; margin-top: 2px; }
+.groupName { font-size: var(--t-label); font-weight: 500; color: var(--muted); margin: 0; }
+
+.toggle { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+
+.frame { border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg); padding: var(--s-5); min-height: 240px; }
+.raw {
+  margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--font-mono); font-size: var(--t-body); line-height: 1.6;
+  color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s-5); min-height: 240px;
+}
+.raw:focus-visible, .frame:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+
+/* the rendered README */
+.md { display: grid; gap: var(--s-3); font-size: var(--t-body); line-height: 1.6; overflow-wrap: anywhere; }
+.md p, .md ul, .md ol { margin: 0; }
+.md ul, .md ol { padding-left: 1.4em; display: grid; gap: var(--s-1); }
+.md ul { list-style: disc; }
+.md ol { list-style: decimal; }
+.md hr { border: 0; border-top: 1px solid var(--line); margin: var(--s-2) 0; width: 100%; }
+.md code { background: var(--surface); border-radius: var(--r-sm); padding: 1px 5px; font-size: 0.9em; }
+.mdH1 { font-size: var(--t-h3); line-height: 1.25; margin: 0; padding-bottom: var(--s-2); border-bottom: 1px solid var(--line); }
+.mdH2 { font-size: var(--t-card); line-height: 1.3; margin: var(--s-3) 0 0; padding-bottom: var(--s-1); border-bottom: 1px solid var(--line); }
+.mdH3 { font-size: var(--t-body); font-weight: 600; margin: var(--s-2) 0 0; }
+.mdCode { margin: 0; padding: var(--s-3); background: var(--surface); border-radius: var(--r-sm); font-family: var(--font-mono); font-size: var(--t-body); white-space: pre-wrap; }
+.badge { margin: 2px 4px 2px 0; vertical-align: middle; }

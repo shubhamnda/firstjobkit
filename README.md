@@ -12,7 +12,7 @@ main audience; the job search covers every level.
   sponsorship, graduation year, and "hide early-career jobs asking 2+ years". Saved jobs, saved
   searches with "new since last visit", and RSS feeds for alerts. Built to scale to ~3 million jobs
   as static files (see [docs/SEARCH-INDEX.md](docs/SEARCH-INDEX.md)).
-- **21 tools** that run entirely in the browser — nothing typed or uploaded leaves the device,
+- **32 tools** that run entirely in the browser — nothing typed or uploaded leaves the device,
   no account:
   - Resume: resume builder (PDF), resume and job match, PDF readability test, bullet point checker, job post decoder
   - Applying: cover letter writer, referral and cold messages, follow-up planner, application answer bank, LinkedIn headline and summary

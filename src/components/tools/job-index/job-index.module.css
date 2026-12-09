@@ -1,0 +1,59 @@
+/* Shared layout for the tools that read the job index (skills in demand, company hiring, ghost job checker). Tokens only. */
+
+.form { display: grid; gap: var(--s-4); }
+.fields { display: grid; gap: var(--s-4); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 768px) { .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.hint { font-size: var(--t-small); color: var(--muted); line-height: 1.45; margin: 0; }
+
+.status { display: grid; gap: var(--s-2); }
+.track { height: 8px; border-radius: 999px; background: var(--surface); overflow: hidden; max-width: 480px; }
+.fill { height: 100%; border-radius: 999px; background: var(--ink); transition: width var(--dur) var(--ease); }
+@media (prefers-reduced-motion: reduce) { .fill { transition: none; } }
+
+.skeleton { display: grid; gap: var(--s-3); }
+.skeleton span { display: block; height: 20px; border-radius: var(--r-sm); background: linear-gradient(90deg, var(--surface), color-mix(in oklab, var(--surface) 40%, var(--bg)), var(--surface)) 0 0 / 200% 100%; animation: shimmer 1.4s linear infinite; }
+.skeleton span:nth-child(2n) { width: 80%; }
+.skeleton span:nth-child(3n) { width: 60%; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .skeleton span { animation: none; } }
+
+.notice { display: grid; gap: var(--s-3); max-width: 70ch; }
+.notice p { margin: 0; }
+.error { color: var(--bad); margin: 0; }
+
+.result { display: grid; gap: var(--s-5); }
+.resultHead { display: grid; gap: var(--s-2); }
+.resultTitle { font-size: var(--t-h3); line-height: 1.2; margin: 0; }
+.meta { color: var(--muted); font-size: var(--t-small); line-height: 1.5; margin: 0; }
+
+/* ranked rows with a bar: label · bar · value */
+.bars { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--line); }
+.barRow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-1) var(--s-3); align-items: center; padding: var(--s-3) 0; border-bottom: 1px solid var(--line); }
+.barLabel { display: flex; gap: var(--s-2); align-items: baseline; min-width: 0; overflow-wrap: anywhere; }
+.rank { color: var(--muted); font-size: var(--t-label); min-width: 2.2em; font-variant-numeric: tabular-nums; }
+.barValue { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.barValue small { color: var(--muted); font-size: var(--t-label); margin-left: var(--s-1); }
+.barTrack { grid-column: 1 / -1; height: 6px; border-radius: 999px; background: var(--surface); overflow: hidden; }
+.barFill { height: 100%; border-radius: 999px; background: var(--ink); min-width: 2px; }
+@media (min-width: 768px) {
+  .barRow { grid-template-columns: minmax(0, 14rem) minmax(0, 1fr) 6.5rem; }
+  .barTrack { grid-column: auto; grid-row: 1; grid-column-start: 2; }
+}
+
+.link { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+.link:hover { text-decoration-color: currentColor; }
+
+.stats { display: grid; gap: var(--s-3); grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; }
+@media (min-width: 768px) { .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.stat { display: grid; gap: var(--s-1); padding: var(--s-4); border-radius: var(--r-md); background: var(--surface); min-width: 0; }
+.stat dt { font-size: var(--t-label); color: var(--muted); }
+.stat dd { margin: 0; font-size: var(--t-card); font-weight: 500; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+
+.columns { display: grid; gap: var(--s-6); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.section { display: grid; gap: var(--s-3); align-content: start; min-width: 0; }
+.sectionTitle { font-size: var(--t-card); font-weight: 500; margin: 0; }
+
+.choices { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.choice { display: inline-flex; gap: var(--s-2); align-items: center; }
+.choice small { color: var(--muted); font-size: var(--t-label); }

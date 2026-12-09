@@ -1,0 +1,38 @@
+/* Joining documents checklist. Tokens only. */
+.root { display: grid; gap: var(--s-5); }
+.controls { display: grid; gap: var(--s-4); }
+.controlsRow { display: grid; gap: var(--s-4); grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 768px) { .controlsRow { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); } }
+
+.bar { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); align-items: center; justify-content: space-between; }
+.meter { height: 6px; border-radius: 999px; background: var(--surface); overflow: hidden; border: 1px solid var(--line); }
+.meterFill { height: 100%; background: var(--ink); transition: width var(--dur) var(--ease); }
+
+.groups { display: grid; gap: var(--s-4); }
+.group { display: grid; gap: var(--s-3); break-inside: avoid; }
+.list { display: grid; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+
+.item {
+  display: flex; gap: var(--s-3); align-items: flex-start; padding: var(--s-3); cursor: pointer;
+  border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg);
+  transition: border-color var(--dur) var(--ease);
+}
+.item:hover { border-color: color-mix(in oklab, var(--ink) 35%, transparent); }
+.item:has(input:focus-visible) { outline: 2px solid var(--action); outline-offset: 2px; }
+.item input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: var(--action); cursor: pointer; }
+.itemText { display: grid; gap: 4px; min-width: 0; }
+.itemHead { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; }
+.itemTitle { font-weight: 500; }
+.done .itemTitle { text-decoration: line-through; text-decoration-color: var(--muted); }
+.detail { color: var(--muted); font-size: var(--t-small); line-height: 1.5; margin: 0; }
+
+.customRow { display: flex; gap: var(--s-2); align-items: center; }
+.customRow .item { flex: 1; min-width: 0; }
+.addRow { display: grid; gap: var(--s-2); grid-template-columns: minmax(0, 1fr); align-items: end; }
+@media (min-width: 640px) { .addRow { grid-template-columns: minmax(0, 1fr) auto; } }
+
+.tips { display: grid; gap: var(--s-2); margin: 0; padding-left: 1.1em; list-style: disc; }
+
+@media print {
+  .item { border: 0; padding: var(--s-1) 0; }
+}

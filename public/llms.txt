@@ -1,6 +1,6 @@
 # FirstJobKit
 
-> Free job search website for every job seeker, worldwide. A daily search of jobs at every level, from internships to senior roles, collected from company career pages, plus 21 free tools that run entirely in the browser (nothing is uploaded, no sign-up, no fees ever).
+> Free job search website for every job seeker, worldwide. A daily search of jobs at every level, from internships to senior roles, collected from company career pages, plus 32 free tools that run entirely in the browser (nothing is uploaded, no sign-up, no fees ever).
 
 ## Jobs
 - [Search jobs](https://firstjobkit.site/jobs/): filter by level, remote, visa sponsorship, region, country, field, salary shown, graduation year and experience asked.
@@ -17,12 +17,20 @@
 - [PDF readability test](https://firstjobkit.site/tools/pdf-ats-test/): what an applicant tracking system reads from a resume PDF.
 - [Bullet point checker](https://firstjobkit.site/tools/bullet-checker/)
 - [Job post decoder](https://firstjobkit.site/tools/job-decoder/): must-haves, years asked, red flags.
+- [Keywords across job posts](https://firstjobkit.site/tools/jd-keywords/): keywords several job posts share.
+
+## Job market
+- [Skills in demand](https://firstjobkit.site/tools/skills-in-demand/): skills today's job posts ask for, by role and level.
+- [Company hiring check](https://firstjobkit.site/tools/company-hiring/): a company's open roles by level, location and date.
+- [Ghost job checker](https://firstjobkit.site/tools/ghost-job-checker/): how long a job has been listed, and ghost job signs.
 
 ## Applying
 - [Cover letter writer](https://firstjobkit.site/tools/cover-letter/)
 - [Referral and cold messages](https://firstjobkit.site/tools/outreach-messages/)
 - [Follow-up planner](https://firstjobkit.site/tools/follow-up/)
 - [Application answer bank](https://firstjobkit.site/tools/answer-bank/)
+- [Recruiter email guesser](https://firstjobkit.site/tools/email-pattern/): likely work email formats for a name and company.
+- [GitHub profile README](https://firstjobkit.site/tools/github-readme/)
 - [LinkedIn headline and summary](https://firstjobkit.site/tools/linkedin-headline/)
 - [Application tracker](https://firstjobkit.site/tools/tracker/)
 
@@ -30,6 +38,8 @@
 - [Interview question bank](https://firstjobkit.site/tools/interview-questions/): 167 questions with what a good answer covers.
 - [STAR story builder](https://firstjobkit.site/tools/star-stories/)
 - [Mock interview timer](https://firstjobkit.site/tools/mock-interview/)
+- [Tell me about yourself](https://firstjobkit.site/tools/tell-me-about-yourself/): a 60-second answer builder.
+- [Aptitude test practice](https://firstjobkit.site/tools/aptitude-practice/): timed quant, logical and verbal questions.
 - [Questions to ask the interviewer](https://firstjobkit.site/tools/questions-to-ask/)
 
 ## Offers, pay and safety
@@ -37,6 +47,9 @@
 - [Offer comparison](https://firstjobkit.site/tools/offer-compare/)
 - [Salary converter](https://firstjobkit.site/tools/salary-converter/)
 - [Negotiation script](https://firstjobkit.site/tools/negotiation-script/)
+- [Offer reply emails](https://firstjobkit.site/tools/offer-reply/): accept, decline or ask for more time.
+- [Resignation letter and notice](https://firstjobkit.site/tools/resignation-letter/): letter and last working day.
+- [Joining documents checklist](https://firstjobkit.site/tools/joining-documents/): onboarding documents by country.
 - [Job scam checker](https://firstjobkit.site/tools/scam-checker/)
 - [Offer letter check](https://firstjobkit.site/tools/offer-letter-check/)
 

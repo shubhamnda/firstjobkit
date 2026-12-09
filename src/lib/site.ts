@@ -2,7 +2,7 @@ export const SITE = {
   name: "FirstJobKit",
   tagline: "Find jobs for free, plus free tools for every job search",
   description:
-    "Find jobs for free, with no fees ever: jobs at every level from company career pages, from internships to senior roles, plus 21 free resume, ATS, interview and offer tools. No sign-up, and your files stay on your device.",
+    "Find jobs for free, with no fees ever: jobs at every level from company career pages, from internships to senior roles, plus 32 free resume, ATS, interview and offer tools. No sign-up, and your files stay on your device.",
   /** the public address; override with NEXT_PUBLIC_SITE_URL for a preview deploy */
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://firstjobkit.site",
   mainAction: { label: "Find jobs", href: "/jobs/" },
