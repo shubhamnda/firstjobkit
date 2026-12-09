@@ -19,6 +19,8 @@ export function ToolShell({
   path,
   guide,
   faq,
+  summary,
+  checked,
 }: {
   slug: string;
   /** one or two sentences under the h1; defaults to the registry summary */
@@ -34,6 +36,10 @@ export function ToolShell({
   guide?: React.ReactNode;
   /** questions and answers under the guide, also given to search engines as an FAQ */
   faq?: [string, string][];
+  /** two or three plain sentences that name the site and answer the page's question, quoted by search and AI answers */
+  summary?: React.ReactNode;
+  /** ISO date the page's facts were last checked by hand (not the build date) */
+  checked?: string;
 }) {
   const tool = toolBySlug(slug);
   if (!tool) throw new Error(`Unknown tool slug: ${slug}`);
@@ -51,7 +57,7 @@ export function ToolShell({
     <main id="main" className="app-page">
       <JsonLd
         data={[
-          webAppJsonLd({ name: title, description: lead ?? tool.summary, path: pagePath, category }),
+          webAppJsonLd({ name: title, description: lead ?? tool.summary, path: pagePath, category, dateModified: checked }),
           breadcrumbJsonLd([
             { name: "Home", path: "/" },
             { name: "Tools", path: "/tools/" },
@@ -72,12 +78,23 @@ export function ToolShell({
             <p className="tool-privacy">
               <ShieldCheck size={16} aria-hidden="true" />
               Runs in your browser. Nothing you type is uploaded.
+              {checked && (
+                <>
+                  {" "}Checked <time dateTime={checked}>{new Date(`${checked}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time>.
+                </>
+              )}
             </p>
           </div>
           <FavButton slug={slug} />
         </div>
         <div className={wide ? "tool-body tool-body--wide" : "tool-body"}>{children}</div>
 
+        {summary && (
+          <section className="tool-guide prose" aria-labelledby="summary-h">
+            <h2 id="summary-h">In short</h2>
+            {summary}
+          </section>
+        )}
         {guide && <section className="tool-guide prose">{guide}</section>}
         {faq?.length ? (
           <section className="tool-guide" aria-labelledby="faq-h">

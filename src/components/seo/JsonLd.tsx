@@ -49,7 +49,7 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
 }
 
 /** A free web app that runs in the browser: eligible for software rich results. */
-export function webAppJsonLd({ name, description, path, category }: { name: string; description: string; path: string; category: string }) {
+export function webAppJsonLd({ name, description, path, category, dateModified }: { name: string; description: string; path: string; category: string; dateModified?: string }) {
   return {
     "@context": "https://schema.org",
     "@type": "WebApplication",
@@ -62,6 +62,7 @@ export function webAppJsonLd({ name, description, path, category }: { name: stri
     isAccessibleForFree: true,
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     publisher: { "@type": "Organization", name: SITE.name, url: absUrl("/") },
+    ...(dateModified ? { dateModified } : {}),
   };
 }
 

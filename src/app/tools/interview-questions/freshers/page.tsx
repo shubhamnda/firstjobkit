@@ -64,6 +64,17 @@ export default function Page() {
       slug="interview-questions"
       path={PATH}
       heading="Interview questions for freshers"
+      checked="2026-12-09"
+      summary={
+        <p>
+          FirstJobKit lists the {COUNT} interview questions freshers are asked most: {SECTIONS[0].questions.length} HR and
+          general questions, {SECTIONS[1].questions.length} about studies, internships and a first job, and{" "}
+          {SECTIONS[2].questions.length} behavioural questions you can answer from college. Each one says what the
+          interviewer is checking, what a good answer covers and the mistake to avoid. The most common are &ldquo;Tell me
+          about yourself&rdquo;, &ldquo;Why should we hire you?&rdquo; and &ldquo;What are your strengths and
+          weaknesses?&rdquo;.
+        </p>
+      }
       lead={`${COUNT} questions freshers are asked most, each with what the interviewer is checking, what a good answer covers and a common mistake.`}
       faq={FAQ}
       guide={

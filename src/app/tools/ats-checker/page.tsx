@@ -19,7 +19,7 @@ const FAQ: [string, string][] = [
   ],
   [
     "Is this ATS score checker free?",
-    "Yes. There is no sign-up, no limit on checks and nothing to pay.",
+    "Yes. The FirstJobKit ATS score checker has no sign-up, no limit on checks and nothing to pay.",
   ],
   [
     "Is my resume uploaded anywhere?",
@@ -38,6 +38,15 @@ export default function Page() {
       heading="ATS score checker: score your resume against a job post"
       lead="Paste a job post and your resume (or upload a PDF). Get a score out of 100, the must-have skills and keywords you are missing, and where to add them."
       wide
+      checked="2026-12-09"
+      summary={
+        <p>
+          The FirstJobKit ATS score checker scores a resume out of 100 against one job post and lists the must-have skills
+          and keywords it is missing. It is free, has no limit and needs no sign-up, and the resume is read in your
+          browser, so it is never uploaded. Every part of the score is shown, so you can see why you got it: 75 or more
+          is a strong match, 60 to 74 a good match.
+        </p>
+      }
       faq={FAQ}
       guide={
         <>

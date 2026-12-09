@@ -59,10 +59,20 @@ const FAQ: [string, string][] = [
 
 export default function Page() {
   const rows = examples();
+  const at = (lpa: number) => inr(rows.find((r) => r.lpa === lpa)!.monthly);
   return (
     <ToolShell
       slug="take-home-pay"
       path={PATH}
+      checked="2026-12-09"
+      summary={
+        <p>
+          The FirstJobKit in-hand salary calculator turns a CTC or LPA offer into monthly take-home pay for FY 2026-27,
+          after income tax, PF and professional tax. It is free, needs no sign-up and runs in your browser. Under the new
+          regime, a 6 LPA CTC gives about {at(6)} a month in hand, a 12 LPA CTC about {at(12)} and a 20 LPA CTC about{" "}
+          {at(20)}. Income tax is nil up to ₹12 lakh of taxable income, and Budget 2026 left the slabs unchanged.
+        </p>
+      }
       heading="In-hand salary calculator (CTC to take-home)"
       lead="Enter your CTC or LPA to see your monthly in-hand salary for FY 2026-27, after income tax, PF and professional tax, with the full CTC breakdown."
       faq={FAQ}
