@@ -8,11 +8,13 @@ import { activeFilterCount, EMPTY_FILTERS, filtersToParams, paramsToFilters, typ
 import type { IndexManifest } from "@/lib/jobs/index-format";
 import { CATEGORY_LABEL, LEVEL_LABEL, MODE_LABEL, REGION_LABEL, countryName } from "@/lib/jobs/labels";
 import { EARLY_LEVELS, type Category, type Level, type Region, type WorkMode } from "@/lib/jobs/schema";
+import { searchShare } from "@/lib/jobs/share";
 import { useLocalStorage } from "@/lib/useLocalStorage";
 import { JobRow } from "./JobRow";
 import { SavedSearches, type SavedSearch } from "./SavedSearches";
 import s from "./jobs.module.css";
 import { SearchBox } from "./SearchBox";
+import { ShareButton } from "./ShareButton";
 
 const EXPERIENCED: Level[] = ["mid", "senior", "lead"];
 const MODES: WorkMode[] = ["remote", "hybrid", "onsite"];
@@ -268,9 +270,12 @@ export function JobSearch() {
             </p>
           )}
           {result && (
-            <button type="button" className={s.action} onClick={saveSearch}>
-              Save this search
-            </button>
+            <div className={s.rowLinks}>
+              <button type="button" className={s.action} onClick={saveSearch}>
+                Save this search
+              </button>
+              <ShareButton item={searchShare(describe(filters), filtersToParams(filters).toString())} label="Share this search" className={s.action} />
+            </div>
           )}
         </div>
 

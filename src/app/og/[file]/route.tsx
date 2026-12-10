@@ -6,7 +6,7 @@ import { TOOL_SEO_TITLE } from "@/lib/seo";
 
 /**
  * Share cards (1200x630) and app icons, drawn at build time and written out as .png files:
- * /og/home.png, /og/<tool>.png, /og/jobs-<segment>.png, /og/icon-180|192|512.png.
+ * /og/home.png, /og/job.png (shared job links), /og/<tool>.png, /og/jobs-<segment>.png, /og/icon-180|192|512.png.
  */
 export const dynamic = "force-static";
 export const dynamicParams = false;
@@ -32,6 +32,7 @@ async function fonts() {
 export function generateStaticParams() {
   return [
     { file: "home.png" },
+    { file: "job.png" },
     ...TOOLS.map((t) => ({ file: `${t.slug}.png` })),
     ...SEGMENTS.map((s) => ({ file: `jobs-${s.slug}.png` })),
     ...ICONS.map((n) => ({ file: `icon-${n}.png` })),
@@ -99,6 +100,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ file: s
   const iconMatch = key.match(/^icon-(\d+)$/);
   if (iconMatch) return icon(Number(iconMatch[1]));
   if (key === "home") return card("Free · private · no sign-up", "Land your next job.", `Jobs updated daily + ${TOOLS.length} free tools`);
+  if (key === "job") return card("Shared with you", "Take a look at this job.", "Free to apply · no sign-up");
   if (key.startsWith("jobs-")) {
     const seg = segmentBySlug(key.slice(5));
     if (seg) return card("Updated daily · free to apply", seg.name, "From company career pages");

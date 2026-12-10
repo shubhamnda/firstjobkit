@@ -5,12 +5,14 @@ import { Briefcase, Building2, CalendarDays, SlidersHorizontal } from "lucide-re
 import { filtersToParams } from "@/lib/jobs/filter";
 import { asksExperience } from "@/lib/jobs/index-format";
 import { LEVEL_LABEL, MODE_LABEL, formatSalary } from "@/lib/jobs/labels";
+import { jobShare } from "@/lib/jobs/share";
 import { SEGMENTS, segmentBySlug, segmentFilters } from "@/lib/jobs/segments";
 import { readSegment } from "@/lib/jobs/showcase";
 import { EARLY_LEVELS } from "@/lib/jobs/schema";
 import { pageMeta } from "@/lib/seo";
 import { JsonLd, breadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { SegmentLinks } from "@/components/jobs/SegmentLinks";
+import { ShareButton } from "@/components/jobs/ShareButton";
 import { SourceCredit } from "@/components/jobs/SourceCredit";
 import { feedSource } from "@/lib/jobs/sources";
 import s from "@/components/jobs/landing.module.css";
@@ -137,9 +139,12 @@ export default async function SegmentPage({ params }: { params: Promise<{ segmen
                       {asksExperience(j) && <span className="tag tag--warn">Asks {j.y}+ years</span>}
                     </p>
                   </div>
-                  <a className={`btn btn--secondary btn--sm ${s.apply}`} href={j.u} target="_blank" rel={applyRel(j.s)}>
-                    Apply on company site
-                  </a>
+                  <div className={s.actions}>
+                    <a className={`btn btn--secondary btn--sm ${s.apply}`} href={j.u} target="_blank" rel={applyRel(j.s)}>
+                      Apply on company site
+                    </a>
+                    <ShareButton item={jobShare(j)} about={`${j.t} at ${j.c}`} className="btn btn--secondary btn--sm" />
+                  </div>
                 </li>
               ))}
             </ol>

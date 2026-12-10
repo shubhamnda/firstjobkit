@@ -48,6 +48,7 @@ function titleFor(pathname: string): string {
   const p = pathname.replace(/\/$/, "") || "/";
   if (p === "/") return "Dashboard";
   if (p === "/tools") return "All tools";
+  if (p === "/job") return "Jobs / Shared job";
   if (p === "/tools/in-hand-salary-calculator") return "Offers and pay / In-hand salary calculator";
   if (p === "/tools/resume-format-for-freshers") return "Resume / Resume format for freshers";
   if (p === "/tools/interview-questions/freshers") return "Interviews / Interview questions for freshers";
