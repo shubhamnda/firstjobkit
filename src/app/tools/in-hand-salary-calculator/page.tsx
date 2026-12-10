@@ -15,11 +15,11 @@ const PATH = "/tools/in-hand-salary-calculator/";
 
 export const metadata: Metadata = {
   ...pageMeta(PATH, {
-    title: "In-hand salary calculator India: CTC to monthly take-home (FY 2026-27)",
+    title: "In-hand salary and CTC calculator India: monthly take-home (FY 2026-27)",
     description: "Turn a CTC or LPA offer into monthly in-hand salary for FY 2026-27: income tax, PF, professional tax and gratuity, new or old regime. Free, no sign-up.",
     image: "take-home-pay",
   }),
-  keywords: ["in hand salary calculator", "ctc to in hand", "salary calculator india", "lpa to monthly salary", "take home salary", "FY 2026-27"],
+  keywords: ["in hand salary calculator", "ctc calculator", "ctc to in hand", "salary calculator india", "lpa to monthly salary", "take home salary", "FY 2026-27"],
 };
 
 const LPA = [3, 4, 5, 6, 8, 10, 12, 15, 20];
@@ -118,11 +118,12 @@ export default function Page() {
             </li>
             <li>
               <strong>Gratuity:</strong> about {(GRATUITY_RATE * 100).toFixed(2)}% of basic pay, set aside by the employer and
-              paid only after five years of service.
+              paid only after five years of service. See yours in the{" "}
+              <Link href="/tools/gratuity-calculator/">gratuity calculator</Link>.
             </li>
             <li>
               <strong>Your PF:</strong> another {Math.round(EPF_RATE * 100)}% of basic pay, taken from each payslip. It is
-              still your money, saved for later.
+              still your money, saved for later: the <Link href="/tools/pf-calculator/">PF calculator</Link> shows what it grows to.
             </li>
             <li>
               <strong>Professional tax:</strong> a state levy of up to ₹2,500 a year. Some states, such as Delhi, do not
@@ -160,7 +161,8 @@ export default function Page() {
           <p>
             Put both side by side in the <Link href="/tools/offer-compare/">offer comparison calculator</Link>, check the
             letter for bonds and notice periods with the <Link href="/tools/offer-letter-check/">offer letter check</Link>,
-            or convert a stipend or hourly pay with the <Link href="/tools/salary-converter/">salary converter</Link>. For
+            or convert a stipend or hourly pay with the <Link href="/tools/salary-converter/">salary converter</Link>. After a
+            raise, the <Link href="/tools/salary-hike-calculator/">salary hike calculator</Link> shows your new in-hand pay. For
             pay in other countries, use the <Link href="/tools/take-home-pay/">take-home pay calculator for eight countries</Link>.
           </p>
         </>

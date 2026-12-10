@@ -24,6 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // landing pages for one use of a tool (not in TOOLS, so the tool count stays the same)
     page("/tools/in-hand-salary-calculator/", 0.8, "monthly"),
     page("/tools/interview-questions/freshers/", 0.8, "monthly"),
+    page("/tools/resume-format-for-freshers/", 0.8, "monthly"),
     ...SEGMENTS.map((s) => page(`/jobs/${s.slug}/`, s.group === "Popular" || s.group === "Level" ? 0.8 : 0.6, "daily", jobsDate)),
     page("/alerts/", 0.5, "monthly"),
     page("/about/", 0.4, "monthly"),

@@ -1,6 +1,6 @@
 # FirstJobKit
 
-> Free job search website for every job seeker, worldwide. A daily search of jobs at every level, from internships to senior roles, collected from company career pages, plus 32 free tools that run entirely in the browser (nothing is uploaded, no sign-up, no fees ever).
+> Free job search website for every job seeker, worldwide. A daily search of jobs at every level, from internships to senior roles, collected from company career pages, plus 35 free tools that run entirely in the browser (nothing is uploaded, no sign-up, no fees ever).
 
 ## Jobs
 - [Search jobs](https://firstjobkit.site/jobs/): filter by level, remote, visa sponsorship, region, country, field, salary shown, graduation year and experience asked.
@@ -14,6 +14,7 @@
 
 ## Resume tools
 - [Resume builder](https://firstjobkit.site/tools/resume-builder/): ATS-friendly one-page resume, PDF download.
+- [Resume format for freshers](https://firstjobkit.site/tools/resume-format-for-freshers/): section order, a full sample resume and the builder.
 - [ATS score checker](https://firstjobkit.site/tools/ats-checker/): score out of 100 and missing keywords against a job description.
 - [PDF readability test](https://firstjobkit.site/tools/pdf-ats-test/): what an applicant tracking system reads from a resume PDF.
 - [Bullet point checker](https://firstjobkit.site/tools/bullet-checker/)
@@ -40,21 +41,24 @@
 - [Interview questions for freshers](https://firstjobkit.site/tools/interview-questions/freshers/): 42 HR, first-job and behavioural questions on one page.
 - [STAR story builder](https://firstjobkit.site/tools/star-stories/)
 - [Mock interview timer](https://firstjobkit.site/tools/mock-interview/)
-- [Tell me about yourself](https://firstjobkit.site/tools/tell-me-about-yourself/): a 60-second answer builder.
+- [Self introduction for interview](https://firstjobkit.site/tools/tell-me-about-yourself/): three sample answers for freshers and a 60-second answer builder.
 - [Aptitude test practice](https://firstjobkit.site/tools/aptitude-practice/): timed quant, logical and verbal questions.
 - [Questions to ask the interviewer](https://firstjobkit.site/tools/questions-to-ask/)
 
 ## Offers, pay and safety
 - [Take-home pay calculator](https://firstjobkit.site/tools/take-home-pay/): US, UK, India, Germany, Canada, Australia, Singapore, Ireland.
 - [In-hand salary calculator (India)](https://firstjobkit.site/tools/in-hand-salary-calculator/): CTC or LPA to monthly in-hand pay, FY 2026-27 slabs, with a 3-20 LPA table.
+- [Salary hike calculator](https://firstjobkit.site/tools/salary-hike-calculator/): new CTC, hike % and in-hand pay after a raise.
+- [Gratuity calculator](https://firstjobkit.site/tools/gratuity-calculator/): the 15/26 formula, eligibility and the tax-free limit.
+- [PF calculator](https://firstjobkit.site/tools/pf-calculator/): monthly EPF split and balance at retirement at 8.25%.
 - [Offer comparison](https://firstjobkit.site/tools/offer-compare/)
 - [Salary converter](https://firstjobkit.site/tools/salary-converter/)
 - [Negotiation script](https://firstjobkit.site/tools/negotiation-script/)
 - [Offer reply emails](https://firstjobkit.site/tools/offer-reply/): accept, decline or ask for more time.
-- [Resignation letter and notice](https://firstjobkit.site/tools/resignation-letter/): letter and last working day.
+- [Resignation letter and notice](https://firstjobkit.site/tools/resignation-letter/): three sample letters, last working day, leave set-off and buyout.
 - [Joining documents checklist](https://firstjobkit.site/tools/joining-documents/): onboarding documents by country.
 - [Job scam checker](https://firstjobkit.site/tools/scam-checker/)
-- [Offer letter check](https://firstjobkit.site/tools/offer-letter-check/)
+- [Offer letter format and check](https://firstjobkit.site/tools/offer-letter-check/): a sample offer letter and a checker for bonds, fees and risky clauses.
 
 ## About
 - [How it works](https://firstjobkit.site/about/)

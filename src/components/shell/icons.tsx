@@ -41,6 +41,9 @@ import {
   MailCheck,
   LogOut,
   FolderCheck,
+  PiggyBank,
+  HandCoins,
+  BadgePercent,
 } from "lucide-react";
 import type { ToolGroup } from "@/lib/tools";
 
@@ -84,6 +87,9 @@ export const TOOL_ICON: Record<string, LucideIcon> = {
   "take-home-pay": Calculator,
   "offer-compare": Scale,
   "salary-converter": ArrowLeftRight,
+  "salary-hike-calculator": BadgePercent,
+  "gratuity-calculator": HandCoins,
+  "pf-calculator": PiggyBank,
   "negotiation-script": Handshake,
   "scam-checker": ShieldAlert,
   "offer-letter-check": FileSignature,

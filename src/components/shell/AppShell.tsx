@@ -38,6 +38,10 @@ const FOOTER_TOOLS: [string, string][] = [
   ["/tools/interview-questions/freshers/", "Interview questions for freshers"],
   ["/tools/scam-checker/", "Job scam checker"],
   ["/tools/resume-builder/", "Resume builder"],
+  ["/tools/resume-format-for-freshers/", "Resume format for freshers"],
+  ["/tools/gratuity-calculator/", "Gratuity calculator"],
+  ["/tools/pf-calculator/", "PF calculator"],
+  ["/tools/resignation-letter/", "Resignation letter"],
 ];
 
 function titleFor(pathname: string): string {
@@ -45,6 +49,7 @@ function titleFor(pathname: string): string {
   if (p === "/") return "Dashboard";
   if (p === "/tools") return "All tools";
   if (p === "/tools/in-hand-salary-calculator") return "Offers and pay / In-hand salary calculator";
+  if (p === "/tools/resume-format-for-freshers") return "Resume / Resume format for freshers";
   if (p === "/tools/interview-questions/freshers") return "Interviews / Interview questions for freshers";
   const m = p.match(/^\/tools\/([^/]+)/);
   if (m) {

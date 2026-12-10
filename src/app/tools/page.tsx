@@ -21,7 +21,9 @@ export default function ToolsPage() {
           <p className="muted">
             Most used: <Link href="/tools/in-hand-salary-calculator/">in-hand salary calculator</Link>,{" "}
             <Link href="/tools/ats-checker/">ATS score checker</Link>,{" "}
-            <Link href="/tools/interview-questions/freshers/">interview questions for freshers</Link>.
+            <Link href="/tools/interview-questions/freshers/">interview questions for freshers</Link>,{" "}
+            <Link href="/tools/resume-format-for-freshers/">resume format for freshers</Link>,{" "}
+            <Link href="/tools/gratuity-calculator/">gratuity calculator</Link>.
           </p>
         </div>
         <nav className={s.jump} aria-label="Tool groups">
