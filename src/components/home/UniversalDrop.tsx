@@ -191,6 +191,7 @@ export function UniversalDrop() {
               ref={fileRef}
               type="file"
               hidden
+              aria-label="Choose a resume or job post file"
               accept=".pdf,.docx,.txt,.md,application/pdf,text/plain"
               onChange={(e) => {
                 const f = e.target.files?.[0];

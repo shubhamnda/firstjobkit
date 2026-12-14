@@ -12,7 +12,7 @@ export interface Segment {
   name: string;
   /** a short phrase for "jobs ___" sentences and the share card */
   short: string;
-  group: "Level" | "Work" | "Region" | "Country" | "Field" | "Popular";
+  group: "Level" | "Work" | "Region" | "Country" | "Field" | "Popular" | "City";
   filters: Partial<JobFilters>;
 }
 
@@ -89,11 +89,17 @@ export const SEGMENTS: Segment[] = [
   { slug: "remote-entry-level-jobs", name: "Remote entry-level jobs and internships", short: "remote early-career jobs", group: "Popular", filters: { lv: early, w: ["remote"] } },
   { slug: "internships-in-india", name: "Internships in India", short: "internships in India", group: "Popular", filters: { lv: ["internship"], r: ["india"] } },
   { slug: "fresher-jobs-in-india", name: "Fresher jobs and internships in India", short: "fresher jobs in India", group: "Popular", filters: { lv: early, r: ["india"] } },
+  { slug: "fresher-jobs-in-bangalore", name: "Fresher jobs and internships in Bengaluru", short: "fresher jobs in Bengaluru", group: "City", filters: { lv: early, r: ["india"], q: "bengaluru" } },
+  { slug: "fresher-jobs-in-hyderabad", name: "Fresher jobs and internships in Hyderabad", short: "fresher jobs in Hyderabad", group: "City", filters: { lv: early, r: ["india"], q: "hyderabad" } },
+  { slug: "fresher-jobs-in-pune", name: "Fresher jobs and internships in Pune", short: "fresher jobs in Pune", group: "City", filters: { lv: early, r: ["india"], q: "pune" } },
+  { slug: "fresher-jobs-in-chennai", name: "Fresher jobs and internships in Chennai", short: "fresher jobs in Chennai", group: "City", filters: { lv: early, r: ["india"], q: "chennai" } },
+  { slug: "fresher-jobs-in-mumbai", name: "Fresher jobs and internships in Mumbai", short: "fresher jobs in Mumbai", group: "City", filters: { lv: early, r: ["india"], q: "mumbai" } },
+  { slug: "fresher-jobs-in-delhi-ncr", name: "Fresher jobs and internships in Delhi NCR", short: "fresher jobs in Delhi NCR", group: "City", filters: { lv: early, r: ["india"], q: "ncr" } },
   { slug: "graduate-jobs-uk", name: "Graduate jobs in the UK", short: "graduate jobs in the UK", group: "Popular", filters: { lv: early, co: "GB" } },
   { slug: "entry-level-jobs-usa", name: "Entry-level jobs and internships in the US", short: "entry-level jobs in the US", group: "Popular", filters: { lv: early, co: "US" } },
 ];
 
-export const SEGMENT_GROUPS: Segment["group"][] = ["Popular", "Level", "Work", "Field", "Region", "Country"];
+export const SEGMENT_GROUPS: Segment["group"][] = ["Popular", "City", "Level", "Work", "Field", "Region", "Country"];
 
 export const segmentBySlug = (slug: string) => SEGMENTS.find((s) => s.slug === slug);
 

@@ -17,7 +17,7 @@ import { JsonLd, faqJsonLd } from "@/components/seo/JsonLd";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta("/", {
-  title: `${SITE.name}: Find jobs for free, plus ${TOOLS.length} free job search tools`,
+  title: `${SITE.name}: Free job search + ${TOOLS.length} career tools, no sign-up`,
   absoluteTitle: true,
   description: SITE.description,
 });

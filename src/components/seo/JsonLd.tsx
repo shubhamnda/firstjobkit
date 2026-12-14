@@ -12,32 +12,43 @@ export function JsonLd({ data }: { data: Record<string, unknown> | Record<string
   );
 }
 
-/** The site and its owner: name, logo, profiles, and the search box Google can show under the result. */
+export const ORG_ID = `${absUrl("/")}#organization`;
+export const WEBSITE_ID = `${absUrl("/")}#website`;
+
+/**
+ * The site and its owner as one graph: name, logo, profiles, and the search box Google can show
+ * under the result. No personal email: the contact address is shown on the sponsor page instead.
+ */
 export function siteJsonLd() {
-  return [
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      name: SITE.name,
-      url: absUrl("/"),
-      description: SITE.description,
-      inLanguage: "en",
-      potentialAction: {
-        "@type": "SearchAction",
-        target: { "@type": "EntryPoint", urlTemplate: `${absUrl("/jobs/")}?q={search_term_string}` },
-        "query-input": "required name=search_term_string",
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": ORG_ID,
+        name: SITE.name,
+        url: absUrl("/"),
+        logo: { "@type": "ImageObject", url: absUrl("/og/icon-512.png"), width: 512, height: 512 },
+        description: SITE.description,
+        founder: { "@type": "Person", name: "Shubham", sameAs: [SITE.contact.x] },
+        sameAs: [...SITE.profiles],
       },
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      name: SITE.name,
-      url: absUrl("/"),
-      logo: absUrl("/og/icon-512.png"),
-      email: SITE.contact.email,
-      sameAs: [SITE.contact.x],
-    },
-  ];
+      {
+        "@type": "WebSite",
+        "@id": WEBSITE_ID,
+        name: SITE.name,
+        url: absUrl("/"),
+        description: SITE.description,
+        inLanguage: "en",
+        publisher: { "@id": ORG_ID },
+        potentialAction: {
+          "@type": "SearchAction",
+          target: { "@type": "EntryPoint", urlTemplate: `${absUrl("/jobs/")}?q={search_term_string}` },
+          "query-input": "required name=search_term_string",
+        },
+      },
+    ],
+  };
 }
 
 export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
@@ -61,7 +72,8 @@ export function webAppJsonLd({ name, description, path, category, dateModified }
     browserRequirements: "Requires JavaScript",
     isAccessibleForFree: true,
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-    publisher: { "@type": "Organization", name: SITE.name, url: absUrl("/") },
+    publisher: { "@id": ORG_ID },
+    isPartOf: { "@id": WEBSITE_ID },
     ...(dateModified ? { dateModified } : {}),
   };
 }

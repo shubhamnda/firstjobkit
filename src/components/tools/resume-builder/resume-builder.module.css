@@ -30,6 +30,11 @@
 @media (max-width: 1023px) {
   .layout[data-view="edit"] .previewCol { display: none; }
   .layout[data-view="preview"] .editCol { display: none; }
+  /* phones and tablets: the form comes first, template and file options after it */
+  .viewToggle { order: 1; align-items: center; flex-wrap: wrap; }
+  .layout { order: 2; }
+  .toolbar { order: 3; }
+  .toggleDl { margin-left: auto; }
 }
 
 /* ------------------------------------------------------------ panels */

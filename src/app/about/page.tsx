@@ -1,16 +1,30 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { TextPage } from "@/components/site/TextPage";
 import { TOOLS } from "@/lib/tools";
 import { pageMeta } from "@/lib/seo";
+import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta("/about/", {
-  title: "How FirstJobKit works",
-  description: "Where the jobs come from, how they are sorted, and why every tool runs in your browser.",
+  title: "About FirstJobKit: who builds it and how it works",
+  absoluteTitle: true,
+  description: "Who builds FirstJobKit, where its jobs come from (Greenhouse, Lever, Ashby and other career boards), how they are sorted and why every tool runs in your browser.",
 });
 
 export default function AboutPage() {
   return (
     <TextPage title="How FirstJobKit works" lead="A free job search site for every job seeker in every country, from a first internship to a senior role.">
+      <h2>Who builds FirstJobKit</h2>
+      <p>
+        I’m Shubham, and I built FirstJobKit during my own job hunt. I was checking dozens of company career pages every day
+        and pasting the same details into the same kinds of tools, so I wrote a crawler that collects the jobs in one place and
+        made the tools I kept needing: a resume builder, an ATS check, salary, PF and gratuity calculators, and a scam checker.
+      </p>
+      <p>
+        It is one person’s project, now visited thousands of times a week. If a job is listed wrong,
+        a number looks off or something is missing, tell me on <a href={SITE.contact.x} target="_blank" rel="noopener">X ({SITE.contact.xHandle})</a>.
+        Money tools list the official sources they follow, and each shows the date its figures were last checked.
+      </p>
       <h2>Where the jobs come from</h2>
       <p>
         Each day a crawler reads the public job boards that companies publish through their hiring systems, such as
@@ -33,7 +47,11 @@ export default function AboutPage() {
         and you can export it at any time.
       </p>
       <h2>Free to use</h2>
-      <p>FirstJobKit is free to use.</p>
+      <p>
+        FirstJobKit is free to use, with no account. It is kept running by <Link href="/sponsor/">sponsors</Link> and{" "}
+        <a href={SITE.coffee} target="_blank" rel="noopener">tips</a>. Read the <Link href="/guides/">job search guides</Link> for help
+        with the rest of the search.
+      </p>
     </TextPage>
   );
 }

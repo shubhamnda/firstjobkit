@@ -137,9 +137,31 @@ function countryWords(code: string): string {
   return n;
 }
 
+/**
+ * Other names of the same Indian city, so "bengaluru" also finds "Bangalore" postings, and "ncr"
+ * finds Delhi, Gurugram, Noida and nearby. Added to a job's tokens, never removed.
+ */
+const PLACE_ALIASES: Record<string, string[]> = {
+  bangalore: ["bengaluru"],
+  bengaluru: ["bangalore"],
+  gurgaon: ["gurugram", "ncr"],
+  gurugram: ["gurgaon", "ncr"],
+  noida: ["ncr"],
+  delhi: ["ncr"],
+  ghaziabad: ["ncr"],
+  faridabad: ["ncr"],
+  bombay: ["mumbai"],
+  thane: ["mumbai"],
+  madras: ["chennai"],
+  secunderabad: ["hyderabad"],
+  poona: ["pune"],
+};
+
 /** Every distinct search token of a job: title, company, location (plus its countries' names) and skills. */
 export function jobTokens(j: CompactJob): string[] {
-  return [...new Set(tokenize(`${j.t} ${j.c} ${j.l} ${j.k.join(" ")} ${j.co.map(countryWords).join(" ")}`))];
+  const toks = new Set(tokenize(`${j.t} ${j.c} ${j.l} ${j.k.join(" ")} ${j.co.map(countryWords).join(" ")}`));
+  if (j.co.includes("IN")) for (const t of tokenize(j.l)) for (const a of PLACE_ALIASES[t] ?? []) toks.add(a);
+  return [...toks];
 }
 
 /**

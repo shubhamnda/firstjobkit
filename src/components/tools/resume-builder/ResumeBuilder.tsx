@@ -253,6 +253,9 @@ export function ResumeBuilder() {
         <button type="button" className="chip" aria-pressed={view === "preview"} onClick={() => setView("preview")}>
           Preview{pages > 1.02 ? ` (${pages.toFixed(1)} pages)` : ""}
         </button>
+        <button type="button" className={`btn btn--primary ${styles.toggleDl}`} onClick={downloadPdf} disabled={busy} aria-busy={busy}>
+          {busy ? "Making PDF…" : "Download PDF"}
+        </button>
       </div>
 
       <div className={styles.layout} data-view={view}>

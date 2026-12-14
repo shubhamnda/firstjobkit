@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   keywords: ["in hand salary calculator", "ctc calculator", "ctc to in hand", "salary calculator india", "lpa to monthly salary", "take home salary", "FY 2026-27"],
 };
 
-const LPA = [3, 4, 5, 6, 8, 10, 12, 15, 20];
+const LPA = [3, 4, 5, 6, 7, 8, 10, 12, 15, 18, 20, 25, 30, 35];
 const inr = (n: number) => `₹${Math.round(n).toLocaleString("en-IN")}`;
 
 function examples() {

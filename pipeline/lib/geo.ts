@@ -169,7 +169,13 @@ export function parseLocation(raw: string): LocationResult {
       if (cities.includes(tok)) hits.push({ tier: 1, cc: tok });
       else if (cities.includes("US")) hits.push({ tier: 2, cc: "US" });
       else if (low === "ca" && cities.includes("CA")) hits.push({ tier: 2, cc: "CA" });
-      else if (low === "de" || low === "in" || low === "nl") hits.push({ tier: 1, cc: tok });
+      else if (low === "in") {
+        // "Clarksville, IN" and "Nappanee, IN, United States" are Indiana: Indian postings name a
+        // city, a state or "India". Only a bare "IN" with nothing else, or one beside India, stays India.
+        const indian = hits.some((h) => h.cc === "IN");
+        const others = parts.filter((p) => p.trim() && p.trim() !== tok && !REMOTE_RE.test(fold(p))).length;
+        hits.push(indian || others === 0 ? { tier: 1, cc: "IN" } : { tier: 2, cc: "US" });
+      } else if (low === "de" || low === "nl") hits.push({ tier: 1, cc: tok });
       else hits.push({ tier: 2, cc: "US" });
     } else if (isProv && isIso) {
       if (cities.includes("CA") && !cities.includes(tok)) hits.push({ tier: 2, cc: "CA" });
@@ -267,4 +273,21 @@ export function structuredMode(v: unknown): WorkMode | null {
   if (/hybrid/.test(s)) return "hybrid";
   if (/on-?site|office|in.?person/.test(s)) return "onsite";
   return null;
+}
+
+/**
+ * Re-check a job parsed by an older crawl: "Clarksville, IN" used to be read as India. When the shown
+ * location now parses as the US and not India, swap India for the US in its countries and regions.
+ * Lets a deploy that reuses the last crawl pick up the fix without crawling again.
+ */
+export function correctIndiana<T extends { l: string; co: string[]; r: Region[] }>(job: T): T {
+  if (!job.co.includes("IN") || !/,\s*IN\b/.test(job.l)) return job;
+  const now = parseLocation(job.l).countries;
+  if (now.includes("IN") || !now.includes("US")) return job;
+  const co = job.co.filter((c) => c !== "IN");
+  if (!co.includes("US")) co.push("US");
+  const keep = new Set(co.map((c) => REGION_OF[c]).filter(Boolean));
+  const r = job.r.filter((x) => x !== REGION_OF.IN || keep.has(x));
+  if (REGION_OF.US && !r.includes(REGION_OF.US)) r.push(REGION_OF.US);
+  return { ...job, co, r };
 }

@@ -1,6 +1,7 @@
 import { ShieldCheck } from "lucide-react";
-import { GROUPS, TOOLS, toolBySlug } from "@/lib/tools";
+import { TOOLS, toolBySlug } from "@/lib/tools";
 import { JsonLd, breadcrumbJsonLd, faqJsonLd, webAppJsonLd } from "@/components/seo/JsonLd";
+import { TOOL_HELP, TOOL_SOURCES } from "@/lib/tools/help";
 import { GROUP_COLOUR, IconTile, TOOL_ICON } from "@/components/shell/icons";
 import { ToolCard } from "@/components/shell/ToolCard";
 import { FavButton, TrackRecent } from "./ToolExtras";
@@ -17,9 +18,9 @@ export function ToolShell({
   wide = false,
   heading,
   path,
-  guide,
-  faq,
-  summary,
+  guide: guideProp,
+  faq: faqProp,
+  summary: summaryProp,
   checked,
 }: {
   slug: string;
@@ -43,11 +44,16 @@ export function ToolShell({
 }) {
   const tool = toolBySlug(slug);
   if (!tool) throw new Error(`Unknown tool slug: ${slug}`);
+  // a landing page for one use of a tool (its own path) keeps only what it passes
+  const help = path ? undefined : TOOL_HELP[slug];
+  const summary = summaryProp ?? help?.summary;
+  const guide = guideProp ?? help?.guide;
+  const faq = faqProp ?? help?.faq;
+  const sources = TOOL_SOURCES[path ? path.replace(/^\/tools\/|\/$/g, "") : slug];
   const related = TOOLS.filter((t) => t.slug !== slug && t.group === tool.group)
     .concat(TOOLS.filter((t) => t.group !== tool.group))
     .slice(0, 3);
 
-  const group = GROUPS.find((g) => g.id === tool.group)!;
   const category = tool.group === "offer" ? "FinanceApplication" : tool.group === "track" ? "ProductivityApplication" : "BusinessApplication";
   const toolPath = `/tools/${slug}/`;
   const pagePath = path ?? toolPath;
@@ -61,7 +67,6 @@ export function ToolShell({
           breadcrumbJsonLd([
             { name: "Home", path: "/" },
             { name: "Tools", path: "/tools/" },
-            { name: group.name, path: `/tools/#${group.id}` },
             { name: tool.name, path: toolPath },
             ...(pagePath !== toolPath ? [{ name: title, path: pagePath }] : []),
           ]),
@@ -96,6 +101,18 @@ export function ToolShell({
           </section>
         )}
         {guide && <section className="tool-guide prose">{guide}</section>}
+        {sources?.length ? (
+          <section className="tool-guide prose" aria-labelledby="sources-h">
+            <h2 id="sources-h">Sources</h2>
+            <ul>
+              {sources.map((x) => (
+                <li key={x.href + x.label}>
+                  <a href={x.href} target="_blank" rel="noopener">{x.label}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
         {faq?.length ? (
           <section className="tool-guide" aria-labelledby="faq-h">
             <h2 id="faq-h" className="tool-guide__h">Questions</h2>

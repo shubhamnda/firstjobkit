@@ -11,7 +11,7 @@ export function SegmentLinks({ current, title = "Browse jobs" }: { current?: str
       </div>
       {SEGMENT_GROUPS.map((g) => (
         <div key={g} className={s.browseGroup}>
-          <h3>{g === "Work" ? "Work type" : g === "Field" ? "By field" : g === "Popular" ? "Popular searches" : g === "Level" ? "By level" : g === "Region" ? "By region" : "By country"}</h3>
+          <h3>{g === "Work" ? "Work type" : g === "Field" ? "By field" : g === "Popular" ? "Popular searches" : g === "City" ? "Fresher jobs by city" : g === "Level" ? "By level" : g === "Region" ? "By region" : "By country"}</h3>
           <ul className={s.links}>
             {SEGMENTS.filter((x) => x.group === g).map((x) => (
               <li key={x.slug}>

@@ -9,8 +9,10 @@ import { jobShare } from "@/lib/jobs/share";
 import { SEGMENTS, segmentBySlug, segmentFilters } from "@/lib/jobs/segments";
 import { readSegment } from "@/lib/jobs/showcase";
 import { EARLY_LEVELS } from "@/lib/jobs/schema";
-import { pageMeta } from "@/lib/seo";
-import { JsonLd, breadcrumbJsonLd } from "@/components/seo/JsonLd";
+import { absUrl, pageMeta } from "@/lib/seo";
+import { JsonLd, ORG_ID, WEBSITE_ID, breadcrumbJsonLd } from "@/components/seo/JsonLd";
+import { SEGMENT_GUIDES } from "@/lib/jobs/segment-guides";
+import { listJoin, segmentInsights } from "@/lib/jobs/segment-insights";
 import { SegmentLinks } from "@/components/jobs/SegmentLinks";
 import { ShareButton } from "@/components/jobs/ShareButton";
 import { SourceCredit } from "@/components/jobs/SourceCredit";
@@ -72,15 +74,32 @@ export default async function SegmentPage({ params }: { params: Promise<{ segmen
   const earlySeg = !!seg.filters.lv?.length && seg.filters.lv.every((l) => EARLY_LEVELS.includes(l));
   const indiaSeg = !!seg.filters.r?.includes("india");
   const searchHref = `/jobs/?${filtersToParams(segmentFilters(seg)).toString()}`;
+  const guide = SEGMENT_GUIDES[seg.slug];
+  const x = updated && jobs.length >= 10 ? segmentInsights(jobs, updated) : null;
+  const pageUrl = absUrl(`/jobs/${seg.slug}/`);
 
   return (
     <main id="main" className="app-page">
       <JsonLd
-        data={breadcrumbJsonLd([
-          { name: "Home", path: "/" },
-          { name: "Jobs", path: "/jobs/" },
-          { name: seg.name, path: `/jobs/${seg.slug}/` },
-        ])}
+        data={[
+          {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "@id": `${pageUrl}#webpage`,
+            url: pageUrl,
+            name: seg.name,
+            description: `${seg.name} from company career pages, updated daily.`,
+            inLanguage: "en",
+            isPartOf: { "@id": WEBSITE_ID },
+            publisher: { "@id": ORG_ID },
+            ...(updated ? { dateModified: updated.toISOString().slice(0, 10) } : {}),
+          },
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Jobs", path: "/jobs/" },
+            { name: seg.name, path: `/jobs/${seg.slug}/` },
+          ]),
+        ]}
       />
       <div className="wrap">
         <nav className="crumbs" aria-label="Breadcrumb">
@@ -154,6 +173,26 @@ export default async function SegmentPage({ params }: { params: Promise<{ segmen
               </p>
             )}
           </>
+        )}
+
+        {(x || guide) && (
+          <section className="prose" aria-labelledby="about-list-h" style={{ marginTop: "var(--s-8)" }}>
+            <h2 id="about-list-h">{guide?.heading ?? `About these ${seg.short}`}</h2>
+            {x && (
+              <p>
+                Of the newest {x.n} {seg.short} listed above
+                {x.lastWeek > 0 ? `, ${x.lastWeek} were posted in the last 7 days` : ""}
+                {x.places.length ? `. The most common locations are ${listJoin(x.places)}` : ""}
+                {x.companies.length ? `, and ${listJoin(x.companies)} have the most openings` : ""}.{" "}
+                {x.remote > 0 || x.hybrid > 0
+                  ? `${x.remote} ${x.remote === 1 ? "is" : "are"} fully remote and ${x.hybrid} hybrid. `
+                  : "All of them are on-site. "}
+                {x.salary > 0 ? `${x.salary} state a salary or stipend. ` : "None state a salary, so ask about pay early. "}
+                {earlySeg && x.asksYears > 0 ? `${x.asksYears} ask for 2 or more years of experience despite being early-career roles, and are marked.` : ""}
+              </p>
+            )}
+            {guide?.body}
+          </section>
         )}
 
         <nav aria-label="Free tools for this search" className="prose" style={{ marginTop: "var(--s-8)" }}>

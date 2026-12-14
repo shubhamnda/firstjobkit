@@ -99,4 +99,10 @@
 .suggestCount { min-width: 48px; text-align: right; font-size: 13px; color: var(--muted); }
 .popular { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .popularLabel { font-size: 13px; font-weight: 600; color: var(--muted); margin-right: 2px; }
+/* phones: one scrolling row, so the first job stays above the fold */
+@media (max-width: 640px) {
+  .popular { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
+  .popular::-webkit-scrollbar { display: none; }
+  .popular > * { flex: none; }
+}
 .mark { background: color-mix(in oklab, var(--lime) 55%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; }

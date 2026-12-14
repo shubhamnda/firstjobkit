@@ -147,7 +147,7 @@ function band(score: number): MatchResult["band"] {
   return { label: "Low match", tone: "bad" };
 }
 
-function hygiene(resume: string, sections: ResumeSectionKind[]): HygieneCheck[] {
+export function hygiene(resume: string, sections: ResumeSectionKind[]): HygieneCheck[] {
   const words = wordCount(resume);
   const email = /[\w.+-]+@[\w-]+\.[\w.-]+/.test(resume);
   const phoneMatch = resume.match(/\+?\(?\d[\d\s().-]{7,}\d/g) ?? [];

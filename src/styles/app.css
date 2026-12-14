@@ -181,7 +181,10 @@ html[data-theme="dark"] .ico-tile { background: color-mix(in oklab, var(--g) 24%
   .main, .foot { --gut: 16px; }
 }
 @media (max-width: 420px) {
-  .top__actions .icon-btn:last-child { display: none; }
+  /* menu + logo + three 44px buttons overflowed a 375px screen: smaller buttons, coffee moves to the footer */
+  .top { gap: 8px; padding: 0 12px; }
+  .top .icon-btn { width: 40px; height: 40px; }
+  .top__actions .icon-btn:last-child, .top .top__coffee { display: none; }
   .top__actions { gap: 6px; }
 }
 @media (prefers-reduced-motion: reduce) {

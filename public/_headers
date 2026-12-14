@@ -12,3 +12,16 @@
 
 /data/feeds/*
   Cache-Control: public, max-age=3600
+
+# Next.js file names under /_next/static carry a content hash, so a new build gets new URLs.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Security headers on every response. microphone=(self) keeps the mock interview recorder working;
+# the resume print uses a same-origin iframe, which SAMEORIGIN allows.
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(self), geolocation=()

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ToolShell } from "@/components/tool/ToolShell";
+import { FRESHER_SAMPLE as SAMPLE } from "@/lib/resume/fresher-sample";
 import { ResumeBuilder } from "@/components/tools/resume-builder/ResumeBuilder";
 import { pageMeta } from "@/lib/seo";
 
@@ -19,35 +20,6 @@ export const metadata: Metadata = {
   keywords: ["resume format for freshers", "resume for freshers", "fresher resume sample", "resume format for btech freshers", "cv format for freshers"],
 };
 
-const SAMPLE = `ANANYA SHARMA
-Pune, Maharashtra | +91 XXXXX XXXXX | ananya.sharma@example.com
-linkedin.com/in/your-name | github.com/your-name
-
-EDUCATION
-BTech, Computer Science, Example Institute of Technology, Pune          2022 – 2026
-CGPA 8.1/10. Courses: data structures, databases, operating systems
-
-PROJECTS
-Hostel Mess Tracker (React, Node.js, PostgreSQL)                        Jan – Apr 2026
-- Built a web app that 120 students used to rate meals and report missed orders
-- Cut the mess office's weekly counting from 3 hours to 20 minutes with an export to Excel
-- Wrote 35 automated tests; code at github.com/your-name/mess-tracker
-
-Bus Arrival Predictor (Python, scikit-learn)                            Aug – Nov 2025
-- Trained a model on 6 weeks of campus bus data that predicts arrival within 3 minutes
-- Presented it to 60 students at the college tech fest
-
-INTERNSHIP
-Web Development Intern, Example Software, Remote                        May – Jul 2025
-- Fixed 18 bugs in a customer dashboard used by 400 businesses
-- Added keyboard shortcuts that support staff asked for
-
-SKILLS
-Languages: Python, JavaScript, SQL, Java
-Tools: React, Node.js, Git, PostgreSQL, Linux
-
-ACTIVITIES
-Coordinator, Coding Club: ran 4 workshops for about 80 first-year students`;
 
 const FAQ: [string, string][] = [
   ["What is the best resume format for a fresher?", "One page, one column, in this order: name and contact details, education, projects, internships, skills, then activities or certificates. Use plain headings and normal text, not tables or text boxes, so applicant tracking systems can read it. Save it as a PDF made from text, not a scan."],
@@ -79,6 +51,21 @@ export default function Page() {
         <>
           <h2>Fresher resume sample</h2>
           <p>A BTech example with invented names. Copy the structure, not the words: your own numbers are what get you shortlisted.</p>
+          <p>
+            Download it to edit: <a href="/templates/fresher-resume-format.docx" download>Word template (.docx)</a> or{" "}
+            <a href="/templates/fresher-resume-format.pdf" download>PDF sample</a>. Both are one page, one column and readable
+            by applicant tracking systems. Or fill in the builder above, which makes the same layout with your details.
+          </p>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/templates/fresher-resume-format.png"
+            alt="One-page fresher resume sample: name and contact at the top, then Education, Projects, Internship, Skills and Activities sections with dated entries and bullet points"
+            width={620}
+            height={877}
+            loading="lazy"
+            style={{ maxWidth: "100%", height: "auto", border: "1px solid var(--line)", borderRadius: 12, background: "#fff" }}
+          />
+          <p>The same sample as text, to copy:</p>
           <pre style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere", fontSize: "0.875rem", lineHeight: 1.55, padding: "var(--s-5)", border: "1px solid var(--line)", borderRadius: 12 }}>{SAMPLE}</pre>
 
           <h2>Section by section</h2>

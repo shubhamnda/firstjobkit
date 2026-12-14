@@ -21,6 +21,7 @@ const FAQ: [string, string][] = [
   ["What is the PF interest rate now?", `${EPF_INTEREST_PCT}% a year for 2025-26, the same as the two years before. EPFO sets the rate each year; interest is worked out on your monthly balance and credited once a year.`],
   ["Can my employer pay PF on only ₹15,000?", "Yes. The law requires PF only on pay up to ₹15,000 a month, so some employers cap it there: ₹1,800 each from you and the employer. Others pay on full basic, which saves more for you but lowers your monthly in-hand pay."],
   ["Am I in the pension scheme (EPS)?", "If you first joined PF after 1 September 2014 with basic pay above ₹15,000 a month, you are not, and your employer's full 12% goes to your PF. Your passbook on the EPFO member portal shows the split."],
+  ["Can I withdraw my PF if I lose my job?", "As reported in 2026, up to 75% of the balance can be withdrawn after you lose your job and the rest after 12 months without work; a shorter wait was reported as pending. Rules change, so check the EPFO website before you claim. See our PF withdrawal guide for details."],
   ["What happens to my PF when I change jobs?", "Keep the same UAN (Universal Account Number) and give it to your new employer, then transfer the old balance on the EPFO member portal. Don't withdraw it when you switch: you lose the years of interest."],
 ];
 
@@ -87,7 +88,8 @@ export default function Page() {
 
           <h2>Leaving or changing jobs?</h2>
           <p>
-            Keep your UAN and transfer the balance instead of withdrawing it. Check the{" "}
+            Keep your UAN and transfer the balance instead of withdrawing it (see the{" "}
+            <Link href="/guides/pf-withdrawal-rules/">PF withdrawal rules</Link> if you are between jobs). Check the{" "}
             <Link href="/tools/joining-documents/">joining documents checklist</Link> for what your next employer will ask
             for, and use the <Link href="/tools/gratuity-calculator/">gratuity calculator</Link> to see if you qualify for
             gratuity too.

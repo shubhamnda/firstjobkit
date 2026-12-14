@@ -1,6 +1,7 @@
 /** Crawl results -> the final job list: cross-source dedupe, newest first, per-company title cap. */
 import type { CompactJob } from "../../src/lib/jobs/schema";
 import { capRepeats, dedupeKey, preferOver } from "./normalize";
+import { correctIndiana } from "./geo";
 
 export interface Finalized {
   jobs: CompactJob[];
@@ -32,8 +33,9 @@ export function compareJobs(a: CompactJob, b: CompactJob): number {
 export function finalizeJobs(input: Iterable<CompactJob>, feedSources: ReadonlySet<string> = new Set()): Finalized {
   const byId = new Map<string, CompactJob>();
   let seen = 0;
-  for (const j of input) {
+  for (const raw of input) {
     seen++;
+    const j = correctIndiana(raw);
     const prev = byId.get(j.i);
     if (!prev || preferOver(j, prev, feedSources)) byId.set(j.i, j);
   }

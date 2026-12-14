@@ -20,8 +20,7 @@ import {
   Shield,
   Star,
   Sun,
-  X,
-} from "lucide-react";
+  X, BookOpen } from "lucide-react";
 import { GROUPS, toolBySlug, toolsInGroup } from "@/lib/tools";
 import { SITE } from "@/lib/site";
 import { applyTheme, useTheme } from "@/lib/prefs";
@@ -204,6 +203,10 @@ export function AppShell({ children, jobsTotal }: { children: React.ReactNode; j
             <Heart size={18} aria-hidden="true" />
             <span className="side__text">Sponsor FirstJobKit</span>
           </Link>
+          <Link href="/guides/" className="side__link side__link--sm" aria-current={pathname.startsWith("/guides/") ? "page" : undefined} title="Guides">
+            <BookOpen size={18} aria-hidden="true" />
+            <span className="side__text">Guides</span>
+          </Link>
           <Link href="/about/" className="side__link side__link--sm" aria-current={here("/about/") ? "page" : undefined} title="How it works">
             <Info size={18} aria-hidden="true" />
             <span className="side__text">How it works</span>
@@ -267,6 +270,8 @@ export function AppShell({ children, jobsTotal }: { children: React.ReactNode; j
             </span>
             <nav aria-label="Legal" className="foot__links">
               <Link href="/about/">How it works</Link>
+              <Link href="/guides/">Guides</Link>
+              <Link href="/alerts/">Job alerts</Link>
               <a href={SITE.coffee} target="_blank" rel="noopener">Buy me a coffee</a>
               <Link href="/sponsor/">Sponsor</Link>
               <Link href="/privacy/">Privacy</Link>

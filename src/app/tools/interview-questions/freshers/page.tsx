@@ -84,8 +84,12 @@ export default function Page() {
             Reading answers is not the same as saying them. Draft your opening with the{" "}
             <Link href="/tools/tell-me-about-yourself/">tell me about yourself builder</Link>, prepare three or four
             stories with the <Link href="/tools/star-stories/">STAR story builder</Link>, then answer these questions with
-            a timer in the <Link href="/tools/interview-questions/">full question bank</Link>, which also covers software,
-            data, product, design, marketing, sales and finance roles.
+            a timer in the <Link href="/tools/interview-questions/">full question bank</Link>, or by role:{" "}
+            <Link href="/tools/interview-questions/software-engineer/">software engineer</Link>,{" "}
+            <Link href="/tools/interview-questions/data-analyst/">data analyst</Link>,{" "}
+            <Link href="/tools/interview-questions/product-manager/">product manager</Link>,{" "}
+            <Link href="/tools/interview-questions/marketing/">marketing</Link> and{" "}
+            <Link href="/tools/interview-questions/finance/">finance</Link>.
           </p>
           <p>
             Still applying? See <Link href="/jobs/fresher-jobs-in-india/">fresher jobs and internships in India</Link>,

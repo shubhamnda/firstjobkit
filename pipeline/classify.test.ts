@@ -5,7 +5,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { classifyJob, classifyTitle, experienceYears, graduationYears } from "./lib/classify";
 import { categorize } from "./lib/category";
-import { parseLocations } from "./lib/geo";
+import { correctIndiana, parseLocations } from "./lib/geo";
 import { detectVisa } from "./lib/visa";
 import { extractSalary } from "./lib/salary";
 import { extractSkills } from "./lib/skills";
@@ -156,6 +156,20 @@ test("geo", () => {
   assert.deepEqual(parseLocations(["Berlin"]).regions, ["europe"]);
   assert.deepEqual(parseLocations(["Gurugram"]).countries, ["IN"]);
   assert.deepEqual(parseLocations(["Indianapolis, IN"]).countries, ["US"]);
+  // "IN" after a US town is Indiana, not India
+  assert.deepEqual(parseLocations(["Clarksville, IN"]).countries, ["US"]);
+  assert.deepEqual(parseLocations(["Nappanee, IN, United States"]).countries, ["US"]);
+  assert.deepEqual(parseLocations(["Optometrist - Clarksville, IN"]).countries, ["US"]);
+  assert.deepEqual(parseLocations(["Munster, IN · Hybrid · Hobart, IN"]).countries, ["US"]);
+  assert.deepEqual(parseLocations(["Pune, IN"]).countries, ["IN"]);
+  assert.deepEqual(parseLocations(["Bengaluru, KA, IN"]).countries, ["IN"]);
+  assert.deepEqual(parseLocations(["Maharashtra, IN"]).countries, ["IN"]);
+  assert.deepEqual(parseLocations(["IN"]).countries, ["IN"]);
+  assert.deepEqual(parseLocations(["Remote, IN"]).countries, ["IN"]);
+  // jobs from an older crawl get the same fix at merge time
+  const old = correctIndiana({ l: "Clarksville, IN, United States", co: ["IN", "US"], r: ["india", "north_america"] as never[] });
+  assert.deepEqual(old.co, ["US"]);
+  assert.equal(correctIndiana({ l: "Pune, IN", co: ["IN"], r: [] }).co[0], "IN");
   const r = parseLocations(["Remote"]);
   assert.equal(r.remote, true);
   assert.deepEqual(r.regions, ["remote_global"]);

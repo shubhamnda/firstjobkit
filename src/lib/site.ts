@@ -2,7 +2,7 @@ export const SITE = {
   name: "FirstJobKit",
   tagline: "Find jobs for free, plus free tools for every job search",
   description:
-    "Find jobs for free, with no fees ever: jobs at every level from company career pages, from internships to senior roles, plus 35 free resume, ATS, interview and offer tools. No sign-up, and your files stay on your device.",
+    "Search jobs from company career pages, internships to senior roles, plus 35 free resume, ATS, interview and salary tools. No sign-up, no fees.",
   /** the public address; override with NEXT_PUBLIC_SITE_URL for a preview deploy */
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://firstjobkit.site",
   mainAction: { label: "Find jobs", href: "/jobs/" },
@@ -12,6 +12,8 @@ export const SITE = {
     x: "https://x.com/_Shubham_2004",
     xHandle: "@_Shubham_2004",
   },
+  /** public profiles of the site, for search engines (schema.org sameAs). Add each new one here. */
+  profiles: ["https://x.com/_Shubham_2004"],
   /** Google Analytics 4 measurement ID (public). Set NEXT_PUBLIC_GA_ID="" at build time to turn analytics off. */
   analyticsId: process.env.NEXT_PUBLIC_GA_ID ?? "G-WK9K2BVZ28",
   /** tips from people the site helped */

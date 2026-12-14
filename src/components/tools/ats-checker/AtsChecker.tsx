@@ -6,6 +6,8 @@ import { wordCount } from "@/lib/text";
 import { analyzeMatch } from "@/lib/tools/ats-checker/analyze";
 import { SAMPLE_JOB, SAMPLE_RESUME } from "@/lib/tools/ats-checker/sample";
 import { AtsResults } from "./AtsResults";
+import { QuickResults } from "./QuickResults";
+import { quickScan } from "@/lib/tools/ats-checker/quick";
 import s from "./ats-checker.module.css";
 import { useHandoff } from "@/lib/handoff";
 
@@ -23,6 +25,7 @@ type PdfState = { status: "idle" | "reading" | "done" | "error"; message: string
 export function AtsChecker() {
   const [data, setData, loaded] = useLocalStorage<Saved>("ats-checker:v1", INITIAL);
   const [error, setError] = useState("");
+  const [quick, setQuick] = useState(false);
   const [pdf, setPdf] = useState<PdfState>({ status: "idle", message: "" });
   const fileRef = useRef<HTMLInputElement>(null);
   const resultsRef = useRef<HTMLHeadingElement>(null);
@@ -36,6 +39,18 @@ export function AtsChecker() {
   const resume = useDeferredValue(data.resume);
   const ready = job.trim().length >= MIN_CHARS && resume.trim().length >= MIN_CHARS;
   const result = useMemo(() => (data.checked && ready ? analyzeMatch(job, resume) : null), [data.checked, ready, job, resume]);
+  const scan = quick && !result && resume.trim().length >= MIN_CHARS ? quickScan(resume) : null;
+
+  const runQuick = () => {
+    if (data.resume.trim().length < MIN_CHARS) {
+      setError("Paste your resume text, or upload your resume as a PDF.");
+      return;
+    }
+    setError("");
+    setQuick(true);
+    update({ checked: false });
+    requestAnimationFrame(() => resultsRef.current?.focus());
+  };
 
   const update = (patch: Partial<Saved>) => setData((prev) => ({ ...prev, ...patch }));
 
@@ -61,6 +76,7 @@ export function AtsChecker() {
 
   const clear = () => {
     setData(INITIAL);
+    setQuick(false);
     setError("");
     setPdf({ status: "idle", message: "" });
   };
@@ -147,6 +163,9 @@ export function AtsChecker() {
         <button type="button" className="btn btn--primary" onClick={check}>
           Check match
         </button>
+        <button type="button" className="btn btn--secondary" onClick={runQuick}>
+          Quick check, resume only
+        </button>
         <button type="button" className="btn btn--secondary" onClick={loadExample}>
           Try an example
         </button>
@@ -162,6 +181,8 @@ export function AtsChecker() {
 
       {result ? (
         <AtsResults result={result} headingRef={resultsRef} />
+      ) : scan ? (
+        <QuickResults scan={scan} headingRef={resultsRef} />
       ) : (
         <div className={`tool-panel tool-panel--surface ${s.empty}`}>
           <h2 className={s.h3}>What you will see</h2>
@@ -170,6 +191,7 @@ export function AtsChecker() {
             <li>Must-have skills and keywords missing from your resume, most important first, and where to add them.</li>
             <li>The job post with matched and missing terms highlighted.</li>
             <li>Basic checks: contact details, section headings and length.</li>
+            <li>No job post yet? Use <strong>Quick check, resume only</strong> for the basics and your weakest bullets.</li>
           </ul>
           <p className="muted">Everything runs on this page. Your resume is not uploaded anywhere.</p>
         </div>
