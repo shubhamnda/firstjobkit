@@ -1,11 +1,14 @@
 import Link from "next/link";
 import { Briefcase, ChevronDown, Wrench } from "lucide-react";
-import { readCrawl, pickShowcase } from "@/lib/jobs/showcase";
+import { readCrawl, readPlaces, pickShowcase } from "@/lib/jobs/showcase";
+import { EARLY_PARAM } from "@/lib/jobs/places";
 import { SEGMENTS } from "@/lib/jobs/segments";
 import { GROUPS, TOOLS, toolsInGroup } from "@/lib/tools";
 import { GROUP_COLOUR, GROUP_ICON, IconTile } from "@/components/shell/icons";
 import { ToolCard } from "@/components/shell/ToolCard";
 import { HiringPanel } from "@/components/home/HiringPanel";
+import { JobGlobe } from "@/components/home/JobGlobe";
+import globe from "@/components/home/job-globe.module.css";
 import { RecentStrip } from "@/components/home/RecentStrip";
 import { SponsorPanel } from "@/components/home/SponsorPanel";
 import { Sticker } from "@/components/home/Sticker";
@@ -51,6 +54,7 @@ function faq(countries: number): [string, string][] {
 
 export default async function HomePage() {
   const crawl = await readCrawl();
+  const places = await readPlaces();
   const meta = crawl?.meta ?? null;
   const hiring = crawl ? pickShowcase(crawl.jobs, 6) : [];
   const countries = crawl ? new Set(crawl.jobs.flatMap((j) => j.co)).size : 0;
@@ -114,7 +118,10 @@ export default async function HomePage() {
             <UniversalDrop />
           </div>
 
-          <SponsorPanel />
+          <div className={globe.side}>
+            {places.length > 0 && <JobGlobe places={places} earlyParam={EARLY_PARAM} />}
+            <SponsorPanel />
+          </div>
         </section>
 
         <HiringPanel meta={meta} jobs={hiring} />

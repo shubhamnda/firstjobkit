@@ -31,7 +31,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#111215",
+  themeColor: "#f6f5f1",
 };
 
 async function jobsTotal(): Promise<number | null> {
@@ -48,7 +48,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   return (
     <html
       lang="en"
-      data-theme="dark"
+      data-theme="light"
       data-radius="round"
       data-buttons="pill"
       suppressHydrationWarning

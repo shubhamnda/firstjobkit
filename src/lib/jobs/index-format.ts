@@ -4,6 +4,7 @@
  * The format is described in docs/SEARCH-INDEX.md. Keep this file free of browser- or
  * Node-only APIs: it runs in both, and in `node --test --experimental-strip-types`.
  */
+import type { PlaceCount } from "./places";
 import type { Category, CompactJob, Level, Region, WorkMode } from "./schema";
 
 export const INDEX_VERSION = 2;
@@ -256,6 +257,8 @@ export interface SiteFiles {
   segments: Record<string, SegmentSummary>;
   /** a varied newest set for the home page ("Hiring now"), preferring early-career roles */
   showcase: CompactJob[];
+  /** jobs per place on the home page globe (absent in builds made before it existed) */
+  places?: PlaceCount[];
 }
 
 export const recordShard = (id: number, shardSize: number) => Math.floor(id / shardSize);

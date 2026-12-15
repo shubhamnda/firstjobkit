@@ -5,9 +5,9 @@ import { useLocalStorage } from "./useLocalStorage";
 
 export type Theme = "light" | "dark" | "system";
 
-/** Light, dark or system. The inline script in the root layout applies it before the first paint. */
+/** Light until the visitor picks dark or system; their choice is kept. The inline script in the root layout applies it before the first paint. */
 export function useTheme() {
-  return useLocalStorage<Theme>("theme", "dark");
+  return useLocalStorage<Theme>("theme", "light");
 }
 
 export function applyTheme(theme: Theme) {
@@ -35,4 +35,4 @@ export function useFavoriteTools() {
 }
 
 /** The inline script for <head>: theme and sidebar state before first paint (no flash). */
-export const BOOT_SCRIPT = `(function(){var d=document.documentElement;try{var t=JSON.parse(localStorage.getItem('firstjobkit:theme')||'"dark"');if(t==='system')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t==='light'?'light':'dark';if(JSON.parse(localStorage.getItem('firstjobkit:ui:sidebar:v1')||'false'))d.dataset.sidebar='collapsed';}catch(e){d.dataset.theme='dark';}})();`;
+export const BOOT_SCRIPT = `(function(){var d=document.documentElement;try{var t=JSON.parse(localStorage.getItem('firstjobkit:theme')||'"light"');if(t==='system')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t==='dark'?'dark':'light';if(JSON.parse(localStorage.getItem('firstjobkit:ui:sidebar:v1')||'false'))d.dataset.sidebar='collapsed';}catch(e){d.dataset.theme='light';}})();`;

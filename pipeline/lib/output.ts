@@ -7,6 +7,7 @@ import { join } from "node:path";
 import { matchesFilters } from "../../src/lib/jobs/filter";
 import { isEarly, type SiteFiles } from "../../src/lib/jobs/index-format";
 import type { Category, CompactJob, JobsMeta, Level, Region, Source } from "../../src/lib/jobs/schema";
+import { countPlaces } from "../../src/lib/jobs/places";
 import { SEGMENTS, segmentFilters } from "../../src/lib/jobs/segments";
 import { NO_REDISTRIBUTION } from "../feeds";
 import { buildIndex, type BuildOptions } from "./index-builder";
@@ -112,6 +113,7 @@ export function siteFiles(jobs: CompactJob[], today: string): SiteFiles {
   return {
     segments: Object.fromEntries(segs.map((s) => [s.slug, { total: s.total, companies: s.companies.size, jobs: s.jobs }])),
     showcase: pick,
+    places: countPlaces(jobs, today),
   };
 }
 

@@ -2,6 +2,7 @@ import "server-only";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { isEarly, type IndexManifest, type SegmentSummary, type SiteFiles } from "./index-format";
+import type { PlaceCount } from "./places";
 import type { CompactJob, JobsMeta } from "./schema";
 
 /**
@@ -42,6 +43,11 @@ function readAll() {
 export async function readCrawl(): Promise<{ meta: JobsMeta; jobs: CompactJob[] } | null> {
   const all = await readAll();
   return all ? { meta: all.meta, jobs: all.site.showcase } : null;
+}
+
+/** Jobs per place for the home page globe; empty before the first crawl that counts them. */
+export async function readPlaces(): Promise<PlaceCount[]> {
+  return (await readAll())?.site.places ?? [];
 }
 
 /** Numbers and newest jobs of one landing page (see SEGMENTS). */
