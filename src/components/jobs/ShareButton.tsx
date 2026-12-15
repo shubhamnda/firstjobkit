@@ -1,40 +1,21 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useId, useState } from "react";
 import { shareTargets, type ShareItem } from "@/lib/jobs/share";
 import { absUrl } from "@/lib/seo";
 import { copyText } from "@/lib/useLocalStorage";
 import s from "./share.module.css";
+import { usePopover } from "./usePopover";
 
 /**
  * Shares a page of this site. Phones and tablets get their own share sheet (every installed app);
  * elsewhere a small menu offers Copy link and the common apps.
  */
 export function ShareButton({ item, label = "Share", about, className }: { item: ShareItem; label?: string; /** what is shared, for screen readers */ about?: string; className?: string }) {
-  const [open, setOpen] = useState(false);
+  const { open, setOpen, root, button } = usePopover();
   const [copied, setCopied] = useState<"idle" | "done" | "fail">("idle");
-  const root = useRef<HTMLDivElement>(null);
-  const button = useRef<HTMLButtonElement>(null);
   const menuId = useId();
   const url = absUrl(item.path);
-
-  useEffect(() => {
-    if (!open) return;
-    const onDown = (e: PointerEvent) => {
-      if (!root.current?.contains(e.target as Node)) setOpen(false);
-    };
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
-      setOpen(false);
-      button.current?.focus();
-    };
-    document.addEventListener("pointerdown", onDown);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("pointerdown", onDown);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [open]);
 
   const share = async () => {
     setCopied("idle");

@@ -6,6 +6,7 @@ import type { CompactJob } from "@/lib/jobs/schema";
 import { CATEGORY_LABEL, LEVEL_LABEL, MODE_LABEL, formatSalary, postedAgo } from "@/lib/jobs/labels";
 import { jobShare } from "@/lib/jobs/share";
 import s from "./jobs.module.css";
+import { AskAiButton } from "./AskAiButton";
 import { Highlight } from "./SearchBox";
 import { ShareButton } from "./ShareButton";
 import { SourceCredit } from "./SourceCredit";
@@ -74,6 +75,7 @@ export const JobRow = memo(function JobRow({ job, saved, onSave, highlight = "" 
           <button type="button" className={s.action} onClick={track} disabled={tracked !== "idle"}>
             {tracked === "done" ? "In your tracker" : tracked === "dup" ? "Already tracked" : "Add to tracker"}
           </button>
+          <AskAiButton job={job} className={s.action} />
           <ShareButton item={jobShare(job)} about={`${job.t} at ${job.c}`} className={s.action} />
         </div>
       </div>

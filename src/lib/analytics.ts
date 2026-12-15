@@ -29,3 +29,9 @@ var s=document.createElement("script");s.async=true;s.src="https://www.googletag
 document.head.appendChild(s);
 }catch(e){}})();`;
 }
+
+/** Counts a click on a feature, never what it was about. Does nothing when analytics is off. */
+export function countClick(event: string, detail: Record<string, string>): void {
+  const w = window as unknown as { gtag?: (...args: unknown[]) => void };
+  w.gtag?.("event", event, detail);
+}

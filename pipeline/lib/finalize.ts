@@ -2,6 +2,7 @@
 import type { CompactJob } from "../../src/lib/jobs/schema";
 import { capRepeats, dedupeKey, preferOver } from "./normalize";
 import { correctIndiana } from "./geo";
+import { companyName, oracleSite } from "./company";
 
 export interface Finalized {
   jobs: CompactJob[];
@@ -35,17 +36,28 @@ export function finalizeJobs(input: Iterable<CompactJob>, feedSources: ReadonlyS
   let seen = 0;
   for (const raw of input) {
     seen++;
-    const j = correctIndiana(raw);
+    const fixed = correctIndiana(raw);
+    const c = companyName(fixed.c, fixed.u);
+    const j = c === fixed.c ? fixed : { ...fixed, c };
     const prev = byId.get(j.i);
     if (!prev || preferOver(j, prev, feedSources)) byId.set(j.i, j);
   }
-  const byKey = new Map<string, CompactJob>();
+  // one Oracle server can list the same job on several career sites ("Cummins", "Cummins Veterans")
+  const byServerId = new Map<string, CompactJob>();
   for (const j of byId.values()) {
+    const o = oracleSite(j.u);
+    const k = o ? `${o.code}|${o.id}` : j.i;
+    const prev = byServerId.get(k);
+    if (!prev || preferOver(j, prev, feedSources)) byServerId.set(k, j);
+  }
+  const byKey = new Map<string, CompactJob>();
+  for (const j of byServerId.values()) {
     const k = dedupeKey(j);
     const prev = byKey.get(k);
     if (!prev || preferOver(j, prev, feedSources)) byKey.set(k, j);
   }
   byId.clear();
+  byServerId.clear();
   const sorted = [...byKey.values()].sort(compareJobs);
   byKey.clear();
   const { jobs, capped } = capRepeats(sorted);

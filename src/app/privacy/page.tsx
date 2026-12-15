@@ -30,6 +30,13 @@ export default function PrivacyPage() {
         When you open a job, you go to the company’s own website, whose privacy policy then applies. Job data comes from
         public job boards that companies publish themselves.
       </p>
+      <h2>Ask AI buttons</h2>
+      <p>
+        “Ask AI” on a job opens ChatGPT or Claude with a question about that job, or copies it for another assistant. The
+        question holds only the posting’s public details: title, company, location, level, skills and link. Nothing you saved or typed
+        here is included. Once you are there, that company’s privacy policy applies, so leave your phone number, email and
+        address out of anything you paste. We count which button is used, not which job.
+      </p>
       <h2>Fonts and hosting</h2>
       <p>Fonts are served with the site, not from a third party. The hosting provider may keep standard server logs, such as IP addresses, for security.</p>
     </TextPage>

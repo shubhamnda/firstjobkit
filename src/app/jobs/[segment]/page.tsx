@@ -14,6 +14,7 @@ import { JsonLd, ORG_ID, WEBSITE_ID, breadcrumbJsonLd } from "@/components/seo/J
 import { SEGMENT_GUIDES } from "@/lib/jobs/segment-guides";
 import { listJoin, segmentInsights } from "@/lib/jobs/segment-insights";
 import { SegmentLinks } from "@/components/jobs/SegmentLinks";
+import { AskAiButton } from "@/components/jobs/AskAiButton";
 import { ShareButton } from "@/components/jobs/ShareButton";
 import { SourceCredit } from "@/components/jobs/SourceCredit";
 import { feedSource } from "@/lib/jobs/sources";
@@ -162,6 +163,7 @@ export default async function SegmentPage({ params }: { params: Promise<{ segmen
                     <a className={`btn btn--secondary btn--sm ${s.apply}`} href={j.u} target="_blank" rel={applyRel(j.s)}>
                       Apply on company site
                     </a>
+                    <AskAiButton job={{ t: j.t, c: j.c, l: j.l, u: j.u, lv: j.lv, w: j.w, k: j.k, y: j.y }} className="btn btn--secondary btn--sm" />
                     <ShareButton item={jobShare(j)} about={`${j.t} at ${j.c}`} className="btn btn--secondary btn--sm" />
                   </div>
                 </li>
