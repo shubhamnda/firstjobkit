@@ -37,6 +37,12 @@ export default function PrivacyPage() {
         here is included. Once you are there, that company’s privacy policy applies, so leave your phone number, email and
         address out of anything you paste. We count which button is used, not which job.
       </p>
+      <h2>Suggestions</h2>
+      <p>
+        When you use “Suggest a feature”, what you write and the page you were on are stored with our host, Cloudflare, so we
+        can read them. Your name, email and IP address are not stored with it. To have a suggestion removed, message us on X
+        with its wording.
+      </p>
       <h2>Fonts and hosting</h2>
       <p>Fonts are served with the site, not from a third party. The hosting provider may keep standard server logs, such as IP addresses, for security.</p>
     </TextPage>

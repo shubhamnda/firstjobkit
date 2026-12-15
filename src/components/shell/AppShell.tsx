@@ -8,19 +8,17 @@ import {
   ChevronDown,
   Clock3,
   Coffee,
-  Heart,
   House,
-  Info,
   LayoutGrid,
   Menu,
   Moon,
   PanelLeft,
   Search,
   Settings,
-  Shield,
   Star,
   Sun,
-  X, BookOpen } from "lucide-react";
+  X,
+} from "lucide-react";
 import { GROUPS, toolBySlug, toolsInGroup } from "@/lib/tools";
 import { SITE } from "@/lib/site";
 import { applyTheme, useTheme } from "@/lib/prefs";
@@ -28,6 +26,8 @@ import { useLocalStorage } from "@/lib/useLocalStorage";
 import { GROUP_COLOUR, GROUP_ICON, IconTile } from "./icons";
 import { CommandPalette } from "./CommandPalette";
 import { Logo } from "./Logo";
+import { MoreMenu } from "./MoreMenu";
+import { SuggestButton } from "@/components/site/SuggestButton";
 
 /** a crawlable link to the most searched tools on every page, since the sidebar only links tool groups */
 const FOOTER_TOOLS: [string, string][] = [
@@ -194,32 +194,7 @@ export function AppShell({ children, jobsTotal }: { children: React.ReactNode; j
           </ul>
         </div>
 
-        <div className="side__foot">
-          <a href={SITE.coffee} className="side__sponsor" title="Buy me a coffee" target="_blank" rel="noopener">
-            <Coffee size={19} aria-hidden="true" />
-            <span className="side__text">Buy me a coffee</span>
-          </a>
-          <Link href="/sponsor/" className="side__link side__link--sm" aria-current={here("/sponsor/") ? "page" : undefined} title="Sponsor FirstJobKit">
-            <Heart size={18} aria-hidden="true" />
-            <span className="side__text">Sponsor FirstJobKit</span>
-          </Link>
-          <Link href="/guides/" className="side__link side__link--sm" aria-current={pathname.startsWith("/guides/") ? "page" : undefined} title="Guides">
-            <BookOpen size={18} aria-hidden="true" />
-            <span className="side__text">Guides</span>
-          </Link>
-          <Link href="/about/" className="side__link side__link--sm" aria-current={here("/about/") ? "page" : undefined} title="How it works">
-            <Info size={18} aria-hidden="true" />
-            <span className="side__text">How it works</span>
-          </Link>
-          <Link href="/privacy/" className="side__link side__link--sm" aria-current={here("/privacy/") ? "page" : undefined} title="Privacy">
-            <Shield size={18} aria-hidden="true" />
-            <span className="side__text">Privacy</span>
-          </Link>
-          <Link href="/settings/" className="side__link side__link--sm" aria-current={here("/settings/") ? "page" : undefined} title="Settings">
-            <Settings size={18} aria-hidden="true" />
-            <span className="side__text">Settings</span>
-          </Link>
-        </div>
+        <MoreMenu pathname={pathname} />
       </aside>
 
       <button type="button" className="scrim" aria-label="Close the menu" tabIndex={drawer ? 0 : -1} onClick={() => setDrawerOn(null)} />
@@ -272,6 +247,7 @@ export function AppShell({ children, jobsTotal }: { children: React.ReactNode; j
               <Link href="/about/">How it works</Link>
               <Link href="/guides/">Guides</Link>
               <Link href="/alerts/">Job alerts</Link>
+              <SuggestButton className="foot__btn">Suggest a feature</SuggestButton>
               <a href={SITE.coffee} target="_blank" rel="noopener">Buy me a coffee</a>
               <Link href="/sponsor/">Sponsor</Link>
               <Link href="/privacy/">Privacy</Link>

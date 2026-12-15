@@ -13,6 +13,7 @@ import { RecentStrip } from "@/components/home/RecentStrip";
 import { SponsorPanel } from "@/components/home/SponsorPanel";
 import { Sticker } from "@/components/home/Sticker";
 import { UniversalDrop } from "@/components/home/UniversalDrop";
+import { SuggestStrip } from "@/components/site/SuggestStrip";
 import s from "@/components/home/home.module.css";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
@@ -182,6 +183,8 @@ export default async function HomePage() {
             ))}
           </div>
         </section>
+
+        <SuggestStrip />
       </div>
     </main>
   );

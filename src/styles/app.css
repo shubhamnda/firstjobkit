@@ -49,6 +49,11 @@ html[data-theme="dark"] {
 }
 .select { background-image: var(--select-chev) !important; background-repeat: no-repeat !important; background-position: right 12px center !important; background-size: 12px !important; }
 .tool-panel { background: var(--card-bg); }
+/* a card that is also a form group: tool styles clear the browser's fieldset look, which took the card's
+   padding with it, and a legend sits on the top edge unless it is floated */
+fieldset.tool-panel { padding: var(--s-5); border: 1px solid var(--line); }
+fieldset.tool-panel--surface { border-color: transparent; }
+fieldset.tool-panel > legend { float: left; width: 100%; font-size: var(--t-card); }
 .input, .select, .textarea { background: var(--card-bg); }
 .tool-panel .input, .tool-panel .select, .tool-panel .textarea { background: var(--bg); }
 .chip { background: var(--card-bg); }
@@ -92,8 +97,8 @@ html[data-sidebar="collapsed"] .shell { grid-template-columns: var(--side-w-c) m
 }
 .side__link:hover { background: color-mix(in oklab, var(--ink) 7%, transparent); }
 .side__link[aria-current="page"] { background: var(--ink); color: var(--bg); }
-.side__link--sm { min-height: 40px; font-size: 14.5px; font-weight: 500; color: var(--muted); }
-.side__link--sm:hover { color: var(--ink); }
+.foot__btn { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.foot__btn:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .side__text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .side__count { font: 500 13px/1 var(--font-text); color: var(--muted); }
 .side__link[aria-current="page"] .side__count { color: inherit; opacity: .7; }
@@ -104,18 +109,51 @@ html[data-sidebar="collapsed"] .shell { grid-template-columns: var(--side-w-c) m
 .side__sublink { display: block; padding: 8px 10px; border-radius: 9px; font-size: 14px; line-height: 1.3; color: var(--muted); }
 .side__sublink:hover { color: var(--ink); background: color-mix(in oklab, var(--ink) 6%, transparent); }
 .side__sublink[aria-current="page"] { color: var(--ink); font-weight: 600; background: color-mix(in oklab, var(--ink) 8%, transparent); }
-.side__foot { flex: none; display: grid; gap: 2px; padding: 12px; border-top: 1px solid var(--line); }
-.side__sponsor {
-  display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; margin-bottom: 8px;
-  border-radius: 999px; background: var(--coral); color: var(--hero-ink); font: 700 15.5px/1 var(--font-text);
-  transition: transform var(--dur) var(--ease), background-color var(--dur) var(--ease);
+
+/* the round button in the sidebar's corner, and the dial that opens around it (MoreMenu.tsx turns it).
+   The button's centre, 38px from both edges, is the dial's centre. */
+.more { position: relative; flex: none; height: 76px; padding: 12px; border-top: 1px solid var(--line); }
+.more__btn {
+  position: relative; display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border: 0; border-radius: 50%;
+  background: var(--ink); color: var(--bg); cursor: pointer; transition: transform var(--dur) var(--ease);
 }
-.side__sponsor:hover { background: color-mix(in oklab, var(--coral) 88%, white); transform: translateY(-1px); }
-.side__sponsor .side__text { flex: none; }
+.more__btn:hover { transform: scale(1.05); }
+.more__btn:active { transform: scale(.96); }
+.more[data-open] .more__btn { background: #f3f2ee; color: #14161a; }
+/* cuts off the part of the wheel below the screen, which would make the page longer; the room on top is for the shadow */
+.more__window { position: absolute; left: 0; bottom: 0; width: 320px; height: 320px; overflow: hidden; overflow: clip; visibility: hidden; pointer-events: none; transition: visibility 0s 220ms; }
+.more__dial {
+  position: absolute; left: -196px; bottom: -196px; width: 468px; height: 468px; border-radius: 50%;
+  background: #14161a; color: #f3f2ee; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .16), 0 14px 44px -8px rgb(0 0 0 / .5);
+  opacity: 0; transform: scale(.35); transition: opacity 160ms var(--ease), transform 260ms var(--ease);
+  cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.more__dial[data-dragging], .more__dial[data-dragging] * { cursor: grabbing; }
+.more[data-open] .more__window { visibility: visible; transition-delay: 0s; }
+.more[data-open] .more__dial { opacity: 1; transform: none; pointer-events: auto; }
+.more__dial svg:not(.lucide) { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: currentColor; pointer-events: none; }
+.more__ring { stroke-opacity: .14; fill: rgb(255 255 255 / .03); }
+.more__ticks { stroke-opacity: .75; }
+.more__mark { stroke: var(--coral); stroke-width: 2.5; stroke-linecap: round; }
+.more__name { position: absolute; left: 234px; bottom: 234px; width: 100px; margin: 0; transform: translate(13px, -46px); font: 700 14px/1.15 var(--font-text); text-align: center; pointer-events: none; }
+.more__name small { display: block; margin-top: 5px; font: 500 11px/1 var(--font-text); color: #b4b8c0; }
+.more__dial ul { position: absolute; left: 50%; top: 50%; width: 0; height: 0; margin: 0; padding: 0; list-style: none; }
+.more__dial li { position: absolute; left: -26px; top: -27px; width: 52px; }
+.more__item {
+  display: grid; justify-items: center; gap: 4px; width: 100%; padding: 0; border: 0; background: none; cursor: inherit;
+  color: #f3f2ee; font: 600 11.5px/1 var(--font-text); text-align: center; white-space: nowrap; -webkit-user-drag: none;
+}
+.more__ico { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #2b2e35; transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease); }
+.more__item:hover .more__ico { background: #444851; }
+.more__item[aria-current="page"] .more__ico { box-shadow: 0 0 0 2px #14161a, 0 0 0 3.5px #f3f2ee; }
+.more__dial li[data-at] .more__ico { background: var(--lime); color: #14161a; }
+.more__dial .more__item--coffee .more__ico { background: var(--coral) !important; color: #14161a; }
+.more__item:focus-visible { outline: none; }
+.more__item:focus-visible .more__ico { outline: 2px solid #f3f2ee; outline-offset: 2px; }
 
 html[data-sidebar="collapsed"] .side :is(.side__text, .side__count, .side__chev, .side__kbd, .side__label, .logo__word) { display: none; }
 html[data-sidebar="collapsed"] .side__head { flex-direction: column; justify-content: center; padding: 8px; height: auto; min-height: var(--top-h); }
-html[data-sidebar="collapsed"] .side :is(.side__link, .side__search, .side__sponsor) { justify-content: center; padding: 0; }
+html[data-sidebar="collapsed"] .side :is(.side__link, .side__search) { justify-content: center; padding: 0; }
 html[data-sidebar="collapsed"] .side__groups { margin-top: 12px; }
 
 .logo { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); }
@@ -133,8 +171,7 @@ html[data-theme="dark"] .ico-tile { background: color-mix(in oklab, var(--g) 24%
 .top {
   position: sticky; top: 0; z-index: 30; height: var(--top-h); flex: none;
   display: flex; align-items: center; gap: 12px; padding: 0 28px;
-  background: color-mix(in oklab, var(--bg) 86%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--line);
+  background: var(--bg); border-bottom: 1px solid var(--line);
 }
 .top__title { flex: 1; min-width: 0; margin: 0; font: 600 13px/1 var(--font-text); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .top__actions { display: flex; gap: 8px; }
@@ -188,7 +225,7 @@ html[data-theme="dark"] .ico-tile { background: color-mix(in oklab, var(--g) 24%
   .top__actions { gap: 6px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .side, .scrim { transition: none; }
+  .side, .scrim, .more *, .more__dial { transition: none !important; }
 }
 
 /* ------------------------------------------------------------ command palette */

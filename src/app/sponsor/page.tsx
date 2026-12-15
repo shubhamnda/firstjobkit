@@ -34,12 +34,6 @@ export default function SponsorPage() {
         Job seekers in every country, from students looking for internships to experienced people changing roles, who
         are writing resumes, practising interviews, comparing offers and searching jobs.
       </p>
-      <h2>The rules</h2>
-      <ul>
-        <li>No tracking scripts, pixels or cookies. A sponsor slot is a plain link.</li>
-        <li>No companies that charge job seekers fees, sell “guaranteed placements” or post fake jobs.</li>
-        <li>Sponsors do not change job results, rankings or tool answers.</li>
-      </ul>
       <h2>Just want to say thanks?</h2>
       <p>
         If a tool helped you land an interview or an offer, you can{" "}

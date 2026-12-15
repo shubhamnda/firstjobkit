@@ -1,3 +1,4 @@
+import { SuggestStrip } from "@/components/site/SuggestStrip";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GROUPS, TOOLS, toolsInGroup } from "@/lib/tools";
@@ -49,6 +50,7 @@ export default function ToolsPage() {
             </div>
           </section>
         ))}
+        <SuggestStrip />
       </div>
     </main>
   );

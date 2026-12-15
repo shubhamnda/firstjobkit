@@ -82,12 +82,14 @@ export function ToolShell({
             <p>{lead ?? tool.summary}</p>
             <p className="tool-privacy">
               <ShieldCheck size={16} aria-hidden="true" />
-              Runs in your browser. Nothing you type is uploaded.
-              {checked && (
-                <>
-                  {" "}Checked <time dateTime={checked}>{new Date(`${checked}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time>.
-                </>
-              )}
+              <span>
+                Runs in your browser. Nothing you type is uploaded.
+                {checked && (
+                  <>
+                    {" "}Checked <time dateTime={checked}>{new Date(`${checked}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time>.
+                  </>
+                )}
+              </span>
             </p>
           </div>
           <FavButton slug={slug} />
