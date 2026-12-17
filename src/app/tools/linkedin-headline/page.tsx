@@ -4,7 +4,7 @@ import { LinkedInHeadline } from "@/components/tools/linkedin-headline/LinkedInH
 import { toolMeta } from "@/lib/seo";
 
 export const metadata: Metadata = toolMeta("linkedin-headline", {
-  description: "Get six LinkedIn headline options within the 220-character limit and a three-paragraph About section draft, plus a profile basics checklist. Free, in your browser.",
+  description: "LinkedIn headline generator: get six options within the 220-character limit, a three-paragraph About section draft and a profile checklist. Free, no sign-up.",
 });
 
 export default function Page() {

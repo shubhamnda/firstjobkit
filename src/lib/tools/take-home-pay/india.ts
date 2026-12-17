@@ -36,7 +36,7 @@ export const INDIA_NEW_REGIME = {
     [2_400_000, 0.25],
     [Infinity, 0.3],
   ] as Bands,
-  /** section 87A: no tax up to this taxable income, with marginal relief just above it */
+  /** rebate, section 156 of the Income-tax Act 2025 (87A of the 1961 Act): no tax up to this taxable income, with marginal relief just above it */
   rebateLimit: 1_200_000,
   /** surcharge bands [taxable income above, rate]; capped at 25% in the new regime */
   surcharge: [
@@ -68,8 +68,8 @@ export const INDIA_OLD_REGIME = {
 export const INDIA_CESS = 0.04;
 /** EPF: 12% of basic pay from the employee and 12% from the employer */
 export const EPF_RATE = 0.12;
-/** many employers contribute on basic pay up to ₹15,000 a month only */
-export const EPF_WAGE_CEILING = 180_000;
+/** some employers contribute on basic pay up to the ceiling only: ₹25,000 a month since 17 September 2026 (₹15,000 before), S.O. 5109(E) */
+export const EPF_WAGE_CEILING = 300_000;
 /** gratuity provision employers often include in CTC: 15/26 days per year ÷ 12 months ≈ 4.81% of basic */
 export const GRATUITY_RATE = 0.0481;
 
@@ -190,10 +190,10 @@ export function calcIndia(input: IndiaInput): Calc & { breakdown: IndiaBreakdown
     { label: "Professional tax", amount: professionalTax, kind: "tax" },
   ];
   if (input.regime === "new" && taxable > 0 && taxable <= INDIA_NEW_REGIME.rebateLimit) {
-    notes.push("No income tax: taxable income up to ₹12 lakh is covered by the section 87A rebate in the new regime.");
+    notes.push("No income tax: taxable income up to ₹12 lakh is covered by the tax rebate (section 156, earlier 87A) in the new regime.");
   }
   if (input.regime === "old" && taxable > 0 && taxable <= INDIA_OLD_REGIME.rebateLimit) {
-    notes.push("No income tax: taxable income up to ₹5 lakh is covered by the section 87A rebate in the old regime.");
+    notes.push("No income tax: taxable income up to ₹5 lakh is covered by the tax rebate (section 156, earlier 87A) in the old regime.");
   }
 
   const net = gross - lines.reduce((s, l) => s + l.amount, 0);

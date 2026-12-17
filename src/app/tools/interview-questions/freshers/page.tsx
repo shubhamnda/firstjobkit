@@ -37,7 +37,7 @@ const COUNT = SECTIONS.reduce((n, s) => n + s.questions.length, 0);
 export const metadata: Metadata = {
   ...pageMeta(PATH, {
     title: `Interview questions for freshers: ${COUNT} questions with what to say`,
-    description: `${COUNT} common interview questions for freshers and first jobs, from "Tell me about yourself" to "Why should we hire you?", each with what the interviewer is checking, what to cover and the mistake to avoid.`,
+    description: `${COUNT} interview questions for freshers, including "Tell me about yourself", with what the interviewer is checking, what to cover and the mistake to avoid. Free.`,
     image: "interview-questions",
   }),
   keywords: ["interview questions for freshers", "hr interview questions", "fresher interview", "tell me about yourself", "first job interview"],

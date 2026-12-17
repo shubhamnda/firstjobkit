@@ -5,7 +5,7 @@ import { toolMeta } from "@/lib/seo";
 
 export const metadata: Metadata = toolMeta("github-readme", {
   description:
-    "Fill in a short form and get a clean, professional GitHub profile README in Markdown: intro, skills, featured projects and contact links, with a live preview. Free, in your browser.",
+    "GitHub profile README generator: fill in your intro, skills, projects and contact links, see a live preview, then copy or download the Markdown. Free.",
 });
 
 export default function Page() {

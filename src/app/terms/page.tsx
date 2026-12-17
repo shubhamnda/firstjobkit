@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { TextPage } from "@/components/site/TextPage";
 import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = pageMeta("/terms/", { title: "Terms", description: "Terms of use for FirstJobKit." });
+export const metadata: Metadata = pageMeta("/terms/", { title: "Terms", description: "Terms of use for FirstJobKit: how job listings are collected, what the tool estimates are for, and who owns what you create. Free to use, as it is." });
 
 export default function TermsPage() {
   return (

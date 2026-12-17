@@ -47,7 +47,7 @@ export function PfCalculator() {
           value={s.capped}
           options={[
             { value: "full", label: "Full basic pay" },
-            { value: "capped", label: "₹15,000 only" },
+            { value: "capped", label: "₹25,000 only" },
           ]}
           onChange={(capped) => set({ capped })}
         />
@@ -55,7 +55,7 @@ export function PfCalculator() {
           label="I am in the pension scheme (EPS)"
           checked={s.eps}
           onChange={(eps) => set({ eps })}
-          hint="If you first joined PF after 1 September 2014 with basic pay above ₹15,000, you are not, and all of your employer's 12% goes to your PF."
+          hint="Most people with basic pay of ₹25,000 or less are; your passbook shows it. If you joined PF on higher pay, you may not be, and all of your employer's 12% then goes to your PF."
         />
         <div className={st.pair}>
           <NumberField label="Your age" value={s.age} onChange={(age) => set({ age: Math.floor(age) })} max={75} />
@@ -67,7 +67,7 @@ export function PfCalculator() {
         </div>
         <NumberField label="PF balance now" value={s.balance} onChange={(balance) => set({ balance })} prefix="₹" placeholder="0" />
         <div className="btn-row">
-          <button type="button" className="btn btn--secondary" onClick={() => set({ ...DEFAULTS, basic: 20_000, eps: false })}>
+          <button type="button" className="btn btn--secondary" onClick={() => set({ ...DEFAULTS, basic: 20_000, eps: true })}>
             Try an example
           </button>
         </div>

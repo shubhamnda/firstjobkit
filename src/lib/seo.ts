@@ -13,21 +13,33 @@ export function ogImage(key: string) {
   return { url: absUrl(`/og/${key}.png`), width: 1200, height: 630, alt: SITE.name };
 }
 
+/** Longest document title we use: search results cut longer ones off. */
+const TITLE_MAX = 70;
+const BRAND_SUFFIX = ` · ${SITE.name}`;
+
+/** The first wording that fits a document title without the site name, else the last (shortest) one. */
+export function fitTitle(...wordings: [string, ...string[]]): string {
+  return wordings.find((w) => w.length <= TITLE_MAX) ?? wordings[wordings.length - 1];
+}
+
 /**
  * Metadata for one page: title, description, canonical URL and the share card for X, LinkedIn and
- * WhatsApp. `path` is the page's own path, with a trailing slash.
+ * WhatsApp. `path` is the page's own path, with a trailing slash. The layout adds " · FirstJobKit" to
+ * the title; when that would make it too long, the title is used alone, here and on the share card
+ * (which names the site in og:site_name).
  */
 export function pageMeta(
   path: string,
-  { title, description, image = "home", absoluteTitle = false }: { title: string; description: string; image?: string; absoluteTitle?: boolean },
+  { title, description, image = "home", type = "website", absoluteTitle = false }: { title: string; description: string; image?: string; type?: "website" | "article"; absoluteTitle?: boolean },
 ): Metadata {
-  const shareTitle = absoluteTitle ? title : `${title} · ${SITE.name}`;
+  const alone = absoluteTitle || (title + BRAND_SUFFIX).length > TITLE_MAX;
+  const shareTitle = alone ? title : title + BRAND_SUFFIX;
   return {
-    title: absoluteTitle ? { absolute: title } : title,
+    title: alone ? { absolute: title } : title,
     description,
     alternates: { canonical: absUrl(path) },
     openGraph: {
-      type: "website",
+      type,
       siteName: SITE.name,
       url: absUrl(path),
       title: shareTitle,
@@ -68,7 +80,7 @@ export const TOOL_SEO_TITLE: Record<string, string> = {
   "questions-to-ask": "Questions to ask at the end of an interview",
   "take-home-pay": "Take-home salary calculator: pay after tax in 8 countries",
   "offer-compare": "Job offer comparison calculator: CTC, bonus and benefits",
-  "salary-converter": "Salary converter: hourly to yearly, LPA to monthly",
+  "salary-converter": "Salary converter: LPA to monthly, hourly to yearly",
   "salary-hike-calculator": "Salary hike calculator: new CTC, hike % and in-hand pay",
   "gratuity-calculator": "Gratuity calculator India: formula, eligibility and tax-free limit",
   "pf-calculator": "PF calculator: monthly EPF and balance at retirement (8.25%)",
@@ -80,7 +92,7 @@ export const TOOL_SEO_TITLE: Record<string, string> = {
   "company-hiring": "Is this company hiring? Open roles by level, location and date",
   "email-pattern": "Work email format finder: likely recruiter email addresses",
   "github-readme": "GitHub profile README generator: clean and professional",
-  "tell-me-about-yourself": "Self introduction for interview: sample answers for freshers and a builder",
+  "tell-me-about-yourself": "Self introduction for interview: samples for freshers and a builder",
   "aptitude-practice": "Free aptitude test practice: quant, reasoning and verbal with answers",
   "offer-reply": "Job offer acceptance, decline and extension email templates",
   "resignation-letter": "Resignation letter format: 3 samples and a notice period calculator",

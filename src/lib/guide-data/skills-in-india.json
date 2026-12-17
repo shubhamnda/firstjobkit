@@ -1,0 +1,1033 @@
+{
+ "read": "2026-12-17",
+ "crawl": "2026-12-15",
+ "posts": 5148,
+ "employers": 748,
+ "top": [
+  {
+   "name": "python",
+   "jobs": 1491,
+   "pct": 28.962703962703962,
+   "employers": 438,
+   "biggest": 45,
+   "outsidePct": 17.752918287937742
+  },
+  {
+   "name": "aws",
+   "jobs": 1170,
+   "pct": 22.727272727272727,
+   "employers": 375,
+   "biggest": 45,
+   "outsidePct": 11.679636835278858
+  },
+  {
+   "name": "sql",
+   "jobs": 1020,
+   "pct": 19.813519813519815,
+   "employers": 363,
+   "biggest": 30,
+   "outsidePct": 11.556420233463035
+  },
+  {
+   "name": "ci/cd",
+   "jobs": 988,
+   "pct": 19.19191919191919,
+   "employers": 337,
+   "biggest": 45,
+   "outsidePct": 7.457846952010376
+  },
+  {
+   "name": "llm",
+   "jobs": 938,
+   "pct": 18.22066822066822,
+   "employers": 314,
+   "biggest": 40,
+   "outsidePct": 13.180933852140079
+  },
+  {
+   "name": "azure",
+   "jobs": 794,
+   "pct": 15.423465423465425,
+   "employers": 272,
+   "biggest": 30,
+   "outsidePct": 7.1595330739299605
+  },
+  {
+   "name": "agile",
+   "jobs": 729,
+   "pct": 14.160839160839162,
+   "employers": 233,
+   "biggest": 71,
+   "outsidePct": 6.420233463035019
+  },
+  {
+   "name": "kubernetes",
+   "jobs": 719,
+   "pct": 13.966588966588967,
+   "employers": 277,
+   "biggest": 45,
+   "outsidePct": 7.318417639429313
+  },
+  {
+   "name": "git",
+   "jobs": 667,
+   "pct": 12.956487956487955,
+   "employers": 284,
+   "biggest": 45,
+   "outsidePct": 6.1802853437094685
+  },
+  {
+   "name": "gcp",
+   "jobs": 661,
+   "pct": 12.83993783993784,
+   "employers": 245,
+   "biggest": 24,
+   "outsidePct": 7.503242542153048
+  },
+  {
+   "name": "java",
+   "jobs": 622,
+   "pct": 12.082362082362081,
+   "employers": 241,
+   "biggest": 27,
+   "outsidePct": 5.51556420233463
+  },
+  {
+   "name": "excel",
+   "jobs": 568,
+   "pct": 11.033411033411033,
+   "employers": 231,
+   "biggest": 30,
+   "outsidePct": 7.5713359273670555
+  },
+  {
+   "name": "salesforce",
+   "jobs": 501,
+   "pct": 9.73193473193473,
+   "employers": 206,
+   "biggest": 44,
+   "outsidePct": 10.606355382619974
+  },
+  {
+   "name": "machine learning",
+   "jobs": 465,
+   "pct": 9.032634032634032,
+   "employers": 143,
+   "biggest": 83,
+   "outsidePct": 6.721789883268483
+  },
+  {
+   "name": "cybersecurity",
+   "jobs": 461,
+   "pct": 8.954933954933955,
+   "employers": 177,
+   "biggest": 32,
+   "outsidePct": 6.828793774319066
+  },
+  {
+   "name": "docker",
+   "jobs": 450,
+   "pct": 8.741258741258742,
+   "employers": 224,
+   "biggest": 12,
+   "outsidePct": 3.2133592736705574
+  },
+  {
+   "name": "crm",
+   "jobs": 433,
+   "pct": 8.411033411033412,
+   "employers": 193,
+   "biggest": 44,
+   "outsidePct": 9.9189364461738
+  },
+  {
+   "name": "linux",
+   "jobs": 425,
+   "pct": 8.255633255633256,
+   "employers": 183,
+   "biggest": 22,
+   "outsidePct": 5.0810635538261995
+  },
+  {
+   "name": "rest api",
+   "jobs": 416,
+   "pct": 8.080808080808081,
+   "employers": 212,
+   "biggest": 14,
+   "outsidePct": 2.6686121919584953
+  },
+  {
+   "name": "javascript",
+   "jobs": 397,
+   "pct": 7.711732711732712,
+   "employers": 199,
+   "biggest": 18,
+   "outsidePct": 3.485732814526589
+  },
+  {
+   "name": "project management",
+   "jobs": 377,
+   "pct": 7.3232323232323235,
+   "employers": 187,
+   "biggest": 10,
+   "outsidePct": 8.138780804150453
+  },
+  {
+   "name": "terraform",
+   "jobs": 376,
+   "pct": 7.303807303807304,
+   "employers": 203,
+   "biggest": 18,
+   "outsidePct": 3.482490272373541
+  },
+  {
+   "name": "go",
+   "jobs": 367,
+   "pct": 7.12898212898213,
+   "employers": 155,
+   "biggest": 45,
+   "outsidePct": 4.049935149156939
+  },
+  {
+   "name": "accounting",
+   "jobs": 358,
+   "pct": 6.954156954156954,
+   "employers": 168,
+   "biggest": 21,
+   "outsidePct": 4.850843060959793
+  },
+  {
+   "name": "microservices",
+   "jobs": 356,
+   "pct": 6.915306915306915,
+   "employers": 166,
+   "biggest": 21,
+   "outsidePct": 2.169260700389105
+  }
+ ],
+ "noSkill": 687,
+ "listed": 5627,
+ "outside": {
+  "posts": 30840
+ },
+ "tech": {
+  "posts": 2491,
+  "employers": 539,
+  "top": [
+   {
+    "name": "python",
+    "jobs": 1241,
+    "pct": 49.81934965877158,
+    "employers": 391,
+    "biggest": 45
+   },
+   {
+    "name": "aws",
+    "jobs": 989,
+    "pct": 39.702930549979925,
+    "employers": 339,
+    "biggest": 45
+   },
+   {
+    "name": "ci/cd",
+    "jobs": 882,
+    "pct": 35.40746688077078,
+    "employers": 313,
+    "biggest": 45
+   },
+   {
+    "name": "sql",
+    "jobs": 716,
+    "pct": 28.74347651545564,
+    "employers": 291,
+    "biggest": 25
+   },
+   {
+    "name": "llm",
+    "jobs": 686,
+    "pct": 27.53914090726616,
+    "employers": 268,
+    "biggest": 40
+   },
+   {
+    "name": "kubernetes",
+    "jobs": 650,
+    "pct": 26.09393817743878,
+    "employers": 259,
+    "biggest": 45
+   },
+   {
+    "name": "azure",
+    "jobs": 647,
+    "pct": 25.97350461661983,
+    "employers": 238,
+    "biggest": 25
+   },
+   {
+    "name": "git",
+    "jobs": 563,
+    "pct": 22.60136491368928,
+    "employers": 248,
+    "biggest": 45
+   },
+   {
+    "name": "java",
+    "jobs": 541,
+    "pct": 21.71818546768366,
+    "employers": 215,
+    "biggest": 25
+   },
+   {
+    "name": "gcp",
+    "jobs": 540,
+    "pct": 21.67804094741068,
+    "employers": 213,
+    "biggest": 19
+   },
+   {
+    "name": "agile",
+    "jobs": 486,
+    "pct": 19.51023685266961,
+    "employers": 181,
+    "biggest": 47
+   },
+   {
+    "name": "docker",
+    "jobs": 419,
+    "pct": 16.820553994379768,
+    "employers": 213,
+    "biggest": 12
+   }
+  ]
+ },
+ "nonTech": {
+  "posts": 2657,
+  "employers": 591,
+  "top": [
+   {
+    "name": "excel",
+    "jobs": 484,
+    "pct": 18.216033120060217,
+    "employers": 211,
+    "biggest": 28
+   },
+   {
+    "name": "salesforce",
+    "jobs": 356,
+    "pct": 13.398569815581482,
+    "employers": 172,
+    "biggest": 18
+   },
+   {
+    "name": "sql",
+    "jobs": 304,
+    "pct": 11.441475348136997,
+    "employers": 172,
+    "biggest": 10
+   },
+   {
+    "name": "crm",
+    "jobs": 302,
+    "pct": 11.366202484004516,
+    "employers": 157,
+    "biggest": 18
+   },
+   {
+    "name": "accounting",
+    "jobs": 291,
+    "pct": 10.952201731275874,
+    "employers": 151,
+    "biggest": 17
+   },
+   {
+    "name": "project management",
+    "jobs": 266,
+    "pct": 10.011290929619872,
+    "employers": 149,
+    "biggest": 7
+   },
+   {
+    "name": "llm",
+    "jobs": 252,
+    "pct": 9.484380880692509,
+    "employers": 129,
+    "biggest": 21
+   },
+   {
+    "name": "python",
+    "jobs": 250,
+    "pct": 9.40910801656003,
+    "employers": 149,
+    "biggest": 9
+   },
+   {
+    "name": "agile",
+    "jobs": 243,
+    "pct": 9.14565299209635,
+    "employers": 107,
+    "biggest": 25
+   },
+   {
+    "name": "aws",
+    "jobs": 181,
+    "pct": 6.812194203989462,
+    "employers": 94,
+    "biggest": 18
+   },
+   {
+    "name": "data analysis",
+    "jobs": 165,
+    "pct": 6.21001129092962,
+    "employers": 107,
+    "biggest": 8
+   },
+   {
+    "name": "jira",
+    "jobs": 165,
+    "pct": 6.21001129092962,
+    "employers": 109,
+    "biggest": 11
+   }
+  ]
+ },
+ "early": {
+  "posts": 163,
+  "employers": 111,
+  "top": [
+   {
+    "name": "excel",
+    "jobs": 36,
+    "pct": 22.085889570552148,
+    "employers": 28,
+    "biggest": 4
+   },
+   {
+    "name": "sql",
+    "jobs": 35,
+    "pct": 21.472392638036812,
+    "employers": 27,
+    "biggest": 2
+   },
+   {
+    "name": "python",
+    "jobs": 31,
+    "pct": 19.018404907975462,
+    "employers": 25,
+    "biggest": 2
+   },
+   {
+    "name": "llm",
+    "jobs": 19,
+    "pct": 11.65644171779141,
+    "employers": 17,
+    "biggest": 2
+   },
+   {
+    "name": "aws",
+    "jobs": 15,
+    "pct": 9.202453987730062,
+    "employers": 15,
+    "biggest": 1
+   },
+   {
+    "name": "data analysis",
+    "jobs": 15,
+    "pct": 9.202453987730062,
+    "employers": 12,
+    "biggest": 2
+   },
+   {
+    "name": "java",
+    "jobs": 14,
+    "pct": 8.588957055214724,
+    "employers": 13,
+    "biggest": 2
+   },
+   {
+    "name": "jira",
+    "jobs": 14,
+    "pct": 8.588957055214724,
+    "employers": 11,
+    "biggest": 2
+   }
+  ]
+ },
+ "fields": {
+  "software": {
+   "posts": 1746,
+   "employers": 445,
+   "top": [
+    {
+     "name": "python",
+     "jobs": 814,
+     "pct": 46.620847651775485,
+     "employers": 296,
+     "biggest": 45
+    },
+    {
+     "name": "aws",
+     "jobs": 758,
+     "pct": 43.4135166093929,
+     "employers": 292,
+     "biggest": 45
+    },
+    {
+     "name": "ci/cd",
+     "jobs": 699,
+     "pct": 40.034364261168385,
+     "employers": 267,
+     "biggest": 45
+    },
+    {
+     "name": "kubernetes",
+     "jobs": 545,
+     "pct": 31.214203894616265,
+     "employers": 228,
+     "biggest": 45
+    },
+    {
+     "name": "azure",
+     "jobs": 467,
+     "pct": 26.746849942726232,
+     "employers": 199,
+     "biggest": 15
+    },
+    {
+     "name": "git",
+     "jobs": 459,
+     "pct": 26.288659793814436,
+     "employers": 214,
+     "biggest": 45
+    }
+   ]
+  },
+  "data": {
+   "posts": 368,
+   "employers": 182,
+   "top": [
+    {
+     "name": "sql",
+     "jobs": 236,
+     "pct": 64.13043478260869,
+     "employers": 139,
+     "biggest": 12
+    },
+    {
+     "name": "python",
+     "jobs": 223,
+     "pct": 60.597826086956516,
+     "employers": 129,
+     "biggest": 12
+    },
+    {
+     "name": "aws",
+     "jobs": 115,
+     "pct": 31.25,
+     "employers": 71,
+     "biggest": 8
+    },
+    {
+     "name": "spark",
+     "jobs": 101,
+     "pct": 27.445652173913043,
+     "employers": 68,
+     "biggest": 7
+    },
+    {
+     "name": "statistics",
+     "jobs": 98,
+     "pct": 26.6304347826087,
+     "employers": 53,
+     "biggest": 11
+    },
+    {
+     "name": "azure",
+     "jobs": 85,
+     "pct": 23.097826086956523,
+     "employers": 50,
+     "biggest": 9
+    }
+   ]
+  },
+  "ai_ml": {
+   "posts": 377,
+   "employers": 175,
+   "top": [
+    {
+     "name": "llm",
+     "jobs": 225,
+     "pct": 59.6816976127321,
+     "employers": 131,
+     "biggest": 7
+    },
+    {
+     "name": "python",
+     "jobs": 204,
+     "pct": 54.11140583554377,
+     "employers": 125,
+     "biggest": 6
+    },
+    {
+     "name": "aws",
+     "jobs": 116,
+     "pct": 30.76923076923077,
+     "employers": 74,
+     "biggest": 7
+    },
+    {
+     "name": "ci/cd",
+     "jobs": 105,
+     "pct": 27.851458885941643,
+     "employers": 69,
+     "biggest": 6
+    },
+    {
+     "name": "machine learning",
+     "jobs": 96,
+     "pct": 25.46419098143236,
+     "employers": 60,
+     "biggest": 7
+    },
+    {
+     "name": "azure",
+     "jobs": 95,
+     "pct": 25.198938992042443,
+     "employers": 58,
+     "biggest": 7
+    }
+   ]
+  },
+  "finance": {
+   "posts": 272,
+   "employers": 138,
+   "top": [
+    {
+     "name": "accounting",
+     "jobs": 162,
+     "pct": 59.55882352941176,
+     "employers": 104,
+     "biggest": 12
+    },
+    {
+     "name": "excel",
+     "jobs": 123,
+     "pct": 45.220588235294116,
+     "employers": 82,
+     "biggest": 10
+    },
+    {
+     "name": "sql",
+     "jobs": 39,
+     "pct": 14.338235294117647,
+     "employers": 32,
+     "biggest": 3
+    },
+    {
+     "name": "financial modeling",
+     "jobs": 38,
+     "pct": 13.970588235294118,
+     "employers": 34,
+     "biggest": 3
+    },
+    {
+     "name": "power bi",
+     "jobs": 32,
+     "pct": 11.76470588235294,
+     "employers": 27,
+     "biggest": 3
+    },
+    {
+     "name": "agile",
+     "jobs": 28,
+     "pct": 10.294117647058822,
+     "employers": 13,
+     "biggest": 10
+    }
+   ]
+  },
+  "marketing": {
+   "posts": 249,
+   "employers": 123,
+   "top": [
+    {
+     "name": "social media",
+     "jobs": 45,
+     "pct": 18.072289156626507,
+     "employers": 24,
+     "biggest": 11
+    },
+    {
+     "name": "crm",
+     "jobs": 41,
+     "pct": 16.46586345381526,
+     "employers": 33,
+     "biggest": 3
+    },
+    {
+     "name": "llm",
+     "jobs": 41,
+     "pct": 16.46586345381526,
+     "employers": 23,
+     "biggest": 11
+    },
+    {
+     "name": "project management",
+     "jobs": 37,
+     "pct": 14.859437751004014,
+     "employers": 28,
+     "biggest": 3
+    },
+    {
+     "name": "salesforce",
+     "jobs": 34,
+     "pct": 13.654618473895583,
+     "employers": 30,
+     "biggest": 3
+    },
+    {
+     "name": "excel",
+     "jobs": 33,
+     "pct": 13.253012048192772,
+     "employers": 22,
+     "biggest": 5
+    }
+   ]
+  },
+  "sales": {
+   "posts": 514,
+   "employers": 194,
+   "top": [
+    {
+     "name": "salesforce",
+     "jobs": 151,
+     "pct": 29.377431906614788,
+     "employers": 95,
+     "biggest": 11
+    },
+    {
+     "name": "crm",
+     "jobs": 127,
+     "pct": 24.708171206225682,
+     "employers": 81,
+     "biggest": 6
+    },
+    {
+     "name": "excel",
+     "jobs": 65,
+     "pct": 12.645914396887159,
+     "employers": 34,
+     "biggest": 19
+    },
+    {
+     "name": "ci/cd",
+     "jobs": 41,
+     "pct": 7.976653696498054,
+     "employers": 25,
+     "biggest": 5
+    },
+    {
+     "name": "llm",
+     "jobs": 41,
+     "pct": 7.976653696498054,
+     "employers": 23,
+     "biggest": 8
+    },
+    {
+     "name": "aws",
+     "jobs": 40,
+     "pct": 7.782101167315175,
+     "employers": 26,
+     "biggest": 6
+    }
+   ]
+  },
+  "operations": {
+   "posts": 427,
+   "employers": 196,
+   "top": [
+    {
+     "name": "excel",
+     "jobs": 104,
+     "pct": 24.355971896955502,
+     "employers": 76,
+     "biggest": 4
+    },
+    {
+     "name": "project management",
+     "jobs": 92,
+     "pct": 21.54566744730679,
+     "employers": 66,
+     "biggest": 6
+    },
+    {
+     "name": "agile",
+     "jobs": 73,
+     "pct": 17.096018735362996,
+     "employers": 44,
+     "biggest": 11
+    },
+    {
+     "name": "sql",
+     "jobs": 70,
+     "pct": 16.39344262295082,
+     "employers": 48,
+     "biggest": 4
+    },
+    {
+     "name": "salesforce",
+     "jobs": 48,
+     "pct": 11.241217798594848,
+     "employers": 34,
+     "biggest": 5
+    },
+    {
+     "name": "jira",
+     "jobs": 47,
+     "pct": 11.00702576112412,
+     "employers": 36,
+     "biggest": 6
+    }
+   ]
+  },
+  "people": {
+   "posts": 182,
+   "employers": 104,
+   "top": [
+    {
+     "name": "excel",
+     "jobs": 50,
+     "pct": 27.472527472527474,
+     "employers": 35,
+     "biggest": 5
+    },
+    {
+     "name": "accounting",
+     "jobs": 22,
+     "pct": 12.087912087912088,
+     "employers": 17,
+     "biggest": 3
+    },
+    {
+     "name": "customer service",
+     "jobs": 13,
+     "pct": 7.142857142857142,
+     "employers": 10,
+     "biggest": 4
+    },
+    {
+     "name": "social media",
+     "jobs": 13,
+     "pct": 7.142857142857142,
+     "employers": 9,
+     "biggest": 4
+    },
+    {
+     "name": "jira",
+     "jobs": 12,
+     "pct": 6.593406593406594,
+     "employers": 7,
+     "biggest": 5
+    },
+    {
+     "name": "data analysis",
+     "jobs": 11,
+     "pct": 6.043956043956044,
+     "employers": 9,
+     "biggest": 2
+    }
+   ]
+  },
+  "product": {
+   "posts": 186,
+   "employers": 117,
+   "top": [
+    {
+     "name": "sql",
+     "jobs": 40,
+     "pct": 21.50537634408602,
+     "employers": 35,
+     "biggest": 3
+    },
+    {
+     "name": "llm",
+     "jobs": 39,
+     "pct": 20.967741935483872,
+     "employers": 31,
+     "biggest": 6
+    },
+    {
+     "name": "agile",
+     "jobs": 33,
+     "pct": 17.741935483870968,
+     "employers": 27,
+     "biggest": 3
+    },
+    {
+     "name": "a/b testing",
+     "jobs": 31,
+     "pct": 16.666666666666664,
+     "employers": 22,
+     "biggest": 4
+    },
+    {
+     "name": "machine learning",
+     "jobs": 23,
+     "pct": 12.365591397849462,
+     "employers": 11,
+     "biggest": 6
+    },
+    {
+     "name": "crm",
+     "jobs": 21,
+     "pct": 11.29032258064516,
+     "employers": 13,
+     "biggest": 7
+    }
+   ]
+  },
+  "design": {
+   "posts": 139,
+   "employers": 91,
+   "top": [
+    {
+     "name": "figma",
+     "jobs": 56,
+     "pct": 40.28776978417266,
+     "employers": 41,
+     "biggest": 5
+    },
+    {
+     "name": "adobe creative suite",
+     "jobs": 50,
+     "pct": 35.97122302158273,
+     "employers": 31,
+     "biggest": 12
+    },
+    {
+     "name": "photoshop",
+     "jobs": 32,
+     "pct": 23.021582733812952,
+     "employers": 21,
+     "biggest": 10
+    },
+    {
+     "name": "illustrator",
+     "jobs": 30,
+     "pct": 21.58273381294964,
+     "employers": 20,
+     "biggest": 10
+    },
+    {
+     "name": "html",
+     "jobs": 24,
+     "pct": 17.26618705035971,
+     "employers": 21,
+     "biggest": 3
+    },
+    {
+     "name": "css",
+     "jobs": 22,
+     "pct": 15.827338129496402,
+     "employers": 19,
+     "biggest": 3
+    }
+   ]
+  },
+  "support": {
+   "posts": 205,
+   "employers": 132,
+   "top": [
+    {
+     "name": "python",
+     "jobs": 44,
+     "pct": 21.463414634146343,
+     "employers": 36,
+     "biggest": 3
+    },
+    {
+     "name": "customer service",
+     "jobs": 42,
+     "pct": 20.48780487804878,
+     "employers": 35,
+     "biggest": 4
+    },
+    {
+     "name": "salesforce",
+     "jobs": 42,
+     "pct": 20.48780487804878,
+     "employers": 33,
+     "biggest": 4
+    },
+    {
+     "name": "sql",
+     "jobs": 42,
+     "pct": 20.48780487804878,
+     "employers": 36,
+     "biggest": 3
+    },
+    {
+     "name": "linux",
+     "jobs": 41,
+     "pct": 20,
+     "employers": 33,
+     "biggest": 3
+    },
+    {
+     "name": "aws",
+     "jobs": 38,
+     "pct": 18.536585365853657,
+     "employers": 32,
+     "biggest": 3
+    }
+   ]
+  },
+  "hardware": {
+   "posts": 73,
+   "employers": 36,
+   "top": [
+    {
+     "name": "python",
+     "jobs": 23,
+     "pct": 31.506849315068493,
+     "employers": 13,
+     "biggest": 6
+    },
+    {
+     "name": "excel",
+     "jobs": 11,
+     "pct": 15.068493150684931,
+     "employers": 4,
+     "biggest": 7
+    },
+    {
+     "name": "c++",
+     "jobs": 10,
+     "pct": 13.698630136986301,
+     "employers": 8,
+     "biggest": 2
+    },
+    {
+     "name": "verilog",
+     "jobs": 10,
+     "pct": 13.698630136986301,
+     "employers": 3,
+     "biggest": 5
+    },
+    {
+     "name": "sql",
+     "jobs": 9,
+     "pct": 12.32876712328767,
+     "employers": 4,
+     "biggest": 5
+    },
+    {
+     "name": "c",
+     "jobs": 7,
+     "pct": 9.58904109589041,
+     "employers": 5,
+     "biggest": 2
+    }
+   ]
+  }
+ }
+}

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SettingsView } from "@/components/you/SettingsView";
 import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = { ...pageMeta("/settings/", { title: "Settings", description: "Theme, and a backup of everything FirstJobKit saved in your browser." }), robots: { index: false, follow: true } };
+export const metadata: Metadata = { ...pageMeta("/settings/", { title: "Settings", description: "Pick a theme, download or restore a backup of everything FirstJobKit saved in your browser, or clear it." }), robots: { index: false, follow: true } };
 
 export default function SettingsPage() {
   return (

@@ -8,7 +8,7 @@ import { SITE } from "@/lib/site";
 export const metadata: Metadata = pageMeta("/about/", {
   title: "About FirstJobKit: who builds it and how it works",
   absoluteTitle: true,
-  description: "Who builds FirstJobKit, where its jobs come from (Greenhouse, Lever, Ashby and other career boards), how they are sorted and why every tool runs in your browser.",
+  description: "Who builds FirstJobKit, where its jobs come from (Greenhouse, Lever, Ashby and other job boards), how they are sorted and why tools run in your browser.",
 });
 
 export default function AboutPage() {

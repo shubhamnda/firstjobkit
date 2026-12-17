@@ -5,7 +5,7 @@ import { toolMeta } from "@/lib/seo";
 
 export const metadata: Metadata = toolMeta("offer-reply", {
   description:
-    "Short, polite emails to accept a job offer, decline it, ask for more time, ask for the offer in writing or accept after negotiating. Warm or formal. Free, in your browser.",
+    "Job offer email templates to accept, decline, ask for more time, get the offer in writing or accept after negotiating. Warm or formal tone. Free, no sign-up.",
 });
 
 export default function Page() {

@@ -5,7 +5,7 @@ import { toolMeta } from "@/lib/seo";
 
 export const metadata: Metadata = toolMeta("joining-documents", {
   description:
-    "A checklist of the documents new employers ask for at joining and background verification, for India, the US, UK, Canada, Australia, Germany, Singapore and Ireland, by situation. Tick, add your own, print or download. Free, in your browser.",
+    "Joining documents checklist for a new job in India, the US, UK, Canada and four more countries. Pick your situation, tick items off, print or download. Free.",
 });
 
 export default function Page() {

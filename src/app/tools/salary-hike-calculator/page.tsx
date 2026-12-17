@@ -75,7 +75,7 @@ export default function Page() {
           <p>
             Put both jobs side by side in the <Link href="/tools/offer-compare/">offer comparison calculator</Link>, use the{" "}
             <Link href="/tools/negotiation-script/">negotiation script</Link> to ask for more, and see the full tax
-            breakdown in the <Link href="/tools/in-hand-salary-calculator/">in-hand salary calculator</Link>.
+            breakdown in the <Link href="/tools/in-hand-salary-calculator/">in-hand salary calculator</Link>, or read <Link href="/guides/12-lpa-in-hand-salary/">12 LPA in hand, worked through</Link>.
           </p>
         </>
       }

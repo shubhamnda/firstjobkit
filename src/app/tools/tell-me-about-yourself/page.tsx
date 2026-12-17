@@ -7,7 +7,7 @@ import { toolMeta } from "@/lib/seo";
 export const metadata: Metadata = {
   ...toolMeta("tell-me-about-yourself", {
     description:
-      "How to give a self introduction in an interview: the structure, three sample answers for freshers, and a builder that times your own answer. Free, in your browser.",
+      "Self introduction for an interview: the structure to follow, three sample answers for freshers and a builder that times your own answer. Free, no sign-up.",
   }),
   keywords: ["self introduction for interview", "tell me about yourself", "self introduction for freshers", "introduce yourself in interview", "tell me about yourself for freshers"],
 };

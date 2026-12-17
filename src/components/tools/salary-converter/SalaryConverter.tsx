@@ -296,8 +296,8 @@ export function SalaryConverter() {
             </p>
           )}
           <p>
-            <Link className="link" href="/tools/take-home-pay/">
-              Estimate pay after tax
+            <Link className="link" href={s.mode === "lpa" ? "/tools/in-hand-salary-calculator/" : "/tools/take-home-pay/"}>
+              {s.mode === "lpa" ? "See your monthly in-hand pay" : "Estimate pay after tax"}
             </Link>
           </p>
         </div>

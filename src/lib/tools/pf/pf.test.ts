@@ -6,15 +6,15 @@ import { monthlySplit, projectPf } from "./pf.ts";
 test("split on full basic, with pension", () => {
   const s = monthlySplit(40_000);
   assert.equal(s.employee, 4_800);
-  assert.equal(s.eps, 1_250);
-  assert.equal(s.employerPf, 3_550);
-  assert.equal(s.toAccount, 8_350);
+  assert.equal(s.eps, 2_083);
+  assert.equal(s.employerPf, 2_717);
+  assert.equal(s.toAccount, 7_517);
 });
 
-test("split capped at 15,000 and without pension", () => {
+test("split capped at 25,000 and without pension", () => {
   const c = monthlySplit(40_000, { capped: true });
-  assert.equal(c.employee, 1_800);
-  assert.equal(c.employerPf, 550);
+  assert.equal(c.employee, 3_000);
+  assert.equal(c.employerPf, 917);
   const n = monthlySplit(20_000, { eps: false });
   assert.equal(n.employerPf, 2_400);
   assert.equal(n.toAccount, 4_800);
@@ -22,6 +22,7 @@ test("split capped at 15,000 and without pension", () => {
 
 test("small basic: pension is 8.33%", () => {
   assert.equal(monthlySplit(10_000).eps, 833);
+  assert.equal(monthlySplit(20_000).eps, 1_666);
 });
 
 test("projection: one year, no interest, no raise", () => {

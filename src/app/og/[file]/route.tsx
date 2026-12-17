@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { GUIDES, guideBySlug } from "@/lib/guides";
 import { SEGMENTS, segmentBySlug } from "@/lib/jobs/segments";
 import { SITE } from "@/lib/site";
 import { GROUPS, TOOLS, toolBySlug } from "@/lib/tools";
@@ -6,7 +7,8 @@ import { TOOL_SEO_TITLE } from "@/lib/seo";
 
 /**
  * Share cards (1200x630) and app icons, drawn at build time and written out as .png files:
- * /og/home.png, /og/job.png (shared job links), /og/<tool>.png, /og/jobs-<segment>.png, /og/icon-180|192|512.png.
+ * /og/home.png, /og/job.png (shared job links), /og/<tool>.png, /og/jobs-<segment>.png, /og/guide-<slug>.png,
+ * /og/icon-180|192|512.png.
  */
 export const dynamic = "force-static";
 export const dynamicParams = false;
@@ -35,6 +37,7 @@ export function generateStaticParams() {
     { file: "job.png" },
     ...TOOLS.map((t) => ({ file: `${t.slug}.png` })),
     ...SEGMENTS.map((s) => ({ file: `jobs-${s.slug}.png` })),
+    ...GUIDES.map((g) => ({ file: `guide-${g.slug}.png` })),
     ...ICONS.map((n) => ({ file: `icon-${n}.png` })),
   ];
 }
@@ -104,6 +107,10 @@ export async function GET(_req: Request, { params }: { params: Promise<{ file: s
   if (key.startsWith("jobs-")) {
     const seg = segmentBySlug(key.slice(5));
     if (seg) return card("Updated daily · free to apply", seg.name, "From company career pages");
+  }
+  if (key.startsWith("guide-")) {
+    const g = guideBySlug(key.slice(6));
+    if (g) return card(g.kicker ?? "Guide · free to read", g.shareTitle ?? g.title.split(":")[0], "Free · no sign-up");
   }
   const tool = toolBySlug(key);
   if (tool) {

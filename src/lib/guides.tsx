@@ -1,7 +1,7 @@
-import Link from "next/link";
+import { DATA_GUIDES, Ext, L } from "./guides-data";
 
 /**
- * Guides: plain answers to the questions people search while looking for a first job. Each one
+ * Guides: plain answers to the questions people search while looking for a job. Each one
  * links to the tools and job lists that act on it. `updated` is the date the facts were last
  * checked by hand; it is the guide's sitemap lastmod and the date shown on the page.
  */
@@ -13,25 +13,29 @@ export interface Guide {
   description: string;
   /** one or two sentences under the h1 */
   lead: string;
+  /** YYYY-MM-DD first published */
+  published: string;
   /** YYYY-MM-DD the facts were last checked */
   updated: string;
+  /** for guides built on counted data: what was counted, and when */
+  dataDate?: { label: string; date: string };
+  /** share card: the small line above the title, and a shorter title */
+  kicker?: string;
+  shareTitle?: string;
   /** a two- or three-sentence answer, quoted by search and AI answers */
   summary: React.ReactNode;
   body: React.ReactNode;
   sources?: { label: string; href: string }[];
 }
 
-const L = ({ href, children }: { href: string; children: React.ReactNode }) => <Link href={href}>{children}</Link>;
-const Ext = ({ href, children }: { href: string; children: React.ReactNode }) => (
-  <a href={href} target="_blank" rel="noopener">{children}</a>
-);
-
 export const GUIDES: Guide[] = [
+  ...DATA_GUIDES,
   {
     slug: "best-job-sites-for-freshers-india",
     title: "Best job sites for freshers in India, compared",
     description: "Naukri, LinkedIn, Internshala, Indeed, Foundit and company career pages compared for freshers in India: what each is good for and how to use them.",
     lead: "Where freshers in India actually find jobs and internships, what each site is good at, and how to split your time between them.",
+    published: "2026-12-14",
     updated: "2026-12-14",
     summary: (
       <p>
@@ -96,6 +100,7 @@ export const GUIDES: Guide[] = [
     title: "Fake job offer red flags: how to spot a job scam in India",
     description: "The signs of a fake job offer in India: fees, task-based scams, chat-only interviews and fake offer letters, plus how to verify a company and report fraud.",
     lead: "The warning signs behind most job scams aimed at students and freshers in India, how to check an offer, and where to report it.",
+    published: "2026-12-14",
     updated: "2026-12-14",
     summary: (
       <p>
@@ -150,6 +155,7 @@ export const GUIDES: Guide[] = [
     title: "How to negotiate your first salary in India",
     description: "How freshers in India can negotiate a first job offer: when it works, what to ask for besides CTC, and a short script to use on a call or email.",
     lead: "Most fresher offers in India have little room on base pay, but more than people think on joining date, bonus, relocation and clauses. Here is how to ask.",
+    published: "2026-12-14",
     updated: "2026-12-14",
     summary: (
       <p>
@@ -170,7 +176,7 @@ export const GUIDES: Guide[] = [
 
         <h2>Know your number first</h2>
         <ol>
-          <li>Turn the CTC into monthly in-hand pay with the <L href="/tools/in-hand-salary-calculator/">in-hand salary calculator</L>.</li>
+          <li>Turn the CTC into monthly in-hand pay with the <L href="/tools/in-hand-salary-calculator/">in-hand salary calculator</L>. See <L href="/guides/12-lpa-in-hand-salary/">a 12 LPA offer worked through</L>.</li>
           <li>Compare offers line by line (variable pay, joining bonus, insurance, location) with the <L href="/tools/offer-compare/">offer comparison</L>.</li>
           <li>Read the letter for bonds and long notice periods with the <L href="/tools/offer-letter-check/">offer letter check</L>.</li>
         </ol>
@@ -204,6 +210,7 @@ export const GUIDES: Guide[] = [
     title: "Ghost jobs: what they are and how to avoid wasting applications",
     description: "Ghost jobs are postings a company is not actively filling. How to spot one, why companies leave them up, and where to spend your applications instead.",
     lead: "Why some job posts stay up for months with no one hired, how to tell, and how to put your time into openings that are live.",
+    published: "2026-12-14",
     updated: "2026-12-14",
     summary: (
       <p>
@@ -246,6 +253,7 @@ export const GUIDES: Guide[] = [
     title: "Visa sponsorship for new graduates: US, UK, Canada and Germany",
     description: "How new graduates get work visas in the US, UK, Canada and Germany: post-study work routes, employer sponsorship, and how to find jobs that sponsor.",
     lead: "The main ways a new graduate can work abroad after studying or from India, explained simply, with links to the official pages to check before you apply.",
+    published: "2026-12-14",
     updated: "2026-12-14",
     summary: (
       <p>
@@ -301,6 +309,7 @@ export const GUIDES: Guide[] = [
     title: "PF withdrawal rules after leaving a job (checked December 2026)",
     description: "When you can withdraw your EPF after leaving a job or losing work, what changed in 2026, and why transferring PF to a new employer is usually better.",
     lead: "What you can withdraw from EPF after a job ends, what was reported to change in 2026, and when to transfer instead.",
+    published: "2026-12-14",
     updated: "2026-12-14",
     summary: (
       <p>

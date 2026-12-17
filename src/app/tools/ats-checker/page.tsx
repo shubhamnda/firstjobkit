@@ -5,7 +5,7 @@ import { AtsChecker } from "@/components/tools/ats-checker/AtsChecker";
 import { toolMeta } from "@/lib/seo";
 
 export const metadata: Metadata = toolMeta("ats-checker", {
-  description: "Free ATS score checker: paste a job post and your resume (or upload a PDF) to get a match score out of 100, the missing must-have keywords and how to fix them. Private, no sign-up.",
+  description: "Paste a job post and your resume to get a match score out of 100, the missing keywords and how to fix them. Free, private, no sign-up.",
 });
 
 const FAQ: [string, string][] = [

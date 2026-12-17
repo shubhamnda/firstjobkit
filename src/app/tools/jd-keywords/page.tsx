@@ -5,7 +5,7 @@ import { toolMeta } from "@/lib/seo";
 
 export const metadata: Metadata = toolMeta("jd-keywords", {
   description:
-    "Paste two to six job posts and see the skills, tools and phrases they share, with a keyword by post table, and which ones your resume is missing. Free, in your browser.",
+    "Compare two to six job descriptions: see the skills, tools and phrases they share, which post uses each, and which your resume is missing. Free, no sign-up.",
 });
 
 export default function Page() {

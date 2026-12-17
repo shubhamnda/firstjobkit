@@ -14,13 +14,13 @@ test("India ₹10 lakh gross, new regime: 87A rebate means no tax", () => {
   near(c.net, 937_500, "net");
 });
 
-test("India ₹15 lakh gross, new regime, PF on ₹15,000 basic", () => {
+test("India ₹15 lakh gross, new regime, PF on ₹25,000 basic", () => {
   const c = calcIndia({ mode: "gross", amount: 1_500_000, regime: "new", basicPct: 40, pf: "capped", professionalTax: 0 });
   // taxable 14,25,000: 5% x 4L + 10% x 4L + 15% x 2.25L
   near(line(c, "Income tax"), 93_750, "slab tax");
   near(line(c, "Health and education cess (4%)"), 3_750, "cess");
-  near(line(c, "Employee PF (EPF)"), 21_600, "12% x 1,80,000");
-  near(c.net, 1_380_900, "net");
+  near(line(c, "Employee PF (EPF)"), 36_000, "12% x 3,00,000");
+  near(c.net, 1_366_500, "net");
 });
 
 test("India new regime marginal relief just above ₹12 lakh", () => {

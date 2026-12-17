@@ -4,7 +4,7 @@ import { OutreachMessages } from "@/components/tools/outreach-messages/OutreachM
 import { toolMeta } from "@/lib/seo";
 
 export const metadata: Metadata = toolMeta("outreach-messages", {
-  description: "Templates for referral requests, alumni messages, recruiter notes, LinkedIn connection notes, cold emails and thank-yous, with live character counts. Free, in your browser.",
+  description: "Referral request, cold email, recruiter, alumni and LinkedIn connection message templates, plus a thank-you note, with live character counts. Free, no sign-up.",
 });
 
 export default function Page() {

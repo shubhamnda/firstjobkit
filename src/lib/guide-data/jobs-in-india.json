@@ -1,0 +1,1150 @@
+{
+ "crawl": "2026-12-15",
+ "world": {
+  "jobs": 811191,
+  "companies": 47996
+ },
+ "hiring": {
+  "jobs": 27496,
+  "employers": 2078,
+  "ownJobs": 26730,
+  "resellerJobs": 766,
+  "recentSince": "2026-12-01",
+  "top": [
+   {
+    "name": "Kotak Mahindra Bank",
+    "jobs": 4333,
+    "recent": 1839,
+    "titles": 4255,
+    "early": 143,
+    "fields": [
+     {
+      "name": "sales",
+      "jobs": 1498
+     },
+     {
+      "name": "finance",
+      "jobs": 1209
+     },
+     {
+      "name": "other",
+      "jobs": 646
+     }
+    ]
+   },
+   {
+    "name": "Marriott International",
+    "jobs": 878,
+    "recent": 628,
+    "titles": 510,
+    "early": 18,
+    "fields": [
+     {
+      "name": "other",
+      "jobs": 481
+     },
+     {
+      "name": "operations",
+      "jobs": 120
+     },
+     {
+      "name": "sales",
+      "jobs": 96
+     }
+    ]
+   },
+   {
+    "name": "CSB Bank",
+    "jobs": 626,
+    "recent": 341,
+    "titles": 626,
+    "early": 5,
+    "fields": [
+     {
+      "name": "other",
+      "jobs": 251
+     },
+     {
+      "name": "sales",
+      "jobs": 126
+     },
+     {
+      "name": "operations",
+      "jobs": 99
+     }
+    ]
+   },
+   {
+    "name": "Adani Group",
+    "jobs": 601,
+    "recent": 221,
+    "titles": 511,
+    "early": 5,
+    "fields": [
+     {
+      "name": "other",
+      "jobs": 186
+     },
+     {
+      "name": "operations",
+      "jobs": 151
+     },
+     {
+      "name": "hardware",
+      "jobs": 95
+     }
+    ]
+   },
+   {
+    "name": "Genpact",
+    "jobs": 531,
+    "recent": 339,
+    "titles": 339,
+    "early": 14,
+    "fields": [
+     {
+      "name": "data",
+      "jobs": 133
+     },
+     {
+      "name": "software",
+      "jobs": 131
+     },
+     {
+      "name": "other",
+      "jobs": 120
+     }
+    ]
+   },
+   {
+    "name": "Accor",
+    "jobs": 375,
+    "recent": 233,
+    "titles": 255,
+    "early": 5,
+    "fields": [
+     {
+      "name": "other",
+      "jobs": 121
+     },
+     {
+      "name": "support",
+      "jobs": 74
+     },
+     {
+      "name": "operations",
+      "jobs": 60
+     }
+    ]
+   },
+   {
+    "name": "Bosch",
+    "jobs": 369,
+    "recent": 134,
+    "titles": 365,
+    "early": 1,
+    "fields": [
+     {
+      "name": "software",
+      "jobs": 187
+     },
+     {
+      "name": "hardware",
+      "jobs": 57
+     },
+     {
+      "name": "operations",
+      "jobs": 30
+     }
+    ]
+   },
+   {
+    "name": "KPMG Global Services",
+    "jobs": 304,
+    "recent": 190,
+    "titles": 277,
+    "early": 11,
+    "fields": [
+     {
+      "name": "other",
+      "jobs": 107
+     },
+     {
+      "name": "operations",
+      "jobs": 68
+     },
+     {
+      "name": "software",
+      "jobs": 50
+     }
+    ]
+   },
+   {
+    "name": "WSP",
+    "jobs": 285,
+    "recent": 121,
+    "titles": 265,
+    "early": 1,
+    "fields": [
+     {
+      "name": "hardware",
+      "jobs": 67
+     },
+     {
+      "name": "software",
+      "jobs": 67
+     },
+     {
+      "name": "operations",
+      "jobs": 57
+     }
+    ]
+   },
+   {
+    "name": "Hilton",
+    "jobs": 259,
+    "recent": 101,
+    "titles": 171,
+    "early": 0,
+    "fields": [
+     {
+      "name": "other",
+      "jobs": 135
+     },
+     {
+      "name": "operations",
+      "jobs": 50
+     },
+     {
+      "name": "sales",
+      "jobs": 29
+     }
+    ]
+   },
+   {
+    "name": "Oracle",
+    "jobs": 228,
+    "recent": 109,
+    "titles": 171,
+    "early": 9,
+    "fields": [
+     {
+      "name": "software",
+      "jobs": 113
+     },
+     {
+      "name": "operations",
+      "jobs": 26
+     },
+     {
+      "name": "finance",
+      "jobs": 18
+     }
+    ]
+   },
+   {
+    "name": "Paytm",
+    "jobs": 220,
+    "recent": 86,
+    "titles": 217,
+    "early": 12,
+    "fields": [
+     {
+      "name": "sales",
+      "jobs": 108
+     },
+     {
+      "name": "other",
+      "jobs": 41
+     },
+     {
+      "name": "people",
+      "jobs": 15
+     }
+    ]
+   },
+   {
+    "name": "EXL",
+    "jobs": 216,
+    "recent": 120,
+    "titles": 138,
+    "early": 1,
+    "fields": [
+     {
+      "name": "other",
+      "jobs": 74
+     },
+     {
+      "name": "operations",
+      "jobs": 56
+     },
+     {
+      "name": "software",
+      "jobs": 27
+     }
+    ]
+   },
+   {
+    "name": "Fortis",
+    "jobs": 204,
+    "recent": 111,
+    "titles": 152,
+    "early": 8,
+    "fields": [
+     {
+      "name": "other",
+      "jobs": 102
+     },
+     {
+      "name": "operations",
+      "jobs": 62
+     },
+     {
+      "name": "hardware",
+      "jobs": 15
+     }
+    ]
+   },
+   {
+    "name": "WPP",
+    "jobs": 195,
+    "recent": 123,
+    "titles": 182,
+    "early": 9,
+    "fields": [
+     {
+      "name": "marketing",
+      "jobs": 36
+     },
+     {
+      "name": "software",
+      "jobs": 33
+     },
+     {
+      "name": "finance",
+      "jobs": 26
+     }
+    ]
+   },
+   {
+    "name": "JPMorgan Chase",
+    "jobs": 162,
+    "recent": 96,
+    "titles": 159,
+    "early": 3,
+    "fields": [
+     {
+      "name": "software",
+      "jobs": 43
+     },
+     {
+      "name": "finance",
+      "jobs": 38
+     },
+     {
+      "name": "operations",
+      "jobs": 25
+     }
+    ]
+   },
+   {
+    "name": "Emerson",
+    "jobs": 161,
+    "recent": 75,
+    "titles": 154,
+    "early": 10,
+    "fields": [
+     {
+      "name": "software",
+      "jobs": 76
+     },
+     {
+      "name": "hardware",
+      "jobs": 19
+     },
+     {
+      "name": "operations",
+      "jobs": 17
+     }
+    ]
+   },
+   {
+    "name": "JioStar",
+    "jobs": 158,
+    "recent": 51,
+    "titles": 147,
+    "early": 0,
+    "fields": [
+     {
+      "name": "software",
+      "jobs": 45
+     },
+     {
+      "name": "sales",
+      "jobs": 38
+     },
+     {
+      "name": "data",
+      "jobs": 17
+     }
+    ]
+   },
+   {
+    "name": "Digitide Solutions",
+    "jobs": 157,
+    "recent": 94,
+    "titles": 59,
+    "early": 7,
+    "fields": [
+     {
+      "name": "other",
+      "jobs": 95
+     },
+     {
+      "name": "support",
+      "jobs": 24
+     },
+     {
+      "name": "finance",
+      "jobs": 11
+     }
+    ]
+   },
+   {
+    "name": "Zensar",
+    "jobs": 157,
+    "recent": 104,
+    "titles": 153,
+    "early": 0,
+    "fields": [
+     {
+      "name": "software",
+      "jobs": 87
+     },
+     {
+      "name": "other",
+      "jobs": 27
+     },
+     {
+      "name": "ai_ml",
+      "jobs": 13
+     }
+    ]
+   },
+   {
+    "name": "Honeywell",
+    "jobs": 150,
+    "recent": 58,
+    "titles": 108,
+    "early": 6,
+    "fields": [
+     {
+      "name": "other",
+      "jobs": 51
+     },
+     {
+      "name": "software",
+      "jobs": 35
+     },
+     {
+      "name": "operations",
+      "jobs": 20
+     }
+    ]
+   },
+   {
+    "name": "SVKM (NMIMS)",
+    "jobs": 148,
+    "recent": 76,
+    "titles": 145,
+    "early": 1,
+    "fields": [
+     {
+      "name": "other",
+      "jobs": 56
+     },
+     {
+      "name": "operations",
+      "jobs": 23
+     },
+     {
+      "name": "hardware",
+      "jobs": 13
+     }
+    ]
+   },
+   {
+    "name": "PhonePe",
+    "jobs": 133,
+    "recent": 50,
+    "titles": 130,
+    "early": 12,
+    "fields": [
+     {
+      "name": "sales",
+      "jobs": 43
+     },
+     {
+      "name": "software",
+      "jobs": 27
+     },
+     {
+      "name": "finance",
+      "jobs": 17
+     }
+    ]
+   },
+   {
+    "name": "Vertiv",
+    "jobs": 132,
+    "recent": 63,
+    "titles": 120,
+    "early": 12,
+    "fields": [
+     {
+      "name": "software",
+      "jobs": 41
+     },
+     {
+      "name": "hardware",
+      "jobs": 35
+     },
+     {
+      "name": "other",
+      "jobs": 22
+     }
+    ]
+   },
+   {
+    "name": "SBI Card",
+    "jobs": 121,
+    "recent": 86,
+    "titles": 100,
+    "early": 5,
+    "fields": [
+     {
+      "name": "other",
+      "jobs": 50
+     },
+     {
+      "name": "operations",
+      "jobs": 30
+     },
+     {
+      "name": "sales",
+      "jobs": 15
+     }
+    ]
+   }
+  ],
+  "top10Jobs": 8561,
+  "fiveOrFewer": 1326,
+  "techJobs": 5494,
+  "tech": [
+   {
+    "name": "Genpact",
+    "jobs": 214
+   },
+   {
+    "name": "Bosch",
+    "jobs": 100
+   },
+   {
+    "name": "Oracle",
+    "jobs": 92
+   },
+   {
+    "name": "Miratech",
+    "jobs": 83
+   },
+   {
+    "name": "Zensar",
+    "jobs": 83
+   },
+   {
+    "name": "JPMorgan Chase",
+    "jobs": 75
+   },
+   {
+    "name": "KPMG Global Services",
+    "jobs": 64
+   },
+   {
+    "name": "JioStar",
+    "jobs": 56
+   },
+   {
+    "name": "Eurofins",
+    "jobs": 54
+   },
+   {
+    "name": "Okta",
+    "jobs": 47
+   },
+   {
+    "name": "Capco",
+    "jobs": 46
+   },
+   {
+    "name": "Zscaler",
+    "jobs": 45
+   },
+   {
+    "name": "EXL",
+    "jobs": 41
+   },
+   {
+    "name": "SAP IT Business Systeme",
+    "jobs": 41
+   },
+   {
+    "name": "Kotak Mahindra Bank",
+    "jobs": 39
+   }
+  ],
+  "earlyJobs": 898,
+  "early": [
+   {
+    "name": "Kotak Mahindra Bank",
+    "jobs": 143
+   },
+   {
+    "name": "Marriott International",
+    "jobs": 18
+   },
+   {
+    "name": "Piramal Pharma",
+    "jobs": 18
+   },
+   {
+    "name": "Genpact",
+    "jobs": 14
+   },
+   {
+    "name": "Conduent",
+    "jobs": 12
+   },
+   {
+    "name": "Paytm",
+    "jobs": 12
+   },
+   {
+    "name": "PhonePe",
+    "jobs": 12
+   },
+   {
+    "name": "Vertiv",
+    "jobs": 12
+   },
+   {
+    "name": "KPMG Global Services",
+    "jobs": 11
+   },
+   {
+    "name": "Syneos Health",
+    "jobs": 11
+   },
+   {
+    "name": "Emerson",
+    "jobs": 10
+   },
+   {
+    "name": "Gusti Leder GmbH",
+    "jobs": 9
+   }
+  ],
+  "cities": [
+   {
+    "name": "Bengaluru",
+    "jobs": 6864,
+    "top": [
+     {
+      "name": "Bosch",
+      "jobs": 258
+     },
+     {
+      "name": "KPMG Global Services",
+      "jobs": 227
+     },
+     {
+      "name": "WSP",
+      "jobs": 196
+     },
+     {
+      "name": "Oracle",
+      "jobs": 175
+     }
+    ]
+   },
+   {
+    "name": "Delhi NCR",
+    "jobs": 3615,
+    "top": [
+     {
+      "name": "Kotak Mahindra Bank",
+      "jobs": 326
+     },
+     {
+      "name": "WSP",
+      "jobs": 228
+     },
+     {
+      "name": "Genpact",
+      "jobs": 180
+     },
+     {
+      "name": "EXL",
+      "jobs": 111
+     }
+    ]
+   },
+   {
+    "name": "Mumbai region",
+    "jobs": 2701,
+    "top": [
+     {
+      "name": "Kotak Mahindra Bank",
+      "jobs": 440
+     },
+     {
+      "name": "CSB Bank",
+      "jobs": 127
+     },
+     {
+      "name": "WSP",
+      "jobs": 113
+     },
+     {
+      "name": "Marriott International",
+      "jobs": 86
+     }
+    ]
+   },
+   {
+    "name": "Hyderabad",
+    "jobs": 2147,
+    "top": [
+     {
+      "name": "Genpact",
+      "jobs": 119
+     },
+     {
+      "name": "Kotak Mahindra Bank",
+      "jobs": 110
+     },
+     {
+      "name": "Syneos Health",
+      "jobs": 71
+     },
+     {
+      "name": "Oracle",
+      "jobs": 58
+     }
+    ]
+   },
+   {
+    "name": "Pune",
+    "jobs": 2137,
+    "top": [
+     {
+      "name": "Emerson",
+      "jobs": 76
+     },
+     {
+      "name": "Vertiv",
+      "jobs": 76
+     },
+     {
+      "name": "Kotak Mahindra Bank",
+      "jobs": 69
+     },
+     {
+      "name": "Cummins",
+      "jobs": 62
+     }
+    ]
+   },
+   {
+    "name": "Chennai",
+    "jobs": 1114,
+    "top": [
+     {
+      "name": "Kotak Mahindra Bank",
+      "jobs": 52
+     },
+     {
+      "name": "Marriott International",
+      "jobs": 45
+     },
+     {
+      "name": "CSB Bank",
+      "jobs": 44
+     },
+     {
+      "name": "Expleo",
+      "jobs": 34
+     }
+    ]
+   },
+   {
+    "name": "Ahmedabad",
+    "jobs": 483,
+    "top": [
+     {
+      "name": "Adani Group",
+      "jobs": 134
+     },
+     {
+      "name": "Kotak Mahindra Bank",
+      "jobs": 76
+     },
+     {
+      "name": "Amneal",
+      "jobs": 57
+     },
+     {
+      "name": "Marriott International",
+      "jobs": 15
+     }
+    ]
+   },
+   {
+    "name": "Kochi",
+    "jobs": 217,
+    "top": [
+     {
+      "name": "Marriott International",
+      "jobs": 39
+     },
+     {
+      "name": "CSB Bank",
+      "jobs": 31
+     },
+     {
+      "name": "NOV",
+      "jobs": 28
+     },
+     {
+      "name": "EXL",
+      "jobs": 17
+     }
+    ]
+   },
+   {
+    "name": "Kolkata",
+    "jobs": 216,
+    "top": [
+     {
+      "name": "Kotak Mahindra Bank",
+      "jobs": 58
+     },
+     {
+      "name": "Genpact",
+      "jobs": 16
+     },
+     {
+      "name": "Marriott International",
+      "jobs": 14
+     },
+     {
+      "name": "Accor",
+      "jobs": 10
+     }
+    ]
+   },
+   {
+    "name": "Jaipur",
+    "jobs": 212,
+    "top": [
+     {
+      "name": "Kotak Mahindra Bank",
+      "jobs": 44
+     },
+     {
+      "name": "Accor",
+      "jobs": 39
+     },
+     {
+      "name": "Marriott International",
+      "jobs": 20
+     },
+     {
+      "name": "Minor International",
+      "jobs": 17
+     }
+    ]
+   },
+   {
+    "name": "Chandigarh and Mohali",
+    "jobs": 165,
+    "top": [
+     {
+      "name": "Kotak Mahindra Bank",
+      "jobs": 39
+     },
+     {
+      "name": "Oceaneering",
+      "jobs": 20
+     },
+     {
+      "name": "Zscaler",
+      "jobs": 19
+     },
+     {
+      "name": "Fortis",
+      "jobs": 12
+     }
+    ]
+   },
+   {
+    "name": "Coimbatore",
+    "jobs": 127,
+    "top": [
+     {
+      "name": "Bosch",
+      "jobs": 31
+     },
+     {
+      "name": "Kotak Mahindra Bank",
+      "jobs": 21
+     },
+     {
+      "name": "CSB Bank",
+      "jobs": 14
+     },
+     {
+      "name": "Accor",
+      "jobs": 8
+     }
+    ]
+   }
+  ]
+ },
+ "remote": {
+  "world": 91280,
+  "india": 2347,
+  "indiaOnly": 2103,
+  "indiaResellers": 389,
+  "indiaEarly": 75,
+  "indiaShareOfIndiaJobs": 8.535787023567064,
+  "hybridIndia": 2626,
+  "countries": [
+   {
+    "name": "US",
+    "jobs": 48409
+   },
+   {
+    "name": "CA",
+    "jobs": 5355
+   },
+   {
+    "name": "GB",
+    "jobs": 4712
+   },
+   {
+    "name": "DE",
+    "jobs": 3368
+   },
+   {
+    "name": "IN",
+    "jobs": 2337
+   },
+   {
+    "name": "PH",
+    "jobs": 1974
+   },
+   {
+    "name": "MX",
+    "jobs": 1778
+   },
+   {
+    "name": "PL",
+    "jobs": 1776
+   },
+   {
+    "name": "BR",
+    "jobs": 1674
+   },
+   {
+    "name": "ES",
+    "jobs": 1650
+   },
+   {
+    "name": "NL",
+    "jobs": 1370
+   },
+   {
+    "name": "CO",
+    "jobs": 1337
+   }
+  ],
+  "elsewhere": 80704,
+  "noCountry": 8229,
+  "plainRemote": 5493,
+  "indiaOwn": 1958,
+  "worldOwn": 87302,
+  "indiaGigs": 107,
+  "worldwide": {
+   "jobs": 547,
+   "employers": 77,
+   "top": [
+    {
+     "name": "Meridial",
+     "jobs": 185
+    },
+    {
+     "name": "20four7VA",
+     "jobs": 87
+    },
+    {
+     "name": "Canonical",
+     "jobs": 26
+    }
+   ]
+  },
+  "indiaFields": [
+   {
+    "name": "software",
+    "jobs": 781
+   },
+   {
+    "name": "ai_ml",
+    "jobs": 252
+   },
+   {
+    "name": "sales",
+    "jobs": 244
+   },
+   {
+    "name": "operations",
+    "jobs": 187
+   },
+   {
+    "name": "marketing",
+    "jobs": 141
+   },
+   {
+    "name": "other",
+    "jobs": 138
+   },
+   {
+    "name": "data",
+    "jobs": 129
+   },
+   {
+    "name": "finance",
+    "jobs": 106
+   },
+   {
+    "name": "support",
+    "jobs": 103
+   },
+   {
+    "name": "people",
+    "jobs": 78
+   },
+   {
+    "name": "design",
+    "jobs": 69
+   },
+   {
+    "name": "product",
+    "jobs": 54
+   },
+   {
+    "name": "legal",
+    "jobs": 23
+   },
+   {
+    "name": "research",
+    "jobs": 22
+   },
+   {
+    "name": "hardware",
+    "jobs": 20
+   }
+  ],
+  "indiaEmployers": [
+   {
+    "name": "Miratech",
+    "jobs": 91
+   },
+   {
+    "name": "Sezzle",
+    "jobs": 45
+   },
+   {
+    "name": "Meridial",
+    "jobs": 42
+   },
+   {
+    "name": "Mashreq",
+    "jobs": 31
+   },
+   {
+    "name": "HighLevel",
+    "jobs": 23
+   },
+   {
+    "name": "JoVE",
+    "jobs": 23
+   },
+   {
+    "name": "Highstreet",
+    "jobs": 21
+   },
+   {
+    "name": "AHEAD",
+    "jobs": 20
+   },
+   {
+    "name": "Anovia",
+    "jobs": 17
+   },
+   {
+    "name": "Fresh Prints",
+    "jobs": 17
+   },
+   {
+    "name": "Akamai",
+    "jobs": 16
+   },
+   {
+    "name": "Tether Operations Limited",
+    "jobs": 16
+   },
+   {
+    "name": "AbbVie",
+    "jobs": 15
+   },
+   {
+    "name": "Cloudflare",
+    "jobs": 15
+   },
+   {
+    "name": "Csgi",
+    "jobs": 15
+   },
+   {
+    "name": "Frost & Sullivan",
+    "jobs": 15
+   },
+   {
+    "name": "Empower",
+    "jobs": 14
+   },
+   {
+    "name": "NeuraFlash, Part of Accenture",
+    "jobs": 14
+   },
+   {
+    "name": "Sophos",
+    "jobs": 14
+   },
+   {
+    "name": "AlphaSense",
+    "jobs": 13
+   }
+  ]
+ }
+}

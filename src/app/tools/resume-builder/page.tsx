@@ -4,7 +4,7 @@ import { ResumeBuilder } from "@/components/tools/resume-builder/ResumeBuilder";
 import { toolMeta } from "@/lib/seo";
 
 export const metadata: Metadata = toolMeta("resume-builder", {
-  description: "Build a one-page, ATS-safe resume (CV) for students and new graduates. Three templates, live preview, bullet tips, PDF and JSON Resume export. Free, in your browser.",
+  description: "Free resume builder: make a one-page, ATS-safe resume (CV) with three templates, a live preview and tips on every bullet, then download the PDF. No sign-up.",
 });
 
 export default function Page() {

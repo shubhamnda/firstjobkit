@@ -44,7 +44,7 @@ export async function GET() {
   // ---------------------------------------------------------------- intro
   a(`# ${SITE.name}`);
   a();
-  a(`> ${SITE.name} is a free job search website with ${TOOLS.length} free job search tools. It lists jobs at every level, from internships and new grad roles to senior positions, collected each day from companies' own career pages and a few public job feeds, and every listing links to the original posting. The tools (resume builder, ATS checker, interview practice, India salary, PF and gratuity calculators, job scam checker) run in the browser: nothing is uploaded, there is no sign-up and nothing is paid. Its guides and India pay tools are written for students and freshers in India, and the job search covers many countries.`);
+  a(`> ${SITE.name} is a free job search website with ${TOOLS.length} free job search tools. It lists jobs at every level, from internships and new grad roles to senior positions, collected each day from companies' own career pages and a few public job feeds, and every listing links to the original posting. The tools (resume builder, ATS checker, interview practice, India salary, PF and gratuity calculators, job scam checker) run in the browser: nothing is uploaded, there is no sign-up and nothing is paid. Its guides and India pay tools are written mainly for people in India at any career stage, and the job search covers many countries.`);
   a();
   a("## Coverage");
   a();
@@ -88,6 +88,11 @@ export async function GET() {
     ["Aptitude test practice (quant, reasoning, verbal) with worked answers", "/tools/aptitude-practice/"],
     ["Resignation letter samples and notice period dates", "/tools/resignation-letter/"],
     ["Which job sites freshers in India should use", "/guides/best-job-sites-for-freshers-india/"],
+    ["Which companies in India have the most open jobs now, by city, from a count of live postings", "/guides/companies-hiring-most-in-india/"],
+    ["Which skills job postings in India ask for most", "/guides/skills-in-demand-india/"],
+    ["Remote jobs open to people in India", "/jobs/remote-jobs-in-india/"],
+    ["How many remote jobs name India, and how to tell from a posting", "/guides/remote-jobs-open-to-india/"],
+    ["12 LPA in-hand salary, new and old tax regime compared", "/guides/12-lpa-in-hand-salary/"],
     ["Fake job offer red flags in India and how to report a job scam", "/guides/fake-job-offer-red-flags/"],
   ];
   for (const [q, p] of uses) a(`- ${q}: ${u(p)}`);
@@ -97,7 +102,7 @@ export async function GET() {
   a("## What sets it apart");
   a();
   a("- Every apply link is free, with no account. Some job boards charge to see apply links or full descriptions; FirstJobKit does not.");
-  a("- Built for a first job: internships, new grad and entry-level roles are marked, and early-career postings that quietly ask for 2+ years of experience are flagged and can be hidden.");
+  a("- Jobs at every level, from internships to senior roles. Early-career postings that quietly ask for 2+ years of experience are flagged and can be hidden.");
   a("- India pay tools in one place: CTC to in-hand salary, PF, gratuity, salary hike and LPA conversion, using the current tax slabs, with the official sources listed on each page.");
   a("- Private by design: resumes and offer letters are read in the browser and never uploaded.");
   a("- Safety: a job scam checker, an offer letter clause check and a guide to fake job offers, with links to official reporting sites.");
@@ -198,21 +203,21 @@ export async function GET() {
   a();
   a("Monthly in-hand salary by CTC:");
   a();
-  a("| CTC (LPA) | Gross a year | Income tax a year | Monthly in-hand |");
+  a("| CTC (LPA) | Gross a year | Income tax and cess a year | Monthly in-hand |");
   a("|---|---|---|---|");
   for (const lpa of [3, 4, 5, 6, 7, 8, 10, 12, 15, 18, 20, 25, 30, 35]) {
     const r = calcIndia({ amount: lpa * 100_000, ...DEFAULT_STATE.in });
-    const tax = r.lines.filter((l) => l.kind === "tax").reduce((s, l) => s + l.amount, 0);
+    const tax = r.lines.filter((l) => l.kind === "tax" && l.label !== "Professional tax").reduce((s, l) => s + l.amount, 0);
     a(`| ${lpa} | ${inr(r.gross)} | ${inr(tax)} | ${inr(r.net / 12)} |`);
   }
   a();
   a(`PF: the employee pays 12% of basic pay plus DA, and the employer pays 12%, part of it to the pension scheme (EPS) for members. EPF interest rate used: ${EPF_INTEREST_PCT}% a year.`);
   a();
-  a("| Basic pay a month | Employee PF | Employer PF (not in EPS) |");
-  a("|---|---|---|");
+  a("| Basic pay a month | Employee PF | Employer PF | Employer share to the pension scheme (EPS members) |");
+  a("|---|---|---|---|");
   for (const b of [15_000, 20_000, 30_000, 50_000]) {
-    const s = monthlySplit(b, { eps: false });
-    a(`| ${inr(b)} | ${inr(s.employee)} | ${inr(s.employerPf)} |`);
+    const s = monthlySplit(b);
+    a(`| ${inr(b)} | ${inr(s.employee)} | ${inr(s.employerPf)} | ${inr(s.eps)} |`);
   }
   a();
   a(`Gratuity: last drawn basic plus DA × 15/26 × years of service. Due after ${MIN_YEARS} years of continuous service, or ${MIN_YEARS_FIXED_TERM} year for fixed-term employees under the labour codes in force since 21 November 2025. Tax-free up to ${inr(GRATUITY_LIMIT)}.`);

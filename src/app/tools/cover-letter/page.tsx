@@ -4,7 +4,7 @@ import { CoverLetter } from "@/components/tools/cover-letter/CoverLetter";
 import { toolMeta } from "@/lib/seo";
 
 export const metadata: Metadata = toolMeta("cover-letter", {
-  description: "Write a short, specific cover letter from a proven structure, in three tones and with US, UK, India or Europe conventions. Checks for stock phrases. Free, in your browser.",
+  description: "Free cover letter generator: fill in short prompts to get a specific letter in one of three tones, with US, UK, India or Europe conventions. No sign-up.",
 });
 
 export default function Page() {

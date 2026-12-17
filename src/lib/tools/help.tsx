@@ -230,6 +230,7 @@ export const TOOL_HELP: Record<string, ToolHelp> = {
           <li><strong>Before applying:</strong> a company with recent postings at your level is actively hiring people like you.</li>
           <li><strong>Before an interview:</strong> the open roles show which teams are growing, a good question to ask.</li>
           <li><strong>When a post looks old:</strong> if the company has posted nothing new in months, check the job with the <Link href="/tools/ghost-job-checker/">ghost job checker</Link>.</li>
+          <li><strong>When you do not have a company in mind:</strong> start with the <Link href="/guides/companies-hiring-most-in-india/">companies with the most open jobs in India</Link>.</li>
         </ul>
         <h2>What it covers</h2>
         <p>
@@ -326,6 +327,7 @@ export const TOOL_HELP: Record<string, ToolHelp> = {
           <li><strong>Choosing what to learn:</strong> start with the skills at the top for your target role and level.</li>
           <li><strong>Writing your resume:</strong> use the same names the posts use (“Power BI”, not “dashboards tool”).</li>
           <li><strong>Picking a project:</strong> one project that uses two or three top skills beats a list of certificates.</li>
+          <li><strong>Job hunting in India:</strong> see the <Link href="/guides/skills-in-demand-india/">most in-demand skills in India</Link>, counted from the full text of thousands of posts.</li>
         </ul>
         <p>
           The counts come from real postings on company career pages, collected daily. Compare a few specific posts with{" "}
@@ -403,8 +405,42 @@ export const TOOL_HELP: Record<string, ToolHelp> = {
         <p>
           1 lakh is 1,00,000 rupees, so 6 LPA is ₹6,00,000 a year, or ₹50,000 a month before deductions. That gross monthly
           figure is not what reaches your bank: PF, professional tax and income tax come out first, and a CTC may include
-          parts paid once a year. Use the {inHand} for the real monthly amount.
+          parts paid once a year. Use the {inHand} for the real monthly amount, or see{" "}
+          <Link href="/guides/12-lpa-in-hand-salary/">12 LPA in hand, worked through</Link>.
         </p>
+        <table>
+          <thead>
+            <tr><th>LPA</th><th>Per month, before deductions</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>3 LPA</td><td>₹25,000</td></tr>
+            <tr><td>5 LPA</td><td>₹41,667</td></tr>
+            <tr><td>8 LPA</td><td>₹66,667</td></tr>
+            <tr><td>10 LPA</td><td>₹83,333</td></tr>
+            <tr><td>12 LPA</td><td>₹1,00,000</td></tr>
+            <tr><td>20 LPA</td><td>₹1,66,667</td></tr>
+            <tr><td>30 LPA</td><td>₹2,50,000</td></tr>
+          </tbody>
+        </table>
+        <h2>Monthly salary to LPA</h2>
+        <p>
+          Multiply your monthly pay by 12, then divide by 1,00,000. For example, ₹65,000 a month is ₹7,80,000 a year, or
+          7.8 LPA.
+        </p>
+        <table>
+          <thead>
+            <tr><th>Per month, before deductions</th><th>LPA</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>₹25,000</td><td>3 LPA</td></tr>
+            <tr><td>₹40,000</td><td>4.8 LPA</td></tr>
+            <tr><td>₹50,000</td><td>6 LPA</td></tr>
+            <tr><td>₹65,000</td><td>7.8 LPA</td></tr>
+            <tr><td>₹80,000</td><td>9.6 LPA</td></tr>
+            <tr><td>₹1,00,000</td><td>12 LPA</td></tr>
+            <tr><td>₹1,50,000</td><td>18 LPA</td></tr>
+          </tbody>
+        </table>
         <h2>Hourly and yearly pay</h2>
         <p>
           Yearly pay to hourly depends on the hours you assume: 40 hours for 52 weeks is 2,080 hours a year, the usual US
@@ -414,6 +450,7 @@ export const TOOL_HELP: Record<string, ToolHelp> = {
     ),
     faq: [
       ["How much is 6 LPA per month?", "₹50,000 a month before deductions. In-hand pay is lower after PF and tax."],
+      ["Is ₹50,000 in hand the same as 6 LPA?", "No. 6 LPA is ₹50,000 a month before deductions. To get ₹50,000 in hand, your CTC has to be higher than 6 LPA."],
       ["What does CTC mean?", "Cost to company: everything the employer spends on you in a year, including parts you do not get as monthly pay."],
     ],
   },

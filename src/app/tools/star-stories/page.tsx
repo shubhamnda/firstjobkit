@@ -4,7 +4,7 @@ import { StarStories } from "@/components/tools/star-stories/StarStories";
 import { toolMeta } from "@/lib/seo";
 
 export const metadata: Metadata = toolMeta("star-stories", {
-  description: "Build Situation, Task, Action, Result stories for behavioural interviews, check which competencies you cover, and get a 60 to 90 second speaking version. Free, in your browser.",
+  description: "Write STAR method answers for behavioural interviews, see which competencies have no story yet, and get a version you can say in 60 to 90 seconds. Free.",
 });
 
 export default function Page() {

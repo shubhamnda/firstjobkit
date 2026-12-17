@@ -21,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const n = await countLabel();
   return pageMeta("/jobs/", {
     title: n ? `Job search: ${n} jobs from company career pages` : "Job search: jobs from company career pages",
-    description: `Search ${n ? `${n} ` : ""}jobs from company career pages, from internships to senior roles. Filter by level, country, remote, visa sponsorship and salary. Free, no sign-up.`,
+    description: `Search ${n ? `${n} ` : ""}jobs from company career pages, internships to senior roles. Filter by country, remote, salary and visa sponsorship. Free, no sign-up.`,
   });
 }
 

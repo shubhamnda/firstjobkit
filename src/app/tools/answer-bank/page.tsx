@@ -4,7 +4,7 @@ import { AnswerBank } from "@/components/tools/answer-bank/AnswerBank";
 import { toolMeta } from "@/lib/seo";
 
 export const metadata: Metadata = toolMeta("answer-bank", {
-  description: "Draft and save answers to the questions application forms ask most: why this company, tell us about yourself, salary, notice period, sponsorship and more. Word limits and live counts. Free, in your browser.",
+  description: "Answers to common job application questions: why this company, salary, notice period, sponsorship. See what to cover, draft yours within the word limit. Free.",
 });
 
 export default function Page() {

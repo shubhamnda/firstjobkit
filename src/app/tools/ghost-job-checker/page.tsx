@@ -4,7 +4,7 @@ import { GhostJobChecker } from "@/components/tools/ghost-job-checker/GhostJobCh
 import { toolMeta } from "@/lib/seo";
 
 export const metadata: Metadata = toolMeta("ghost-job-checker", {
-  description: "Paste a job link to see how long it has been listed and whether the company lists the same role many times, and check the text for ghost job signs. Free, in your browser.",
+  description: "Ghost job checker: paste a link to see how long a job has been listed and if the company lists the role many times, and check the text for warning signs. Free.",
 });
 
 export default function Page() {

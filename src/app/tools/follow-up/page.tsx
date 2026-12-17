@@ -4,7 +4,7 @@ import { FollowUp } from "@/components/tools/follow-up/FollowUp";
 import { toolMeta } from "@/lib/seo";
 
 export const metadata: Metadata = toolMeta("follow-up", {
-  description: "Know when to follow up after applying, after an interview, after a referral request or before an offer deadline, with the emails ready and a calendar file. Free, in your browser.",
+  description: "When to send a follow-up email after applying, an interview or a referral request: dates in working days, emails ready to copy and calendar reminders. Free.",
 });
 
 export default function Page() {

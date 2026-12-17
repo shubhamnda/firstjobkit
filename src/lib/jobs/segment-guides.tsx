@@ -36,6 +36,11 @@ const india: SegmentGuide = {
         work out your monthly pay with the {inHand}; a CTC figure includes parts you never receive each month.
       </p>
       <p>
+        Not sure where to start? See the <Link href="/guides/companies-hiring-most-in-india/">companies with the most open jobs in India</Link>,{" "}
+        the <Link href="/guides/skills-in-demand-india/">skills India posts ask for most</Link> and{" "}
+        <Link href="/guides/remote-jobs-open-to-india/">how many remote jobs accept people in India</Link>.
+      </p>
+      <p>
         A real employer never asks for a fee for training, a laptop or “registration”. If a message does, check it with the{" "}
         {scam} and read our list of {redFlags}.
       </p>
@@ -88,12 +93,48 @@ const remoteInternships: SegmentGuide = {
     <>
       <p>
         A remote internship can still be limited to one country or time zone because of payroll and tax rules. The location
-        under each title shows where the company can hire; “Remote” with a country name means remote within that country.
+        under each title shows where the company can hire; “Remote” with a country name means remote within that country. In India? See{" "}
+        <Link href="/guides/remote-jobs-open-to-india/">which remote jobs are open to you</Link>.
       </p>
       <p>
         Remote teams hire on written work, so a clear resume, a short note on what you built and a link that works matter
         more than usual. Remote “internships” that charge a fee or pay only in certificates are a common scam; check any
         offer with the {scam}.
+      </p>
+    </>
+  ),
+};
+
+const remoteJobs: SegmentGuide = {
+  heading: "What “remote” means on this list",
+  body: (
+    <>
+      <p>
+        Most remote jobs are limited to one country or region because of payroll and tax rules. The location under each title
+        shows where the company can hire. If it says only “Remote”, read the whole post before you apply: the limit is often in
+        the last lines.
+      </p>
+      <p>
+        In India? We counted <Link href="/guides/remote-jobs-open-to-india/">how many remote jobs are open to you</Link>, and
+        the <Link href="/jobs/remote-jobs-in-india/">remote jobs in India</Link> page lists them.
+      </p>
+    </>
+  ),
+};
+
+const remoteIndia: SegmentGuide = {
+  heading: "About these remote jobs",
+  body: (
+    <>
+      <p>
+        Every job here names India, alone or with other countries, as a place you can work from. Some are with Indian
+        companies. Others are with foreign companies that hire through an India office, through a partner that employs you
+        on their behalf, or as a contractor. Ask which one it is before you accept, because PF, leave and tax depend on it.
+      </p>
+      <p>
+        Read <Link href="/guides/remote-jobs-open-to-india/">how to tell if a remote job is open to India</Link> for what labels such as
+        “Remote US” and “Worldwide” mean, with a message you can send the recruiter. If anyone asks for a fee or a deposit, check the
+        message with the {scam}.
       </p>
     </>
   ),
@@ -194,6 +235,8 @@ export const SEGMENT_GUIDES: Record<string, SegmentGuide> = {
   "jobs-in-india": india,
   "fresher-jobs-in-india": freshersIndia,
   "internships-in-india": internshipsIndia,
+  "remote-jobs": remoteJobs,
+  "remote-jobs-in-india": remoteIndia,
   "remote-internships": remoteInternships,
   "remote-entry-level-jobs": remoteInternships,
   "entry-level-software-jobs": softwareEarly,

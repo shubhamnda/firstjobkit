@@ -87,6 +87,7 @@ export const SEGMENTS: Segment[] = [
   { slug: "finance-internships", name: "Finance internships", short: "finance internships", group: "Popular", filters: cat("finance", "internship") },
   { slug: "remote-internships", name: "Remote internships", short: "remote internships", group: "Popular", filters: { lv: ["internship"], w: ["remote"] } },
   { slug: "remote-entry-level-jobs", name: "Remote entry-level jobs and internships", short: "remote early-career jobs", group: "Popular", filters: { lv: early, w: ["remote"] } },
+  { slug: "remote-jobs-in-india", name: "Remote jobs in India", short: "remote jobs in India", group: "Popular", filters: { w: ["remote"], r: ["india"] } },
   { slug: "internships-in-india", name: "Internships in India", short: "internships in India", group: "Popular", filters: { lv: ["internship"], r: ["india"] } },
   { slug: "fresher-jobs-in-india", name: "Fresher jobs and internships in India", short: "fresher jobs in India", group: "Popular", filters: { lv: early, r: ["india"] } },
   { slug: "fresher-jobs-in-bangalore", name: "Fresher jobs and internships in Bengaluru", short: "fresher jobs in Bengaluru", group: "City", filters: { lv: early, r: ["india"], q: "bengaluru" } },

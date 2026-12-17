@@ -306,7 +306,7 @@ function Results({ result, meta, marginal, s }: { result: Result; meta: CountryM
                 )}
                 {b.gratuity > 0 && (
                   <tr>
-                    <th scope="row">Gratuity (paid after five years)</th>
+                    <th scope="row">Gratuity (usually paid after five years)</th>
                     <td>−{money(b.gratuity)}</td>
                     <td>−{money(b.gratuity / 12)}</td>
                   </tr>

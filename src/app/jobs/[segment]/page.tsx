@@ -9,7 +9,7 @@ import { jobShare } from "@/lib/jobs/share";
 import { SEGMENTS, segmentBySlug, segmentFilters } from "@/lib/jobs/segments";
 import { readSegment } from "@/lib/jobs/showcase";
 import { EARLY_LEVELS } from "@/lib/jobs/schema";
-import { absUrl, pageMeta } from "@/lib/seo";
+import { absUrl, fitTitle, pageMeta } from "@/lib/seo";
 import { JsonLd, ORG_ID, WEBSITE_ID, breadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { SEGMENT_GUIDES } from "@/lib/jobs/segment-guides";
 import { listJoin, segmentInsights } from "@/lib/jobs/segment-insights";
@@ -60,8 +60,9 @@ export async function generateMetadata({ params }: { params: Promise<{ segment: 
   if (!d) return {};
   const n = d.total;
   const count = n > 0 ? `${n.toLocaleString("en")} open ` : "";
+  const title = `${d.seg.name}${n > 0 ? ` (${n.toLocaleString("en")} open)` : ""}`;
   return pageMeta(`/jobs/${segment}/`, {
-    title: `${d.seg.name}${n > 0 ? ` (${n.toLocaleString("en")} open)` : ""}: updated daily`,
+    title: fitTitle(`${title}: updated daily`, title),
     description: `Find ${count}${d.seg.short} for free, from ${d.companies > 0 ? `${d.companies.toLocaleString("en")} companies’ ` : ""}own career pages. Updated every day. No sign-up and no fees, ever.`,
     image: `jobs-${segment}`,
   });

@@ -5,7 +5,7 @@ import { toolMeta } from "@/lib/seo";
 
 export const metadata: Metadata = toolMeta("aptitude-practice", {
   description:
-    "Timed practice for online aptitude and placement tests: quantitative, logical reasoning and verbal questions with worked explanations, topic scores and a retry of wrong answers. Free, in your browser.",
+    "Free aptitude test practice with a timer: quantitative, logical reasoning and verbal questions, worked explanations, topic scores and a retry of wrong answers.",
 });
 
 export default function Page() {

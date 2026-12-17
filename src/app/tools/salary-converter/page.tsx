@@ -4,7 +4,7 @@ import { SalaryConverter } from "@/components/tools/salary-converter/SalaryConve
 import { toolMeta } from "@/lib/seo";
 
 export const metadata: Metadata = toolMeta("salary-converter", {
-  description: "Convert hourly, weekly, monthly and yearly pay, internship stipends and India LPA. Free, in your browser.",
+  description: "Convert LPA to monthly salary or monthly pay to LPA, plus hourly, weekly and yearly pay and internship stipends. Free, no sign-up.",
 });
 
 export default function Page() {

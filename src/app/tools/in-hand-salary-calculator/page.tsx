@@ -15,7 +15,7 @@ const PATH = "/tools/in-hand-salary-calculator/";
 
 export const metadata: Metadata = {
   ...pageMeta(PATH, {
-    title: "In-hand salary and CTC calculator India: monthly take-home (FY 2026-27)",
+    title: "In-hand salary and CTC calculator India: monthly pay (FY 2026-27)",
     description: "Turn a CTC or LPA offer into monthly in-hand salary for FY 2026-27: income tax, PF, professional tax and gratuity, new or old regime. Free, no sign-up.",
     image: "take-home-pay",
   }),
@@ -64,7 +64,7 @@ export default function Page() {
     <ToolShell
       slug="take-home-pay"
       path={PATH}
-      checked="2026-12-09"
+      checked="2026-12-17"
       summary={
         <p>
           The FirstJobKit in-hand salary calculator turns a CTC or LPA offer into monthly take-home pay for FY 2026-27,
@@ -118,7 +118,7 @@ export default function Page() {
             </li>
             <li>
               <strong>Gratuity:</strong> about {(GRATUITY_RATE * 100).toFixed(2)}% of basic pay, set aside by the employer and
-              paid only after five years of service. See yours in the{" "}
+              paid only if you stay long enough: usually five years, or one year on a fixed-term contract. See yours in the{" "}
               <Link href="/tools/gratuity-calculator/">gratuity calculator</Link>.
             </li>
             <li>
@@ -158,6 +158,10 @@ export default function Page() {
           </p>
 
           <h2>Comparing two offers?</h2>
+          <p>
+            For one offer worked through line by line in both tax regimes, read{" "}
+            <Link href="/guides/12-lpa-in-hand-salary/">12 LPA in-hand salary</Link>.
+          </p>
           <p>
             Put both side by side in the <Link href="/tools/offer-compare/">offer comparison calculator</Link>, check the
             letter for bonds and notice periods with the <Link href="/tools/offer-letter-check/">offer letter check</Link>,

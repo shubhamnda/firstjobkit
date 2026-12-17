@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ToolShell } from "@/components/tool/ToolShell";
-import { pageMeta } from "@/lib/seo";
+import { fitTitle, pageMeta } from "@/lib/seo";
 import { DIFFICULTY_NAME, QUESTIONS, typeName } from "@/lib/tools/interview-questions/data";
 import { ROLE_PAGES } from "@/lib/tools/interview-questions/roles";
 
@@ -28,8 +28,8 @@ export async function generateMetadata({ params }: { params: Promise<{ role: str
   const d = load((await params).role);
   if (!d) return {};
   return pageMeta(`/tools/interview-questions/${d.role.slug}/`, {
-    title: `${d.role.title}: ${d.questions.length} with what to cover`,
-    description: `${d.questions.length} interview questions for ${d.role.who}, each with what the interviewer is checking, what a good answer covers and the mistake to avoid. Free.`,
+    title: fitTitle(`${d.role.title}: ${d.questions.length} with what to cover`, `${d.role.title}: what to cover`),
+    description: `${d.questions.length} interview questions for ${d.role.who}, each with what the interviewer is checking, what to cover and the mistake to avoid. Free.`,
     image: "interview-questions",
   });
 }

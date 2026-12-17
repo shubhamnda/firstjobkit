@@ -5,7 +5,7 @@ import { toolMeta } from "@/lib/seo";
 
 export const metadata: Metadata = toolMeta("email-pattern", {
   description:
-    "Enter a recruiter's or hiring manager's name and the company website to list the work email formats companies commonly use, most common first, with a short email to send. Free, in your browser.",
+    "Work email format finder: enter a recruiter's name and company website to list likely addresses, most common format first, with a short email to send. Free.",
 });
 
 export default function Page() {

@@ -102,7 +102,7 @@ export function CountryOptions({ s, update }: { s: PayState; update: Update }) {
             value={s.in.pf}
             options={[
               { value: "full", label: "12% of full basic pay" },
-              { value: "capped", label: "12% of basic up to ₹15,000 a month" },
+              { value: "capped", label: "12% of basic up to ₹25,000 a month" },
               { value: "none", label: "No PF" },
             ]}
             onChange={(pf) => update("in", { pf })}
@@ -114,7 +114,7 @@ export function CountryOptions({ s, update }: { s: PayState; update: Update }) {
                 label="CTC includes gratuity"
                 checked={s.in.gratuityInCtc}
                 onChange={(gratuityInCtc) => update("in", { gratuityInCtc })}
-                hint="4.81% of basic, paid only if you stay five years."
+                hint="4.81% of basic, paid only if you stay, usually for five years."
               />
               <NumberField
                 label="Variable or performance pay in the CTC"

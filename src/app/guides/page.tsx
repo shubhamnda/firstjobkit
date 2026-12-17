@@ -6,13 +6,13 @@ import { GUIDES } from "@/lib/guides";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta("/guides/", {
-  title: "Job search guides for freshers",
-  description: "Plain guides for a first job search: the best job sites in India, fake job offer red flags, salary negotiation, ghost jobs, visas and PF rules.",
+  title: "Job search guides: hiring data, salaries, scams and visas",
+  description: "Plain guides for your job search: who is hiring in India, skills in demand, remote jobs, in-hand salary, job scams, negotiation, visas and PF rules.",
 });
 
 export default function GuidesPage() {
   return (
-    <TextPage title="Job search guides" lead="Short, plain answers to the questions that come up in a first job search, each with the free tools that act on it.">
+    <TextPage title="Job search guides" lead="Short, plain answers to the questions that come up in a job search, at any level, each with the free tools that act on it.">
       <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Guides", path: "/guides/" }])} />
       <ul>
         {GUIDES.map((g) => (
@@ -24,8 +24,8 @@ export default function GuidesPage() {
         ))}
       </ul>
       <p>
-        Looking for jobs instead? Start with <Link href="/jobs/fresher-jobs-in-india/">fresher jobs in India</Link> or the{" "}
-        <Link href="/jobs/">full job search</Link>.
+        Looking for jobs instead? Start with <Link href="/jobs/jobs-in-india/">jobs in India</Link>,{" "}
+        <Link href="/jobs/fresher-jobs-in-india/">fresher jobs</Link> or the <Link href="/jobs/">full job search</Link>.
       </p>
     </TextPage>
   );

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { FavoritesView } from "@/components/you/FavoritesView";
 import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = { ...pageMeta("/favorites/", { title: "Favorites", description: "Your starred tools and saved jobs." }), robots: { index: false, follow: true } };
+export const metadata: Metadata = { ...pageMeta("/favorites/", { title: "Favorites", description: "Your starred FirstJobKit tools and saved jobs in one place, kept in this browser only." }), robots: { index: false, follow: true } };
 
 export default function FavoritesPage() {
   return (
