@@ -223,10 +223,26 @@ jobs:
           node -e 'process.stdout.write(JSON.stringify({ SUGGEST_KEY: process.env.SUGGEST_KEY }))' > "$file"
           npx --yes wrangler@4 deploy --secrets-file "$file"
 
-      # Bing's index feeds ChatGPT search and Copilot: tell it about every page after each deploy
+      # Bing's index feeds ChatGPT search and Copilot: tell it which pages changed in this deploy.
+      # The fingerprints of the last ping live in their own cache, apart from the crawler's.
+      - name: Restore IndexNow fingerprints
+        uses: actions/cache/restore@v4
+        with:
+          path: pipeline/.cache/indexnow.json
+          key: indexnow-${{ github.run_id }}
+          restore-keys: indexnow-
+
       - name: Ping IndexNow
         continue-on-error: true
         run: node pipeline/indexnow.mjs out/sitemap.xml
+
+      - name: Save IndexNow fingerprints
+        if: hashFiles('pipeline/.cache/indexnow.json') != ''
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: pipeline/.cache/indexnow.json
+          key: indexnow-${{ github.run_id }}
 
       - name: Upload crawl report
         if: always()
