@@ -17,10 +17,12 @@ import {
   Settings,
   Star,
   Sun,
+  Users,
   X,
 } from "lucide-react";
 import { GROUPS, toolBySlug, toolsInGroup } from "@/lib/tools";
 import { SITE } from "@/lib/site";
+import { visitsLabel } from "@/lib/visits";
 import { applyTheme, useTheme } from "@/lib/prefs";
 import { useLocalStorage } from "@/lib/useLocalStorage";
 import { GROUP_COLOUR, GROUP_ICON, IconTile } from "./icons";
@@ -212,6 +214,9 @@ export function AppShell({ children, jobsTotal }: { children: React.ReactNode; j
             <button type="button" className="icon-btn top__search" aria-label="Search tools and jobs" onClick={() => setPalette(true)}>
               <Search size={19} />
             </button>
+            <span className="top__visits" title="From Cloudflare analytics">
+              <Users size={17} aria-hidden="true" /> {visitsLabel()} visitors so far
+            </span>
             <a href={SITE.coffee} className="icon-btn top__coffee" aria-label="Buy me a coffee" title="Buy me a coffee" target="_blank" rel="noopener">
               <Coffee size={19} />
             </a>

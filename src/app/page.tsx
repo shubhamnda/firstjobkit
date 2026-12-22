@@ -83,8 +83,8 @@ export default async function HomePage() {
                   </>
                 )}
               </span>
-              <span className={s.fact}>
-                <Users size={17} aria-hidden="true" /> {visitsLabel()} visits so far
+              <span className={`${s.fact} ${s.visitsFact}`}>
+                <Users size={17} aria-hidden="true" /> {visitsLabel()} visitors so far
               </span>
             </div>
 

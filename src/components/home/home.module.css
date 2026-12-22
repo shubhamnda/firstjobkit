@@ -22,6 +22,9 @@
   display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; border-radius: 999px;
   background: rgb(255 255 255 / .75); font: 600 15px/1 var(--font-text);
 }
+/* the top bar shows the visits from 700px up; below that it stays here in the hero */
+.visitsFact { display: none; }
+@media (max-width: 699px) { .visitsFact { display: inline-flex; } }
 .h1 {
   font: 800 clamp(46px, 5vw, 92px)/0.95 var(--font-display); letter-spacing: -0.05em; color: var(--hero-ink);
   font-variation-settings: "opsz" 96; max-width: 11ch;

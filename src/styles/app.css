@@ -183,6 +183,11 @@ html[data-theme="dark"] .ico-tile { background: color-mix(in oklab, var(--g) 24%
 }
 .icon-btn:hover { border-color: color-mix(in oklab, var(--ink) 30%, transparent); }
 .icon-btn:active { transform: scale(.96); }
+.top__visits {
+  display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; flex: none; white-space: nowrap;
+  border-radius: 12px; background: var(--lime); color: var(--hero-ink); font: 700 15px/1 var(--font-text);
+}
+@media (max-width: 699px) { .top__visits { display: none; } }
 .top__coffee { background: var(--coral); border-color: transparent; color: var(--hero-ink); }
 .top__coffee:hover { border-color: transparent; background: color-mix(in oklab, var(--coral) 85%, white); }
 
