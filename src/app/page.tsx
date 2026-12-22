@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Briefcase, ChevronDown, Wrench } from "lucide-react";
+import { Briefcase, ChevronDown, Users, Wrench } from "lucide-react";
 import { readCrawl, readPlaces, pickShowcase } from "@/lib/jobs/showcase";
 import { EARLY_PARAM } from "@/lib/jobs/places";
 import { SEGMENTS } from "@/lib/jobs/segments";
@@ -19,6 +19,7 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import { JsonLd, faqJsonLd } from "@/components/seo/JsonLd";
 import { SITE } from "@/lib/site";
+import { visitsLabel } from "@/lib/visits";
 
 export const metadata: Metadata = pageMeta("/", {
   title: `${SITE.name}: Free job search + ${TOOLS.length} career tools, no sign-up`,
@@ -81,6 +82,9 @@ export default async function HomePage() {
                     <Wrench size={17} aria-hidden="true" /> {TOOLS.length} free tools
                   </>
                 )}
+              </span>
+              <span className={s.fact}>
+                <Users size={17} aria-hidden="true" /> {visitsLabel()} visits so far
               </span>
             </div>
 
