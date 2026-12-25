@@ -1,0 +1,7 @@
+# Cloudflare static-asset redirects (copied to out/_redirects by the build).
+# Job pages merged into another because they listed nearly the same jobs (see MERGED_SEGMENTS in
+# src/lib/jobs/segments.ts).
+/jobs/jobs-in-north-america/ /jobs/jobs-in-united-states/ 301
+/jobs/jobs-in-north-america /jobs/jobs-in-united-states/ 301
+/jobs/jobs-in-uk-ireland/ /jobs/jobs-in-united-kingdom/ 301
+/jobs/jobs-in-uk-ireland /jobs/jobs-in-united-kingdom/ 301

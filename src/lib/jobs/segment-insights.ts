@@ -1,4 +1,4 @@
-import type { CompactJob } from "./schema";
+import type { CompactJob, Level } from "./schema";
 
 /**
  * Plain facts about the newest jobs on a landing page: where they are, who posts the most, how many
@@ -16,6 +16,12 @@ export interface SegmentInsights {
   asksYears: number;
   /** posted in the 7 days before `asOf` */
   lastWeek: number;
+  /** the skill tags these postings mention most (lowercase tags, most common first) */
+  skills: string[];
+  /** levels with their counts, most common first */
+  levels: [Level, number][];
+  /** postings that say they sponsor a visa */
+  visa: number;
 }
 
 function top(values: string[], k: number): string[] {
@@ -35,6 +41,12 @@ export function placeOf(l: string): string {
   return first.length > 32 ? "" : first;
 }
 
+function levelCounts(jobs: CompactJob[]): [Level, number][] {
+  const count = new Map<Level, number>();
+  for (const j of jobs) count.set(j.lv, (count.get(j.lv) ?? 0) + 1);
+  return [...count.entries()].sort((a, b) => b[1] - a[1]);
+}
+
 export function segmentInsights(jobs: CompactJob[], asOf: Date): SegmentInsights {
   const weekAgo = new Date(asOf.getTime() - 7 * 864e5).toISOString().slice(0, 10);
   return {
@@ -46,6 +58,9 @@ export function segmentInsights(jobs: CompactJob[], asOf: Date): SegmentInsights
     salary: jobs.filter((j) => !!j.sa).length,
     asksYears: jobs.filter((j) => (j.y ?? 0) >= 2).length,
     lastWeek: jobs.filter((j) => j.d >= weekAgo).length,
+    skills: top(jobs.flatMap((j) => j.k ?? []), 6),
+    levels: levelCounts(jobs),
+    visa: jobs.filter((j) => j.v === "yes").length,
   };
 }
 

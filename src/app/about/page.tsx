@@ -25,6 +25,16 @@ export default function AboutPage() {
         a number looks off or something is missing, tell me on <a href={SITE.contact.x} target="_blank" rel="noopener">X ({SITE.contact.xHandle})</a>.
         Money tools list the official sources they follow, and each shows the date its figures were last checked.
       </p>
+      <p>
+        FirstJobKit is also listed on{" "}
+        {SITE.listings.map((l, i) => (
+          <span key={l.href}>
+            {i > 0 && (i === SITE.listings.length - 1 ? " and " : ", ")}
+            <a href={l.href} target="_blank" rel="noopener">{l.name}</a>
+          </span>
+        ))}
+        , where you can leave a review or follow new features.
+      </p>
       <h2>Where the jobs come from</h2>
       <p>
         Each day a crawler reads the public job boards that companies publish through their hiring systems, such as

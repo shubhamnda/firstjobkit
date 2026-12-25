@@ -13,8 +13,8 @@ export function ogImage(key: string) {
   return { url: absUrl(`/og/${key}.png`), width: 1200, height: 630, alt: SITE.name };
 }
 
-/** Longest document title we use: search results cut longer ones off. */
-const TITLE_MAX = 70;
+/** Longest document title we use: Google cuts titles off at about 60 characters (600px) on desktop. */
+const TITLE_MAX = 60;
 const BRAND_SUFFIX = ` · ${SITE.name}`;
 
 /** The first wording that fits a document title without the site name, else the last (shortest) one. */
@@ -64,17 +64,17 @@ export function pageMeta(
  */
 export const TOOL_SEO_TITLE: Record<string, string> = {
   "resume-builder": "Free resume builder: ATS-friendly PDF, no sign-up",
-  "ats-checker": "Free ATS score checker: score your resume against a job description",
-  "pdf-ats-test": "ATS resume PDF test: see what applicant tracking systems read",
+  "ats-checker": "Free ATS score checker: match your resume to a job post",
+  "pdf-ats-test": "ATS resume PDF test: see what tracking systems read",
   "bullet-checker": "Resume bullet point checker with action verbs and fixes",
-  "job-decoder": "Job description analyzer: must-haves, years asked and red flags",
+  "job-decoder": "Job description analyzer: must-haves and red flags",
   "cover-letter": "Free cover letter generator: short, specific, no sign-up",
   "outreach-messages": "Referral request and cold email templates for jobs",
   "follow-up": "Job application follow-up email planner and templates",
   "answer-bank": "Answers to common job application questions",
   "linkedin-headline": "LinkedIn headline and summary generator",
   tracker: "Free job application tracker: board, reminders, CSV export",
-  "interview-questions": "Interview questions and answers: 167 questions with what to cover",
+  "interview-questions": "Interview questions and answers: 167 with what to cover",
   "star-stories": "STAR method answer builder for behavioural interviews",
   "mock-interview": "Free mock interview practice with a timer, private",
   "questions-to-ask": "Questions to ask at the end of an interview",
@@ -82,20 +82,20 @@ export const TOOL_SEO_TITLE: Record<string, string> = {
   "offer-compare": "Job offer comparison calculator: CTC, bonus and benefits",
   "salary-converter": "Salary converter: LPA to monthly, hourly to yearly",
   "salary-hike-calculator": "Salary hike calculator: new CTC, hike % and in-hand pay",
-  "gratuity-calculator": "Gratuity calculator India: formula, eligibility and tax-free limit",
+  "gratuity-calculator": "Gratuity calculator India: formula and tax-free limit",
   "pf-calculator": "PF calculator: monthly EPF and balance at retirement (8.25%)",
   "negotiation-script": "Salary negotiation email and phone script",
   "scam-checker": "Fake job offer checker: spot job scams before you pay",
   "offer-letter-check": "Offer letter format: sample letter and a free clause checker",
   "jd-keywords": "Compare job descriptions: keywords shared across job posts",
   "skills-in-demand": "Skills in demand: what today's job posts ask for, by role",
-  "company-hiring": "Is this company hiring? Open roles by level, location and date",
+  "company-hiring": "Is this company hiring? Open roles by level and location",
   "email-pattern": "Work email format finder: likely recruiter email addresses",
   "github-readme": "GitHub profile README generator: clean and professional",
-  "tell-me-about-yourself": "Self introduction for interview: samples for freshers and a builder",
-  "aptitude-practice": "Free aptitude test practice: quant, reasoning and verbal with answers",
+  "tell-me-about-yourself": "Self introduction for interview: samples and a builder",
+  "aptitude-practice": "Free aptitude practice: quant, reasoning and verbal",
   "offer-reply": "Job offer acceptance, decline and extension email templates",
-  "resignation-letter": "Resignation letter format: 3 samples and a notice period calculator",
+  "resignation-letter": "Resignation letter format: 3 samples and notice calculator",
   "joining-documents": "Joining documents checklist for a new job, by country",
   "ghost-job-checker": "Ghost job checker: how long has this job been posted?",
 };

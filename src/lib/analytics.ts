@@ -13,7 +13,12 @@ const CONSENT_REGIONS = [
 
 export const ANALYTICS_OPT_KEY = "firstjobkit:analytics";
 
-/** The inline <head> script: decides whether to load gtag.js, then configures it. */
+/**
+ * The inline <head> script: decides whether to load gtag.js, then configures it. Calls queue in
+ * dataLayer at once (the page view included); gtag.js itself (about 190 KB) is fetched only after the
+ * page has loaded and the browser is idle, or at the first tap, key or scroll, so it never competes
+ * with the page's own files.
+ */
 export function analyticsScript(id: string): string {
   const denied = { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" };
   return `(function(){try{
@@ -25,8 +30,12 @@ gtag("consent","default",${JSON.stringify({ ...denied, analytics_storage: "denie
 gtag("consent","default",${JSON.stringify({ ...denied, analytics_storage: "granted" })});
 gtag("set",{allow_google_signals:false,allow_ad_personalization_signals:false});
 gtag("js",new Date());gtag("config",${JSON.stringify(id)});
+var done=false;function load(){if(done)return;done=true;
 var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+encodeURIComponent(${JSON.stringify(id)});
-document.head.appendChild(s);
+document.head.appendChild(s);}
+function idle(){if(w.requestIdleCallback)w.requestIdleCallback(load,{timeout:3000});else setTimeout(load,1500);}
+if(document.readyState==="complete")idle();else w.addEventListener("load",idle,{once:true});
+["pointerdown","keydown","scroll"].forEach(function(e){w.addEventListener(e,load,{once:true,passive:true});});
 }catch(e){}})();`;
 }
 

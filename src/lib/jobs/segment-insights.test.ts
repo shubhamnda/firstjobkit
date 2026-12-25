@@ -34,6 +34,18 @@ test("segment insights count places, companies and work modes", () => {
   assert.equal(x.lastWeek, 2);
 });
 
+test("segment insights name the common skills, levels and visa offers", () => {
+  const jobs = [
+    job({ k: ["python", "sql"], lv: "entry", v: "yes" }),
+    job({ k: ["python", "aws"], lv: "entry" }),
+    job({ k: ["sql", "python"], lv: "senior" }),
+  ];
+  const x = segmentInsights(jobs, new Date("2026-12-14T00:00:00Z"));
+  assert.deepEqual(x.skills, ["python", "sql"]);
+  assert.deepEqual(x.levels, [["entry", 2], ["senior", 1]]);
+  assert.equal(x.visa, 1);
+});
+
 test("listJoin", () => {
   assert.equal(listJoin(["a"]), "a");
   assert.equal(listJoin(["a", "b", "c"]), "a, b and c");

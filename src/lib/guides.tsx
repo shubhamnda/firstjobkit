@@ -9,6 +9,8 @@ export interface Guide {
   slug: string;
   /** h1 and title */
   title: string;
+  /** a shorter document title when `title` is over 60 characters (search results cut it off) */
+  seoTitle?: string;
   /** meta description, under 155 characters */
   description: string;
   /** one or two sentences under the h1 */
@@ -208,6 +210,7 @@ export const GUIDES: Guide[] = [
   {
     slug: "ghost-jobs",
     title: "Ghost jobs: what they are and how to avoid wasting applications",
+    seoTitle: "Ghost jobs: what they are and how to avoid them",
     description: "Ghost jobs are postings a company is not actively filling. How to spot one, why companies leave them up, and where to spend your applications instead.",
     lead: "Why some job posts stay up for months with no one hired, how to tell, and how to put your time into openings that are live.",
     published: "2026-12-14",
@@ -251,6 +254,7 @@ export const GUIDES: Guide[] = [
   {
     slug: "visa-sponsorship-for-new-grads",
     title: "Visa sponsorship for new graduates: US, UK, Canada and Germany",
+    seoTitle: "Visa sponsorship for new grads: US, UK, Canada, Germany",
     description: "How new graduates get work visas in the US, UK, Canada and Germany: post-study work routes, employer sponsorship, and how to find jobs that sponsor.",
     lead: "The main ways a new graduate can work abroad after studying or from India, explained simply, with links to the official pages to check before you apply.",
     published: "2026-12-14",
@@ -307,6 +311,7 @@ export const GUIDES: Guide[] = [
   {
     slug: "pf-withdrawal-rules",
     title: "PF withdrawal rules after leaving a job (checked December 2026)",
+    seoTitle: "PF withdrawal rules after leaving a job (December 2026)",
     description: "When you can withdraw your EPF after leaving a job or losing work, what changed in 2026, and why transferring PF to a new employer is usually better.",
     lead: "What you can withdraw from EPF after a job ends, what was reported to change in 2026, and when to transfer instead.",
     published: "2026-12-14",

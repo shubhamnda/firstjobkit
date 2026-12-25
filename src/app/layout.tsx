@@ -17,7 +17,7 @@ const dmMono = DM_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: `${SITE.name}: ${SITE.tagline}`, template: `%s · ${SITE.name}` },
+  title: { default: `${SITE.name}: free job search and job search tools`, template: `%s · ${SITE.name}` },
   description: SITE.description,
   applicationName: SITE.name,
   keywords: ["find jobs for free", "job search", "jobs", "remote jobs", "internships", "entry level jobs", "fresher jobs", "free resume builder", "ATS resume checker", "interview questions", "salary calculator", "job scam checker"],

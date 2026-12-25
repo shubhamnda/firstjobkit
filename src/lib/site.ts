@@ -13,7 +13,12 @@ export const SITE = {
     xHandle: "@_Shubham_2004",
   },
   /** public profiles of the site, for search engines (schema.org sameAs). Add each new one here. */
-  profiles: ["https://x.com/_Shubham_2004"],
+  profiles: ["https://x.com/_Shubham_2004", "https://www.producthunt.com/products/firstjobkit", "https://weeklygoat.com/p/firstjobkit"],
+  /** launch pages that list the site, linked from /about */
+  listings: [
+    { name: "Product Hunt", href: "https://www.producthunt.com/products/firstjobkit" },
+    { name: "Weekly GOAT", href: "https://weeklygoat.com/p/firstjobkit" },
+  ],
   /** Google Analytics 4 measurement ID (public). Set NEXT_PUBLIC_GA_ID="" at build time to turn analytics off. */
   analyticsId: process.env.NEXT_PUBLIC_GA_ID ?? "G-WK9K2BVZ28",
   /** tips from people the site helped */

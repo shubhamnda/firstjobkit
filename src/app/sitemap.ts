@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { GUIDES } from "@/lib/guides";
-import { SEGMENTS } from "@/lib/jobs/segments";
+import { MIN_INDEXED_JOBS, SEGMENTS } from "@/lib/jobs/segments";
 import { readCrawl, readSegment } from "@/lib/jobs/showcase";
 import { absUrl } from "@/lib/seo";
 import { TOOLS } from "@/lib/tools";
@@ -8,8 +8,8 @@ import { ROLE_PAGES } from "@/lib/tools/interview-questions/roles";
 
 export const dynamic = "force-static";
 
-/** A job landing page goes in the sitemap only when it has enough jobs to be worth a visit. */
-const MIN_SEGMENT_JOBS = 10;
+/** A job landing page goes in the sitemap only when it has enough jobs to be worth a visit (the page itself is noindex below that). */
+const MIN_SEGMENT_JOBS = MIN_INDEXED_JOBS;
 
 /**
  * lastmod only where it is true: the crawl date for pages built from the jobs, the written date for

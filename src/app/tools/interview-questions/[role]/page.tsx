@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ role: str
   const d = load((await params).role);
   if (!d) return {};
   return pageMeta(`/tools/interview-questions/${d.role.slug}/`, {
-    title: fitTitle(`${d.role.title}: ${d.questions.length} with what to cover`, `${d.role.title}: what to cover`),
+    title: fitTitle(`${d.role.title}: ${d.questions.length} with what to cover`, `${d.role.title}: what to cover`, d.role.title),
     description: `${d.questions.length} interview questions for ${d.role.who}, each with what the interviewer is checking, what to cover and the mistake to avoid. Free.`,
     image: "interview-questions",
   });

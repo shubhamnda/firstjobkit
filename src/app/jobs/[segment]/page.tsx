@@ -6,13 +6,14 @@ import { filtersToParams } from "@/lib/jobs/filter";
 import { asksExperience } from "@/lib/jobs/index-format";
 import { LEVEL_LABEL, MODE_LABEL, formatSalary } from "@/lib/jobs/labels";
 import { jobShare } from "@/lib/jobs/share";
-import { SEGMENTS, segmentBySlug, segmentFilters } from "@/lib/jobs/segments";
+import { MIN_INDEXED_JOBS, SEGMENTS, segmentBySlug, segmentFilters } from "@/lib/jobs/segments";
 import { readSegment } from "@/lib/jobs/showcase";
 import { EARLY_LEVELS } from "@/lib/jobs/schema";
 import { absUrl, fitTitle, pageMeta } from "@/lib/seo";
 import { JsonLd, ORG_ID, WEBSITE_ID, breadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { SEGMENT_GUIDES } from "@/lib/jobs/segment-guides";
 import { listJoin, segmentInsights } from "@/lib/jobs/segment-insights";
+import { skillLabel } from "@/lib/tools/skills-in-demand/count";
 import { SegmentLinks } from "@/components/jobs/SegmentLinks";
 import { AskAiButton } from "@/components/jobs/AskAiButton";
 import { ShareButton } from "@/components/jobs/ShareButton";
@@ -61,11 +62,13 @@ export async function generateMetadata({ params }: { params: Promise<{ segment: 
   const n = d.total;
   const count = n > 0 ? `${n.toLocaleString("en")} open ` : "";
   const title = `${d.seg.name}${n > 0 ? ` (${n.toLocaleString("en")} open)` : ""}`;
-  return pageMeta(`/jobs/${segment}/`, {
+  const meta = pageMeta(`/jobs/${segment}/`, {
     title: fitTitle(`${title}: updated daily`, title),
     description: `Find ${count}${d.seg.short} for free, from ${d.companies > 0 ? `${d.companies.toLocaleString("en")} companies’ ` : ""}own career pages. Updated every day. No sign-up and no fees, ever.`,
     image: `jobs-${segment}`,
   });
+  // too few jobs to be a good search result yet: keep the page for visitors, out of the index
+  return d.updated && n < MIN_INDEXED_JOBS ? { ...meta, robots: { index: false, follow: true } } : meta;
 }
 
 export default async function SegmentPage({ params }: { params: Promise<{ segment: string }> }) {
@@ -192,6 +195,14 @@ export default async function SegmentPage({ params }: { params: Promise<{ segmen
                   : "All of them are on-site. "}
                 {x.salary > 0 ? `${x.salary} state a salary or stipend. ` : "None state a salary, so ask about pay early. "}
                 {earlySeg && x.asksYears > 0 ? `${x.asksYears} ask for 2 or more years of experience despite being early-career roles, and are marked.` : ""}
+              </p>
+            )}
+            {x && (x.skills.length > 0 || (seg.group !== "Level" && x.levels.length > 1) || x.visa > 0) && (
+              <p>
+                {x.skills.length > 0 && `The skills these posts mention most are ${listJoin(x.skills.map(skillLabel))}. `}
+                {seg.group !== "Level" && x.levels.length > 1 &&
+                  `By level: ${listJoin(x.levels.slice(0, 3).map(([l, c]) => `${c} ${LEVEL_LABEL[l].toLowerCase()}`))}. `}
+                {x.visa > 0 && `${x.visa} say they sponsor a visa.`}
               </p>
             )}
             {guide?.body}

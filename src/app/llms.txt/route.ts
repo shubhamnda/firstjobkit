@@ -93,6 +93,7 @@ export async function GET() {
     ["Remote jobs open to people in India", "/jobs/remote-jobs-in-india/"],
     ["How many remote jobs name India, and how to tell from a posting", "/guides/remote-jobs-open-to-india/"],
     ["12 LPA in-hand salary, new and old tax regime compared", "/guides/12-lpa-in-hand-salary/"],
+    ...[6, 8, 10, 15, 20].map((x) => [`${x} LPA in-hand salary per month, new and old tax regime compared`, `/guides/${x}-lpa-in-hand-salary/`] as [string, string]),
     ["Fake job offer red flags in India and how to report a job scam", "/guides/fake-job-offer-red-flags/"],
   ];
   for (const [q, p] of uses) a(`- ${q}: ${u(p)}`);

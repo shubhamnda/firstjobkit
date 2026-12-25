@@ -37,9 +37,7 @@ export const SEGMENTS: Segment[] = [
   { slug: "jobs-with-salary", name: "Jobs that show the salary", short: "jobs with salary shown", group: "Work", filters: { salary: true } },
 
   { slug: "jobs-in-india", name: "Jobs in India", short: "jobs in India", group: "Region", filters: reg("india") },
-  { slug: "jobs-in-north-america", name: "Jobs in North America", short: "jobs in North America", group: "Region", filters: reg("north_america") },
   { slug: "jobs-in-europe", name: "Jobs in Europe", short: "jobs in Europe", group: "Region", filters: reg("europe") },
-  { slug: "jobs-in-uk-ireland", name: "Jobs in the UK and Ireland", short: "jobs in the UK and Ireland", group: "Region", filters: reg("uk_ireland") },
   { slug: "jobs-in-asia-pacific", name: "Jobs in Asia Pacific", short: "jobs in Asia Pacific", group: "Region", filters: reg("asia_pacific") },
   { slug: "jobs-in-latin-america", name: "Jobs in Latin America", short: "jobs in Latin America", group: "Region", filters: reg("latin_america") },
   { slug: "jobs-in-middle-east-africa", name: "Jobs in the Middle East and Africa", short: "jobs in the Middle East and Africa", group: "Region", filters: reg("middle_east_africa") },
@@ -99,6 +97,21 @@ export const SEGMENTS: Segment[] = [
   { slug: "graduate-jobs-uk", name: "Graduate jobs in the UK", short: "graduate jobs in the UK", group: "Popular", filters: { lv: early, co: "GB" } },
   { slug: "entry-level-jobs-usa", name: "Entry-level jobs and internships in the US", short: "entry-level jobs in the US", group: "Popular", filters: { lv: early, co: "US" } },
 ];
+
+/**
+ * Pages with fewer open jobs than this carry noindex and stay out of the sitemap: a near-empty list
+ * is a poor search result. They come back on their own once the count grows.
+ */
+export const MIN_INDEXED_JOBS = 30;
+
+/**
+ * Pages merged into another because they listed nearly the same jobs (92-93% of the newest jobs
+ * shared). public/_redirects sends the old address to the new one with a 301; keep both lists in step.
+ */
+export const MERGED_SEGMENTS: Record<string, string> = {
+  "jobs-in-north-america": "jobs-in-united-states",
+  "jobs-in-uk-ireland": "jobs-in-united-kingdom",
+};
 
 export const SEGMENT_GROUPS: Segment["group"][] = ["Popular", "City", "Level", "Work", "Field", "Region", "Country"];
 

@@ -36,7 +36,7 @@ const COUNT = SECTIONS.reduce((n, s) => n + s.questions.length, 0);
 
 export const metadata: Metadata = {
   ...pageMeta(PATH, {
-    title: `Interview questions for freshers: ${COUNT} questions with what to say`,
+    title: `Interview questions for freshers: ${COUNT} with what to say`,
     description: `${COUNT} interview questions for freshers, including "Tell me about yourself", with what the interviewer is checking, what to cover and the mistake to avoid. Free.`,
     image: "interview-questions",
   }),

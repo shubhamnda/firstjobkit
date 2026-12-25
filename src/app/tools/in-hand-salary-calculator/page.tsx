@@ -15,7 +15,7 @@ const PATH = "/tools/in-hand-salary-calculator/";
 
 export const metadata: Metadata = {
   ...pageMeta(PATH, {
-    title: "In-hand salary and CTC calculator India: monthly pay (FY 2026-27)",
+    title: "In-hand salary calculator India: CTC to monthly pay 2026-27",
     description: "Turn a CTC or LPA offer into monthly in-hand salary for FY 2026-27: income tax, PF, professional tax and gratuity, new or old regime. Free, no sign-up.",
     image: "take-home-pay",
   }),
@@ -160,7 +160,14 @@ export default function Page() {
           <h2>Comparing two offers?</h2>
           <p>
             For one offer worked through line by line in both tax regimes, read{" "}
-            <Link href="/guides/12-lpa-in-hand-salary/">12 LPA in-hand salary</Link>.
+            <Link href="/guides/12-lpa-in-hand-salary/">12 LPA in-hand salary</Link>. The same breakdown for other offers:{" "}
+            {[6, 8, 10, 15, 20].map((x, i) => (
+              <span key={x}>
+                {i > 0 && ", "}
+                <Link href={`/guides/${x}-lpa-in-hand-salary/`}>{x} LPA</Link>
+              </span>
+            ))}
+            .
           </p>
           <p>
             Put both side by side in the <Link href="/tools/offer-compare/">offer comparison calculator</Link>, check the

@@ -355,6 +355,7 @@ const share = (x: number, of: number) => `${((x / of) * 100).toFixed(1)}%`;
 const remote: Guide = {
   slug: "remote-jobs-open-to-india",
   title: "Remote jobs open to India: how many exist and how to spot them",
+  seoTitle: "Remote jobs open to India: how many and how to spot them",
   description: `Only ${share(R.india, R.world)} of ${n(R.world)} remote jobs we counted name India as a place to work from. What “Remote”, “Remote US” and “Worldwide” mean, and what to ask.`,
   lead: `“Remote” usually means remote inside one country. We counted ${n(R.world)} remote jobs to see how many accept people in India, then read ${READ.read} posts that do not name a country.`,
   published: "2026-12-17",
@@ -545,6 +546,7 @@ const dipCapped = dip({ pf: "capped" });
 const lpa12: Guide = {
   slug: "12-lpa-in-hand-salary",
   title: "12 LPA in-hand salary per month: new vs old regime (FY 2026-27)",
+  seoTitle: "12 LPA in-hand salary per month (FY 2026-27)",
   description: `A 12 LPA CTC pays about ${inr(base.month)} a month in hand in FY 2026-27, with no income tax in the new regime. Full breakdown, old regime and new PF limit.`,
   lead: "How much of a 12 LPA offer reaches your bank account each month in FY 2026-27, which tax regime pays more, and why two 12 LPA offers can pay different amounts.",
   published: "2026-12-17",
@@ -667,6 +669,16 @@ const lpa12: Guide = {
         rebate falls away faster than pay rises. So when you <L href="/guides/first-salary-negotiation-india/">negotiate</L>, an offer in
         that range is worth no more than one just below it.
       </p>
+      <p>
+        Other offers worked through the same way:{" "}
+        {[6, 8, 10, 15, 20].map((x, i) => (
+          <span key={x}>
+            {i > 0 && ", "}
+            <L href={`/guides/${x}-lpa-in-hand-salary/`}>{x} LPA in hand</L>
+          </span>
+        ))}
+        .
+      </p>
 
       <h2>What to check in a 12 LPA offer letter</h2>
       <p>
@@ -693,4 +705,174 @@ const lpa12: Guide = {
   ],
 };
 
-export const DATA_GUIDES: Guide[] = [hiring, skills, remote, lpa12];
+
+// ---------------------------------------------------------------- 5. more salary levels (one page each)
+
+/** Old-regime deductions (beyond the standard deduction and your PF) at which it charges the same tax as the new regime. */
+function oldTie(lpa: number, newTax: number): number {
+  let lo = 0, hi = lpa * 100_000;
+  if (pay(lpa, { regime: "old" }).incomeTax <= newTax) return 0;
+  for (let i = 0; i < 40; i++) {
+    const mid = (lo + hi) / 2;
+    if (pay(lpa, { regime: "old", otherDeductions: mid }).incomeTax <= newTax) hi = mid;
+    else lo = mid;
+  }
+  return Math.ceil(hi / 1000) * 1000;
+}
+
+function lpaGuide(lpa: number): Guide {
+  const b = pay(lpa);
+  const cap = pay(lpa, { pf: "capped" });
+  const b50 = pay(lpa, { basicPct: 50 });
+  const none = pay(lpa, { pf: "none" });
+  const varAmt = Math.round(lpa * 10_000); // 10% of CTC as variable pay
+  const varPaid = pay(lpa, { variable: varAmt });
+  const varUnpaid = pay(lpa, { variable: varAmt, variablePayoutPct: 0 });
+  const o0 = pay(lpa, { regime: "old" });
+  const o80 = pay(lpa, { regime: "old", otherDeductions: Math.max(0, 150_000 - b.pf) });
+  const oAll = pay(lpa, { regime: "old", otherDeductions: Math.max(0, 150_000 - b.pf) + 25_000 + 192_000 });
+  const capDiffers = Math.round(cap.month) !== Math.round(b.month);
+  const taxFree = b.incomeTax === 0;
+  const tie = oldTie(lpa, b.incomeTax);
+  const bestOld = Math.max(o0.month, o80.month, oAll.month);
+  const slug = `${lpa}-lpa-in-hand-salary`;
+  const lakh = `₹${n(lpa * 100_000)}`;
+  const near = [lpa - 2, lpa - 1, lpa, lpa + 1, lpa + 2].filter((x) => x >= 3 && x !== 12);
+  return {
+    slug,
+    title: `${lpa} LPA in-hand salary per month (FY 2026-27)`,
+    description: `A ${lpa} LPA CTC pays about ${inr(b.month)} a month in hand in FY 2026-27 (new regime, ${taxFree ? "no income tax" : `${inr(b.incomeTax)} tax a year`}). Full breakdown, old regime and PF.`,
+    lead: `How much of a ${lpa} LPA offer reaches your bank account each month in FY 2026-27, ${taxFree ? "why it pays no income tax" : "how much income tax it pays"}, and which tax regime pays more.`,
+    published: "2026-12-25",
+    updated: "2026-12-25",
+    kicker: "Salary",
+    shareTitle: `${lpa} LPA in hand: about ${inr(b.month)} a month`,
+    summary: (
+      <p>
+        A {lpa} LPA CTC gives about {inr(b.month)} a month in hand in FY 2026-27 under the new tax regime, if basic pay is 40% of
+        CTC and PF is cut on full basic pay.{capDiffers ? <> If your employer caps PF at the legal limit, it is about {inr(cap.month)}.</> : null}{" "}
+        {taxFree
+          ? <>Income tax is zero, because the gross salary is under ₹12,75,000.</>
+          : <>Income tax in the new regime is about {inr(b.incomeTax)} a year ({inr(b.incomeTax / 12)} a month).</>}{" "}
+        {bestOld > b.month + 1
+          ? <>The old regime pays more only with large deductions, above about {inr(tie)} on top of PF.</>
+          : <>The old regime does not pay more at this salary with common deductions.</>}
+      </p>
+    ),
+    body: (
+      <>
+        <h2>How much is {lpa} LPA in hand per month?</h2>
+        <p>
+          {lpa} LPA is a cost to company (CTC) of {lakh} a year, or {inr(lpa * 100_000 / 12)} a month. You do not receive all of
+          it, because the CTC includes the employer’s PF and usually gratuity.
+        </p>
+        <Table
+          head={["Part of the CTC", "A year", "A month"]}
+          rows={[
+            ["CTC", inr(lpa * 100_000), inr(lpa * 100_000 / 12)],
+            ["Minus employer’s PF (12% of basic)", inr(b.breakdown.employerPf), inr(b.breakdown.employerPf / 12)],
+            ["Minus gratuity (4.81% of basic)", inr(b.breakdown.gratuity), inr(b.breakdown.gratuity / 12)],
+            [<strong key="g">Gross salary</strong>, <strong key="gy">{inr(b.gross)}</strong>, <strong key="gm">{inr(b.gross / 12)}</strong>],
+            ["Minus your PF (12% of basic)", inr(b.pf), inr(b.pf / 12)],
+            ["Minus professional tax", inr(b.pt), inr(b.pt / 12)],
+            ["Minus income tax, new regime", inr(b.incomeTax), inr(b.incomeTax / 12)],
+            [<strong key="n">In hand</strong>, <strong key="ny">{inr(b.net)}</strong>, <strong key="nm">{inr(b.month)}</strong>],
+          ]}
+        />
+        <p>
+          This uses basic pay of {inr(b.breakdown.basic)} a year (40% of CTC) and ₹2,500 of professional tax, the most a state can
+          charge. Enter your own split in the <L href="/tools/in-hand-salary-calculator/">in-hand salary calculator</L>.
+        </p>
+
+        <h2>Why do two {lpa} LPA offers pay different amounts?</h2>
+        <p>The CTC is the same, but the split is not. Each of these is a {lpa} LPA offer in the new regime:</p>
+        <Table
+          head={["How the offer is built", "In hand a month"]}
+          rows={[
+            ["Basic 40%, PF on full basic", inr(b.month)],
+            ...(capDiffers ? [["Basic 40%, PF capped at the legal limit", inr(cap.month)]] : []),
+            ["Basic 50%, PF on full basic", inr(b50.month)],
+            ["Basic 40%, no PF", inr(none.month)],
+            [`Basic 40%, full PF, and ${inr(varAmt)} of the CTC is variable pay`, `${inr(varUnpaid.month)} in a normal month. ${inr(varPaid.month)} on average if the whole bonus is paid`],
+          ]}
+        />
+        <p>
+          A lower in-hand amount is not always a worse offer. PF is your money, saved with interest: the{" "}
+          <L href="/tools/pf-calculator/">PF calculator</L> shows what it grows to. Variable pay is different, because it may not be
+          paid in full.{capDiffers ? null : <> At this salary basic pay is under the ₹25,000 PF wage limit, so capping PF changes nothing.</>}
+        </p>
+
+        <h2>How much income tax is there on {lpa} LPA?</h2>
+        {taxFree ? (
+          <p>
+            None in the new regime, for most salaried people. Tax is zero when taxable income is ₹12,00,000 or less, and you first
+            take off a ₹75,000 standard deduction. On a {lpa} LPA CTC the gross salary is {inr(b.gross)}, well under ₹12,75,000. PF
+            and professional tax still come out of your pay. Some income, such as profit on shares, is taxed separately and does
+            not get this rebate.
+          </p>
+        ) : (
+          <p>
+            About {inr(b.incomeTax)} a year in the new regime, including the 4% cess. The gross salary of {inr(b.gross)} is above
+            ₹12,75,000, so the rebate that makes lower salaries tax-free does not apply, and tax is charged by slab on the
+            income above ₹4,00,000 after the ₹75,000 standard deduction. Your city does not change income tax; only professional
+            tax differs by state, by at most ₹2,500 a year.
+          </p>
+        )}
+
+        <h2>New or old tax regime: which is better for {lpa} LPA?</h2>
+        <Table
+          head={["Regime and deductions", "Tax and cess a year", "In hand a month"]}
+          rows={[
+            [<strong key="r">New regime</strong>, inr(b.incomeTax), <strong key="m">{inr(b.month)}</strong>],
+            ["Old: standard deduction, professional tax and your PF", inr(o0.incomeTax), inr(o0.month)],
+            ["Old: the same, with 80C filled to ₹1,50,000", inr(o80.incomeTax), inr(o80.month)],
+            ["Old: also ₹25,000 of health insurance and ₹1,92,000 of HRA", inr(oAll.incomeTax), inr(oAll.month)],
+          ]}
+        />
+        <p>
+          The HRA row is for someone who pays ₹20,000 a month in rent and gets ₹20,000 a month of house rent allowance. In-hand
+          amounts are before you pay for the insurance and 80C investments.{" "}
+          {taxFree
+            ? <>The new regime already charges no tax here, so the old one can at best match it. The new regime is the default, so you do not need to do anything to get it.</>
+            : tie > 0
+              ? <>The old regime charges less tax only if your deductions beyond the standard deduction and PF add up to more than about {inr(tie)}: typically 80C, HRA and home loan interest together.</>
+              : <>At this salary the old regime charges no more tax than the new one even without extra deductions.</>}
+        </p>
+
+        <h2>How do nearby salaries compare?</h2>
+        <Table
+          head={["CTC", "Tax a year (new regime)", "In hand a month"]}
+          rows={near.map((x) => {
+            const a = pay(x);
+            return [x === lpa ? <strong key={x}>{x} LPA</strong> : `${x} LPA`, inr(a.incomeTax), inr(a.month)];
+          })}
+        />
+        <p>
+          The same split is used for each row. For 12 LPA, see <L href="/guides/12-lpa-in-hand-salary/">the 12 LPA breakdown</L>,
+          which also shows the range just above ₹12.75 lakh of gross pay where a higher CTC pays less in hand.
+        </p>
+
+        <h2>What to check in a {lpa} LPA offer letter</h2>
+        <p>
+          Ask how much of the CTC is variable and how much of it was paid last year, whether PF is on full basic pay or capped,
+          and whether a joining bonus must be paid back if you leave early. The <L href="/tools/offer-letter-check/">offer letter check</L>{" "}
+          reads a letter for these points, the <L href="/tools/offer-compare/">offer comparison</L> puts two offers side by side,
+          and the <L href="/guides/first-salary-negotiation-india/">negotiation guide</L> helps you ask for more.
+        </p>
+
+        <h2>How we worked this out</h2>
+        <p>
+          The figures come from the same code as our calculator, for tax year 2026-27 (1 April 2026 to 31 March 2027), checked
+          against the Income-tax Act, 2025 and the September 2026 PF notification. They are for a person under 60 with no other
+          income. “PF capped” uses the ₹25,000 limit for a full year. Your payslip can differ a little because of your state’s
+          professional tax and rounding. This is general information, not tax advice.
+        </p>
+      </>
+    ),
+    sources: lpa12.sources,
+  };
+}
+
+const LPA_GUIDES = [6, 8, 10, 15, 20].map(lpaGuide);
+
+export const DATA_GUIDES: Guide[] = [hiring, skills, remote, lpa12, ...LPA_GUIDES];

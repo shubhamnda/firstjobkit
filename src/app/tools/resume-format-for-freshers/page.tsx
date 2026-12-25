@@ -13,7 +13,7 @@ const PATH = "/tools/resume-format-for-freshers/";
 
 export const metadata: Metadata = {
   ...pageMeta(PATH, {
-    title: "Resume format for freshers: sample, section order and free builder",
+    title: "Resume format for freshers: sample and section order",
     description: "The resume format for freshers that applicant tracking systems can read: the section order, a full sample resume, and a free one-page PDF builder. No sign-up.",
     image: "resume-builder",
   }),
